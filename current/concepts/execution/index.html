@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Learn how zeroshot admits a graph, executes its nodes, checks typed output and chooses the next edge independently of model behavior.">
+        <meta name="description" content="Your graph decides what runs next. Learn how zeroshot checks results, routes review feedback and enforces retry limits.">
       
       
       
         <link rel="canonical" href="https://zeroshot.sh/docs/current/concepts/execution/">
       
       
-        <link rel="prev" href="../../getting-started/first-run/">
+        <link rel="prev" href="../graphs/">
       
       
         <link rel="next" href="../runtimes-and-connections/">
@@ -26,10 +26,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
-      
-        <title>How execution works - Zeroshot</title>
-      
-    
+  <title>How execution works | zeroshot docs</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -62,18 +60,17 @@
   
   
     
-    
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="zeroshot">
     <meta property="og:title" content="How execution works | zeroshot docs">
-    <meta property="og:description" content="Learn how zeroshot admits a graph, executes its nodes, checks typed output and chooses the next edge independently of model behavior.">
+    <meta property="og:description" content="Your graph decides what runs next. Learn how zeroshot checks results, routes review feedback and enforces retry limits.">
     <meta property="og:url" content="https://zeroshot.sh/docs/current/concepts/execution/">
     <meta property="og:image" content="https://zeroshot.sh/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How execution works | zeroshot docs">
-    <meta name="twitter:description" content="Learn how zeroshot admits a graph, executes its nodes, checks typed output and chooses the next edge independently of model behavior.">
+    <meta name="twitter:description" content="Your graph decides what runs next. Learn how zeroshot checks results, routes review feedback and enforces retry limits.">
     <meta name="twitter:image" content="https://zeroshot.sh/og.jpg">
     
       
@@ -116,11 +113,12 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
+    <a href="https://zeroshot.sh" title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
   <img src="../../brand/oec-crow.png" alt="logo">
 
@@ -132,9 +130,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="https://zeroshot.sh" aria-label="zeroshot home">
             Zeroshot
-          </span>
+          </a>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
@@ -257,7 +255,7 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
+    <a href="https://zeroshot.sh" title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
   <img src="../../brand/oec-crow.png" alt="logo">
 
@@ -444,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -488,6 +490,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What a graph is made of
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -542,7 +572,9 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -551,7 +583,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -559,7 +591,18 @@
   <a href="#the-run-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The run boundary
+        Before a run starts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File workspaces
       
     </span>
   </a>
@@ -578,10 +621,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#concurrent-workspace-changes" class="md-nav__link">
+  <a href="#which-checks-are-deterministic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Concurrent workspace changes
+        Which checks are deterministic
       
     </span>
   </a>
@@ -592,7 +635,18 @@
   <a href="#state-reduction-chooses-the-next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
-        State reduction chooses the next step
+        How results choose the next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrent-workspace-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working in parallel
       
     </span>
   </a>
@@ -603,7 +657,7 @@
   <a href="#durable-run-state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Durable run state
+        Run history and cleanup
       
     </span>
   </a>
@@ -686,6 +740,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delivery-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -701,6 +783,16 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -768,6 +860,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use zeroshot through a plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -888,6 +1008,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guides/ask-a-person/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask a person
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/wait/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wait until a time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/file-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work with files and folders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/review/" class="md-nav__link">
         
   
@@ -924,6 +1128,34 @@
     
   
     Review a PR in depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/issue-trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work from a Jira or Linear issue
   
 
     
@@ -1099,6 +1331,8 @@
       
         
       
+        
+      
     
     
     
@@ -1211,7 +1445,7 @@
   <span class="md-ellipsis">
     
   
-    Python API
+    Implementation details
   
 
     
@@ -1224,6 +1458,215 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Implementation details
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/target-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/target-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and delivery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/active-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1416,10 +1859,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
             
   
   
@@ -1437,8 +1880,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1704,6 +2147,8 @@
       
         
       
+        
+      
     
     
     
@@ -1748,6 +2193,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/plugins-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin review cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1882,7 +2355,7 @@
   <span class="md-ellipsis">
     
   
-    Zeroshot Platform
+    zeroshot Platform
   
 
     
@@ -1935,7 +2408,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1944,7 +2419,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1952,7 +2427,18 @@
   <a href="#the-run-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The run boundary
+        Before a run starts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File workspaces
       
     </span>
   </a>
@@ -1971,10 +2457,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#concurrent-workspace-changes" class="md-nav__link">
+  <a href="#which-checks-are-deterministic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Concurrent workspace changes
+        Which checks are deterministic
       
     </span>
   </a>
@@ -1985,7 +2471,18 @@
   <a href="#state-reduction-chooses-the-next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
-        State reduction chooses the next step
+        How results choose the next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrent-workspace-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working in parallel
       
     </span>
   </a>
@@ -1996,7 +2493,7 @@
   <a href="#durable-run-state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Durable run state
+        Run history and cleanup
       
     </span>
   </a>
@@ -2035,11 +2532,13 @@
 
 
 <h1 id="how-execution-works">How execution works<a class="headerlink" href="#how-execution-works" title="Permanent link">&para;</a></h1>
-<p>Zeroshot keeps control flow separate from model behavior through a caller-authored graph. After
-admission, the engine runs an executable node and checks its typed output; state reduction records
-that output before choosing the next edge.</p>
-<h2 id="the-run-boundary">The run boundary<a class="headerlink" href="#the-run-boundary" title="Permanent link">&para;</a></h2>
-<p>A submission contains four pieces of caller-owned data:</p>
+<p>Your graph decides what runs next. After each step, zeroshot validates the result, updates the
+shared state and follows the graph's rules. Agents cannot add steps or increase retry limits.</p>
+<p>For example, a graph can send a worker's change to two reviewers, return rejected work for repair
+and stop after four attempts. The reviewers judge the change; zeroshot enforces the route and limit.
+<a href="../../guides/review-loop/">Build a review loop</a> implements that example.</p>
+<h2 id="the-run-boundary">Before a run starts<a class="headerlink" href="#the-run-boundary" title="Permanent link">&para;</a></h2>
+<p>A run needs four inputs:</p>
 <table>
 <thead>
 <tr>
@@ -2050,28 +2549,53 @@ that output before choosing the next edge.</p>
 <tbody>
 <tr>
 <td>Title</td>
-<td>Human-readable identity for lists and status output</td>
+<td>Identifies the run in lists and status output</td>
 </tr>
 <tr>
 <td>Graph</td>
-<td>Nodes, state, transitions, bounds, and terminal results</td>
+<td>Defines steps, shared state, routes, limits and results</td>
 </tr>
 <tr>
 <td>Initial input</td>
-<td>The unchanged value checked against the graph's declared input type</td>
+<td>Supplies the task in the format the graph expects</td>
 </tr>
 <tr>
 <td>Runtime plan</td>
-<td>Harness, provider, model, session scope, and named connection requirements</td>
+<td>Chooses each agent's harness, provider, model and connections</td>
 </tr>
 </tbody>
 </table>
-<p>For inline graphs and built-in templates, Zeroshot completes admission before it starts a local
-controller or contacts a target. The CLI first fetches a target-stored profile, then sends its graph
-and runtime through the same checks. Those checks cover schema shape, graph semantics, bounds,
-runtime bindings, and the initial input; <code>--validate-only</code> runs them without creating a run.</p>
+<p>Before starting a local controller or submitting to a target, zeroshot checks the graph, runtime
+bindings and input. For a target-stored profile, it fetches the profile first. A capable host expands
+<a href="../../reference/target-runtime/#saved-profile-imports">saved-profile imports</a> from its authorized
+snapshot and performs complete admission. <code>--validate-only</code> checks profiles without starting a run;
+it refuses remote imports, which require host admission.</p>
+<h2 id="file-workspaces">File workspaces<a class="headerlink" href="#file-workspaces" title="Permanent link">&para;</a></h2>
+<p>Repository mode remains the default. Select <code>--workspace</code> for a graph without delivery or Git
+source requirements. Locally, this uses the exact current folder (or <code>--cwd DIR</code>) in place,
+including a subfolder inside a Git checkout. Your edits remain there after the run. Checkpoints
+retain graph progress separately: resume uses the same folder's current contents and cannot
+restore an earlier version of your files.</p>
+<p>Continue a suspended in-place run with <code>zeroshot resume RUN_ID</code>. After failure, use
+<code>zeroshot resume RUN_ID --restart</code> to keep the current folder contents; in-place runs have no
+restorable entry checkpoints. Managed runs select the newest surviving checkpoint while keeping current files;
+<code>--discard-workspace-changes</code> explicitly restores files too.</p>
+<p>Use <code>--workspace --copy-workspace</code> to freeze that folder's contents and executable bits into a
+disposable managed copy. Linked worktrees and other external Git administrative pointers are refused; use in-place
+placement or select files without Git metadata. To start empty, use
+<code>--workspace --workspace-placement managed</code>. Add repeated
+<code>--workspace-seed user:PATH</code> or <code>--workspace-seed org:PATH</code> options to seed it from target files;
+append <code>#MEMBER</code> to select a file or subfolder inside a stored folder. Each file keeps its basename,
+and each folder keeps its name and subtree. Duplicate basenames are refused. Accepted inputs stay
+available when the library changes or disappears.</p>
+<p>Named Docker and hosted targets use managed placement and require workspace capability support.
+Startup runs after inputs are installed. Graph recovery keeps the current managed copy. Explicit discard restores checkpoint files, or
+the original prepared files at root. Recovery skips startup over prepared files. Successful or explicitly
+stopped managed runs dispose their copy and release input pins; failed and suspended runs retain
+the inputs needed for recovery. Workspace mode uses graph memory and rejects delivery,
+Git source flags and environment context repositories.</p>
 <h2 id="graph-nodes">Graph nodes<a class="headerlink" href="#graph-nodes" title="Permanent link">&para;</a></h2>
-<p>Executable nodes are <code>step</code> and <code>verifier</code>. Groups compose them:</p>
+<p><code>step</code> and <code>verifier</code> nodes do the work. Groups control their execution:</p>
 <table>
 <thead>
 <tr>
@@ -2082,23 +2606,23 @@ runtime bindings, and the initial input; <code>--validate-only</code> runs them 
 <tbody>
 <tr>
 <td><code>seq</code></td>
-<td>Evaluates children in order</td>
+<td>Runs children in order</td>
 </tr>
 <tr>
 <td><code>choice</code></td>
-<td>Selects an authored branch from typed control signals</td>
+<td>Selects a branch from the declared signals</td>
 </tr>
 <tr>
 <td><code>par</code></td>
-<td>Runs branches concurrently and joins them by an authored rule</td>
+<td>Runs branches concurrently and joins their results</td>
 </tr>
 <tr>
 <td><code>loop</code></td>
-<td>Provides a bounded do-while structure</td>
+<td>Repeats a body within a fixed limit</td>
 </tr>
 <tr>
 <td><code>map</code></td>
-<td>Applies a bounded body to array items</td>
+<td>Runs a bounded body for array items</td>
 </tr>
 <tr>
 <td><code>succeed</code> and <code>fail</code></td>
@@ -2106,98 +2630,111 @@ runtime bindings, and the initial input; <code>--validate-only</code> runs them 
 </tr>
 </tbody>
 </table>
-<p>Selectors, guards, and bindings are structured data. They are not snippets of JavaScript, JSONPath,
-shell code, or prompt text. Full field rules live in the
-<a href="../../reference/cluster/graph/">graph contract</a>, and <a href="../../guides/review-loop/">Build a review loop</a>
-builds a custom graph step by step.</p>
-<h2 id="concurrent-workspace-changes">Concurrent workspace changes<a class="headerlink" href="#concurrent-workspace-changes" title="Permanent link">&para;</a></h2>
-<p><code>par</code> branches and <code>map</code> items can run multiple writing agents at once. Writers share the run's
-workspace, including reviewers, so the graph and agent instructions must coordinate edits to the
-same files. Reviewers see the same installed dependencies, generated output, and services as workers.
-Place verification after the writers when it needs their completed changes.</p>
-<p>Sequence Git delivery after the writing branches or map have joined. Graph validation rejects
-delivery alongside any other executable node, including reviewers, and delivery in a map that can
-have multiple items. A delivery receipt can certify run success only when every other executable
-settled before that delivery execution started.</p>
-<h2 id="state-reduction-chooses-the-next-step">State reduction chooses the next step<a class="headerlink" href="#state-reduction-chooses-the-next-step" title="Permanent link">&para;</a></h2>
-<p>An agent returns a value through a declared output channel. Zeroshot checks that value, applies
-authored bindings, and records the new state before it evaluates another node. Model output cannot
-add an edge or raise a bound.</p>
-<p>Inside a repair loop, a reviewer emits a finite signal with a typed diagnostic. The graph routes that
-signal to success or another iteration, and <code>maxIterations</code> still applies if an agent asks to
-continue.</p>
-<h2 id="durable-run-state">Durable run state<a class="headerlink" href="#durable-run-state" title="Permanent link">&para;</a></h2>
-<p>Each run has a public ID backed by a SQLite ledger. Status and safe-log events carry opaque cursors
-for strict resume, so detaching a client, losing a terminal, or cancelling a Python <code>await</code> does not
-stop the controller.</p>
-<p>When a run closes, Zeroshot atomically closes its execution activity; a late process cannot appear
-after the terminal result. <a href="../../guides/observe-and-control/">Observe and control runs</a> covers the
-read and stop commands.</p>
+<p>Routes and conditions are structured data, not executable code or prompt instructions.
+The <a href="../../reference/cluster/graph/">graph contract</a> defines their fields.</p>
+<h2 id="which-checks-are-deterministic">Which checks are deterministic<a class="headerlink" href="#which-checks-are-deterministic" title="Permanent link">&para;</a></h2>
+<p>The engine enforces the order, routes and retry limits. What a step decides depends on its
+binding. Agent steps and verifiers are model judgement. A <code>step</code> or <code>verifier</code> can instead run a
+<a href="../../reference/runtime-plan/#script">script</a> you own, which takes the node's JSON input and
+returns typed output. Script verifiers also return declared signals for graph routing and typed
+diagnostics. A non-zero exit is an error, and the graph's error and retry rules apply.
+Script bindings are local only.</p>
+<p>Outside the graph, delivery waits on your CI and required checks and cannot override them, and
+local runs can add a <a href="../delivery-validation/">delivery check command</a>.</p>
+<h2 id="state-reduction-chooses-the-next-step">How results choose the next step<a class="headerlink" href="#state-reduction-chooses-the-next-step" title="Permanent link">&para;</a></h2>
+<p>Each agent returns a value through its declared output channel. zeroshot validates that value,
+updates state using the graph's bindings, then evaluates what runs next.</p>
+<p>In a repair loop, a reviewer returns a decision and feedback. The graph routes an acceptance
+onward or a rejection back for repair. <code>maxIterations</code> still applies if an agent asks to continue.</p>
+<h2 id="concurrent-workspace-changes">Working in parallel<a class="headerlink" href="#concurrent-workspace-changes" title="Permanent link">&para;</a></h2>
+<p>Parallel agents share a workspace. Coordinate writers so they do not overwrite each other's
+changes, and place reviewers after the writers when they need the finished result. Reviewers see
+the same dependencies, generated files and services as workers.</p>
+<p>Put Git delivery after all writing and review branches have joined. Graph validation rejects
+concurrent delivery alongside another executable node, or inside a map that can have multiple items.</p>
+<h2 id="durable-run-state">Run history and cleanup<a class="headerlink" href="#durable-run-state" title="Permanent link">&para;</a></h2>
+<p>Each run has an ID and a SQLite ledger. Closing the terminal, disconnecting a client or cancelling
+a Python <code>await</code> does not stop the controller. Reconnect to inspect the run or stop it explicitly;
+see <a href="../../guides/observe-and-control/">Observe and control runs</a>.</p>
+<p>The controller cleans up execution activity when the run ends. Cleanup guarantees differ by OS;
+<a href="../../reference/execution/#process-cleanup">process cleanup</a> describes detached child processes.</p>
 <h2 id="built-in-templates-are-ordinary-graphs">Built-in templates are ordinary graphs<a class="headerlink" href="#built-in-templates-are-ordinary-graphs" title="Permanent link">&para;</a></h2>
-<p>The executable contains <code>single-worker</code>, <code>software-change</code>, <code>auto-research</code>, <code>issue-review</code>,
-<code>pr-review</code>, and <code>code-review</code>. Each produces the public <code>GraphSpec</code> that custom submissions use:</p>
+<p>Use a built-in graph as it is, or export it to make your own:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">zeroshot template list</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">zeroshot template show software-change</span>
 </code></pre></div>
-<p>In a terminal, <code>template show</code> prints a tree and marks executable node names with <code>*</code>.
-Use <code>--json</code> or redirect stdout to export the complete <code>GraphSpec</code>.</p>
-<p>The review templates post their report as an issue or PR comment. See
-<a href="../../guides/review/">Review an issue or PR</a> and <a href="../../guides/code-review/">Review a PR in depth</a>.</p>
-<p><code>software-change</code> has four delivery choices and opens a pull request by default. <code>--delivery none</code>
-keeps the accepted change local. <code>--push</code> publishes the managed run branch without opening a pull
-request. <code>--pr</code>, the default, opens or updates a pull request, processes visible review feedback, waits for required CI and a conflict-free head, then
-stops without merging. <code>--ship</code> uses the same feedback loop before it follows the repository's merge
-policy and confirms the merged revision. Missing approval doesn't block <code>--pr</code>; it still blocks
-<code>--ship</code> when GitHub requires it.</p>
-<p>For local <code>--pr</code> and <code>--ship</code> runs, the target branch is the current branch's upstream when one is
-configured; otherwise, Zeroshot uses the local branch name. Preparation verifies that the selected
-remote contains this target before agent execution. To target <code>main</code> from a fresh worktree,
-run <code>git branch --set-upstream-to=origin/main</code>, or create the worktree from <code>origin/main</code> so Git
-sets the tracking branch automatically. If the remote cannot be reached or authenticated,
-preparation reports that the target branch could not be verified.</p>
-<p><code>auto-research</code> runs ten iterations by default. Optional run input <code>options.iterations</code> selects a
-positive count bound at admission, subject to the engine's general execution and loop budgets.
-Each normal round has five model executions:</p>
-<ol>
-<li>Three independent read-only scouts propose exploration, synthesis, and challenge directions.</li>
-<li>One researcher selects the parent and experiment, verifies/restores candidate bytes, runs the
-   experiment, and prepares a supported retained result with compact evidence.</li>
-<li>A fresh read-only reviewer accepts the proposed disposition, requests concrete corrections, or
-   approves a justified early stop. A supported non-adoption can be accepted without replacing the
-   incumbent. Plateau alone does not justify stopping before the requested count.</li>
-</ol>
-<p>The scouts and researcher keep separate continuing sessions by default; the reviewer starts fresh.
-Required corrections return to the same researcher without repeating scouting or consuming another
-research round, then receive fresh review. This work/review cycle has a 64-pass safety limit.
-Routine file, tool, or archive errors can be repaired by the researcher. Missing optional historical
-archives and cosmetic bookkeeping issues are advisory when the current result and retained state
-are supported. Native reviewer outcomes establish approval; no separate file audit counter is
-required. There are no bootstrap, staging, finalization, or extra audit model passes.</p>
-<p>Records live under <code>.zeroshot/research</code> at the shared workspace root, including for tasks in
-subdirectories. The researcher keeps the charter, current summary, backlog, round evidence, and
-restorable candidate source there. After two accepted non-adoptions, or diminishing returns across
-<code>max(1, ceil(iterationLimit / 10))</code> accepted rounds on one approach, it explicitly reconsiders a new
-mechanism, an archived parent, and a discriminating measurement. These are reasoned alternatives,
-not a mandatory parent switch or a fixed gain threshold.</p>
-<p>The template supports local results and <code>--push</code>. With <code>--push</code>, the reviewer supplies title and
-description and one trusted Git delivery node publishes each accepted round. Research agents never
-use Git. Exhausted review, unrecovered execution errors, delivery errors, and delivery repair
-requests stop the run explicitly; unreviewed work is never published. Existing saved profiles and
-admitted runs keep their stored graph and runtime.</p>
-<p>PR and merge delivery consider feedback by default. Use <code>--no-pr-feedback</code> to ignore PR discussion;
-the <a href="../../reference/runtime-plan/#git_delivery"><code>git_delivery</code> binding</a> describes the runtime
-setting.</p>
-<p>Automatic repairs accept feedback only from current writers on the target repository. GitHub
-confirms effective write or admin permission for issue comments, submitted reviews (including
-unwritten change requests), inline comments and replies. GitLab confirms active Developer-or-higher
-project membership, including inherited and invited membership, for discussion notes. The account
-must be active. Enterprise Edition also requires active <code>membership_state</code>; awaiting membership is
-ignored. Community Edition omits that field, so its response is accepted only after instance metadata
-confirms the edition. Unknown or malformed membership status fails the feedback read. Permissions
-are checked again on each inspection and bound to the author's stable numeric identity. Organization
-association, PR authorship, requested-reviewer status and bot status grant no exception. Confirmed
-read-only access or nonmembership is ignored and does not start another worker/reviewer round.
-Failed or incomplete permission lookups stop delivery or use its existing retry handling.</p>
+<p><code>template show</code> prints a tree, marking executable nodes with <code>*</code>. Add <code>--json</code> or redirect stdout
+to export the complete <code>GraphSpec</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>software-change</code></td>
+<td>Implement, review, repair and deliver a change</td>
+</tr>
+<tr>
+<td><code>single-worker</code></td>
+<td>Run one agent without a review loop</td>
+</tr>
+<tr>
+<td><code>pr-review</code></td>
+<td>Review a PR and post a concise comment</td>
+</tr>
+<tr>
+<td><code>code-review</code></td>
+<td>Review a PR in depth and post verified findings</td>
+</tr>
+<tr>
+<td><code>issue-review</code></td>
+<td>Review an issue proposal</td>
+</tr>
+<tr>
+<td><code>auto-research</code></td>
+<td>Run experiments and retain results accepted by a reviewer</td>
+</tr>
+</tbody>
+</table>
+<p><code>software-change</code> opens a PR by default. Choose delivery with:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--delivery none</code></td>
+<td>Keep the accepted change local</td>
+</tr>
+<tr>
+<td><code>--push</code></td>
+<td>Push the run branch without opening a PR</td>
+</tr>
+<tr>
+<td><code>--pr</code></td>
+<td>Open or update a PR, address feedback and wait for CI; leave merging to you</td>
+</tr>
+<tr>
+<td><code>--ship</code></td>
+<td>Follow the same review loop, then merge under the repository's policy</td>
+</tr>
+</tbody>
+</table>
+<p>Required approval blocks <code>--ship</code>, but not <code>--pr</code>.</p>
+<p>Local delivery pushes the checked-out branch, including existing unpushed commits. Use
+<code>--worktree</code> to deliver from a separate, retained worktree on a managed branch. See
+<a href="../../guides/forge-delivery/#local-setup">local forge setup</a> for branch selection and recovery.</p>
+<p>PR feedback is enabled by default. <code>--no-pr-feedback</code> disables it. See
+<a href="../../reference/execution/#delivery-feedback">feedback rules</a> for writer and app-bot authorization.</p>
+<p><code>auto-research</code> runs ten rounds by default; <code>options.iterations</code> changes the count. Results stay in
+<code>.zeroshot/research</code>; <code>--push</code> publishes each accepted round. See
+<a href="../../reference/execution/#auto-research">research rounds and repair</a> for the full behavior.</p>
 
 
 
@@ -2218,7 +2755,7 @@ Failed or incomplete permission lookups stop delivery or use its existing retry 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    Last updated <time datetime="2026-11-05">5 November 2026</time>
+    Last updated <time datetime="2026-12-05">5 December 2026</time>
   </span>
 
     
@@ -2254,7 +2791,7 @@ Failed or incomplete permission lookups stop delivery or use its existing retry 
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../getting-started/first-run/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Run a first task">
+          <a href="../graphs/" class="md-footer__link md-footer__link--prev" aria-label="Previous: What a graph is made of">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2264,7 +2801,7 @@ Failed or incomplete permission lookups stop delivery or use its existing retry 
                 Previous
               </span>
               <div class="md-ellipsis">
-                Run a first task
+                What a graph is made of
               </div>
             </div>
           </a>
@@ -2320,6 +2857,14 @@ Failed or incomplete permission lookups stop delivery or use its existing retry 
     
     
     
+    <a href="https://zeroshot.sh/blog/?utm_source=github&utm_medium=docs&utm_campaign=zeroshot" target="_blank" rel="noopener" title="Research blog" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m368.5 18.3-50.1 50.1 125.3 125.3 50.1-50.1c21.9-21.9 21.9-57.3 0-79.2l-46.1-46.1c-21.9-21.9-57.3-21.9-79.2 0m-89.2 78.9-.5.1-144.1 43.2c-19.9 6-35.7 21.2-42.3 41L3.8 445.8c-2.9 8.7-1.9 18.2 2.5 26l155.4-155.4c-1.1-4-1.6-8.1-1.6-12.4 0-26.5 21.5-48 48-48s48 21.5 48 48-21.5 48-48 48c-4.3 0-8.5-.6-12.4-1.6L40.3 505.7c7.8 4.4 17.2 5.4 26 2.5l264.3-88.6c19.7-6.6 35-22.4 41-42.3l43.2-144.1.1-.5L279.4 97.2z"/></svg>
+    </a>
+  
+    
+    
+    
+    
       
       
     
@@ -2356,8 +2901,19 @@ Failed or incomplete permission lookups stop delivery or use its existing retry 
       
       
     
-    <a href="https://x.com/OpenEngineCo" target="_blank" rel="noopener" title="x.com" class="md-social__link">
+    <a href="https://x.com/OpenEngineHQ" target="_blank" rel="noopener" title="x.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.instagram.com/theopenengine/" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
 </div>
@@ -2378,8 +2934,13 @@ Failed or incomplete permission lookups stop delivery or use its existing retry 
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
+        <script src="../../javascripts/command-wrap.js"></script>
+      
     
+  <script type="module" src="https://zeroshot.sh/journey-entry.js"></script>
+
   </body>
 </html>

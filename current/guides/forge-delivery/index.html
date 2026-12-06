@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Set up GitHub and GitLab delivery with native CLI logins or token connections.">
+        <meta name="description" content="Set up GitHub, GitLab and Forgejo delivery with native CLI logins or token connections.">
       
       
       
         <link rel="canonical" href="https://zeroshot.sh/docs/current/guides/forge-delivery/">
       
       
-        <link rel="prev" href="../code-review/">
+        <link rel="prev" href="../issue-trackers/">
       
       
         <link rel="next" href="../stacks/">
@@ -26,10 +26,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
-      
-        <title>GitHub and GitLab delivery - Zeroshot</title>
-      
-    
+  <title>GitHub and GitLab delivery | zeroshot docs</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -62,18 +60,17 @@
   
   
     
-    
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="zeroshot">
     <meta property="og:title" content="GitHub and GitLab delivery | zeroshot docs">
-    <meta property="og:description" content="Set up GitHub and GitLab delivery with native CLI logins or token connections.">
+    <meta property="og:description" content="Set up GitHub, GitLab and Forgejo delivery with native CLI logins or token connections.">
     <meta property="og:url" content="https://zeroshot.sh/docs/current/guides/forge-delivery/">
     <meta property="og:image" content="https://zeroshot.sh/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GitHub and GitLab delivery | zeroshot docs">
-    <meta name="twitter:description" content="Set up GitHub and GitLab delivery with native CLI logins or token connections.">
+    <meta name="twitter:description" content="Set up GitHub, GitLab and Forgejo delivery with native CLI logins or token connections.">
     <meta name="twitter:image" content="https://zeroshot.sh/og.jpg">
     
       
@@ -100,7 +97,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#github-and-gitlab-delivery" class="md-skip">
+        <a href="#github-gitlab-and-forgejo-delivery" class="md-skip">
           Skip to content
         </a>
       
@@ -116,11 +113,12 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
+    <a href="https://zeroshot.sh" title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
   <img src="../../brand/oec-crow.png" alt="logo">
 
@@ -132,9 +130,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="https://zeroshot.sh" aria-label="zeroshot home">
             Zeroshot
-          </span>
+          </a>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
@@ -257,7 +255,7 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
+    <a href="https://zeroshot.sh" title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
   <img src="../../brand/oec-crow.png" alt="logo">
 
@@ -442,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -486,6 +488,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What a graph is made of
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -571,6 +601,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/delivery-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -588,6 +646,16 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -655,6 +723,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use zeroshot through a plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -775,6 +871,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../ask-a-person/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask a person
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wait/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wait until a time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work with files and folders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../review/" class="md-nav__link">
         
   
@@ -811,6 +991,34 @@
     
   
     Review a PR in depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issue-trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work from a Jira or Linear issue
   
 
     
@@ -877,7 +1085,9 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -886,7 +1096,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -917,6 +1127,28 @@
     <span class="md-ellipsis">
       
         Scope and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forgejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forgejo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issue-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue nodes
       
     </span>
   </a>
@@ -1066,6 +1298,8 @@
       
         
       
+        
+      
     
     
     
@@ -1178,7 +1412,7 @@
   <span class="md-ellipsis">
     
   
-    Python API
+    Implementation details
   
 
     
@@ -1191,6 +1425,215 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Implementation details
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/target-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/target-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and delivery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/active-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1383,10 +1826,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
             
   
   
@@ -1404,8 +1847,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1671,6 +2114,8 @@
       
         
       
+        
+      
     
     
     
@@ -1715,6 +2160,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin review cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1849,7 +2322,7 @@
   <span class="md-ellipsis">
     
   
-    Zeroshot Platform
+    zeroshot Platform
   
 
     
@@ -1902,7 +2375,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1911,7 +2386,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1948,6 +2423,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#forgejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forgejo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issue-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue nodes
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1968,9 +2465,11 @@
   
 
 
-<h1 id="github-and-gitlab-delivery">GitHub and GitLab delivery<a class="headerlink" href="#github-and-gitlab-delivery" title="Permanent link">&para;</a></h1>
+<h1 id="github-gitlab-and-forgejo-delivery">GitHub, GitLab and Forgejo delivery<a class="headerlink" href="#github-gitlab-and-forgejo-delivery" title="Permanent link">&para;</a></h1>
 <p>GitHub.com, GitHub Enterprise, and GitLab use the same delivery nodes for PR/MR creation, merging,
-and issue or review comments.</p>
+and issue or review comments. Self-hosted Forgejo uses them for pull request creation, required
+checks and merging, and issue nodes; see <a href="#forgejo">Forgejo</a>.
+Issue nodes support all three forges; conversation-comment delivery retains its existing support.</p>
 <table>
 <thead>
 <tr>
@@ -1995,19 +2494,75 @@ and issue or review comments.</p>
 <td>19.5.1</td>
 <td><code>GITLAB_TOKEN</code></td>
 </tr>
+<tr>
+<td>Self-hosted Forgejo</td>
+<td>16.0.0</td>
+<td><code>FORGEJO_TOKEN</code></td>
+</tr>
 </tbody>
 </table>
-<p>Instances must be publicly reachable over HTTPS with trusted TLS. Older or unidentifiable servers
-fail version checks. Use a web base without a trailing slash, including any GitLab installation
-prefix (such as <code>https://gitlab.example/install</code>). GitHub uses a root web URL.</p>
+<p>Instances must be reachable over HTTPS with certificate verification enabled. Local delivery honors
+the invoking shell's <code>HTTPS_PROXY</code>, <code>HTTP_PROXY</code>, <code>ALL_PROXY</code>, <code>NO_PROXY</code>, their lower-case forms,
+<code>SSL_CERT_FILE</code> and <code>SSL_CERT_DIR</code>. Git transport, the early forge check and delivery use the same
+captured settings, including after resume. GitHub and GitLab API requests use the captured proxy
+and CA settings. Both accept private CA certificates from the named PEM file or certificate
+directories and support <code>socks5://</code> and <code>socks5h://</code> proxy URLs. An unreadable certificate file
+is reported by name. Proxy credentials stay private. Relative CA paths are anchored to the invoking
+directory before a delivery worktree is created.</p>
+<p>Older or unidentifiable servers fail version checks. Use a web base without a trailing slash,
+including any GitLab or Forgejo installation prefix (such as <code>https://gitlab.example/install</code>).
+GitHub Git and conversation-comment delivery use a root web URL. Issue nodes also support Enterprise
+installation prefixes.</p>
 <h2 id="local-setup">Local setup<a class="headerlink" href="#local-setup" title="Permanent link">&para;</a></h2>
+<p>Before agents start, local <code>--pr</code> and <code>--ship</code> runs make one authenticated, read-only forge request
+to check connectivity, token acceptance, project readability and the supported server version.
+A refusal names the forge, failed step and reason. Resume repeats this check with the resuming
+shell's captured settings. Token scopes and merge permissions are checked by the actual operations.
+A resume that restores files (<code>--discard-workspace-changes</code>) checks after the restore, so delivery
+programs in the restored files are available before the check and before any agent starts.
+Runs without forge delivery and <code>--validate-only</code> keep their existing behavior.</p>
 <p>Local <code>--push</code>, <code>--pr</code> and <code>--ship</code> runs require a clean checkout before agents start. Commit, stash
 or remove staged, unstaged and unignored untracked changes named in the refusal. Finish or abort a
 pending merge first. Changed submodule commit pointers count; files inside submodules do not.
-Runs without Git
+<code>zeroshot resume RUN_ID --restart</code> does not repeat this check: the successor works on the checkout as it is,
+so changes you make after a failure can be delivered with the run's own work. Runs without Git
 delivery keep their normal behavior. Delivery shows Git's warning when a run adds an unregistered
 embedded repository, but permits the gitlink; register it as a submodule when others need to clone it.</p>
-<p>GitHub delivery requires <code>gh</code>. GitLab needs <code>glab</code> only to reuse its native login. Sign in to the host you use:</p>
+<p>In-place delivery commits on the checked-out branch and pushes to the remote branch with the same
+name, including any existing unpushed commits. <code>--pr</code> and <code>--ship</code> open the PR or MR from that branch
+into a different upstream branch when configured, or the remote's default branch. If you're on the
+target branch, start from a feature branch or use <code>--worktree</code>. Explicit <code>--push</code> can publish
+<code>main</code>. A non-fast-forward push or forge policy refusal names the branch and stops delivery before
+an agent repair round.</p>
+<p>Delivery can publish existing committed work without creating another commit and confirm that same
+published commit again on resume. Before a fresh
+PR/MR publication, it reconciles the target and sends an updated candidate through review,
+including when the feature branch already exists on the remote.
+Runs without a bound review reuse an unambiguous active review or open a new one, including
+resumes before any delivery was recorded. Closed and merged reviews on a reused feature branch
+belong to earlier runs. Bound review IDs retain terminal-review safeguards.
+Resume recovers the current review's identity from the run lineage's
+recorded delivery, including a confirmed review whose target reconciliation required repair,
+timed out or was cancelled,
+so older reviews on that branch do not make recovery ambiguous. A committed
+candidate can still incorporate a diverged target without requiring another edit first; the integrated
+result returns through review before publication.</p>
+<p>For isolation, add <code>--worktree</code>. zeroshot creates a managed run branch in a retained worktree
+and commits and pushes that matching branch. Its PR/MR targets the invoking branch's upstream,
+or its own name without an upstream. The default base is your exact local HEAD, including
+unpushed commits. To start from the upstream instead, use <code>--worktree --worktree-base remote</code>;
+configure an upstream first, or explicitly choose <code>--worktree-base local</code>.</p>
+<p>The invoking checkout's files, index, HEAD and branch tips stay unchanged. The new worktree
+contains committed files only: dependencies, <code>.env</code> and other untracked resources are not copied,
+linked or installed. Resume reuses the same workspace and attached run branch, while preserving
+shared branch tips. If another checkout owns the saved branch, release it there before resuming.
+Older local Git-delivery records without the working branch cannot resume safely. Preserve the
+retained workspace, return to the intended attached branch, and start a new run from a feature
+branch or with <code>--worktree</code>; zeroshot refuses recovery before restoring files or starting agents.
+Worktrees remain after success and failure; inspect and remove them explicitly
+with <code>git worktree remove PATH</code>. Use <code>git worktree list</code> from the invoking repository to find its
+path. Hosted and named-target delivery keep their managed run branches.</p>
+<p>GitHub and GitLab delivery use native HTTPS clients. To reuse a CLI login, sign in to the selected host with <code>gh</code> or <code>glab</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">gh auth login --hostname github.com</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">gh auth login --hostname ghe.example</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">glab auth login --hostname gitlab.com</span>
@@ -2051,27 +2606,289 @@ web base, separately from the Git locator:</p>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">"connections"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"company-forge"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"GITLAB_TOKEN"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
 </code></pre></div>
-<p>Default API connections are <code>github.GH_TOKEN</code> and <code>gitlab.GITLAB_TOKEN</code>; explicit bindings keep their names.
+<p>Default API connections are <code>github.GH_TOKEN</code>, <code>gitlab.GITLAB_TOKEN</code> and <code>forgejo.FORGEJO_TOKEN</code>;
+explicit bindings keep their names.
 Named targets read the declared field names for both submission and resume. Native CLI aliases such
 as <code>GH_ENTERPRISE_TOKEN</code> and <code>GITLAB_ACCESS_TOKEN</code> apply only to local runs.
 One static connection can hold both transport and API fields; inline run values work too. GitHub uses
 <code>GH_TOKEN</code>. An API field alone does not authorize a private clone or push. Agents receive only the
 connection fields their own bindings declare.</p>
 <h2 id="scope-and-limits">Scope and limits<a class="headerlink" href="#scope-and-limits" title="Permanent link">&para;</a></h2>
-<p>GitHub.com-only features include <code>--task-from</code>, Platform repository browsing and App/OAuth setup,
+<p>GitHub.com-only features include <code>--task-from</code> for GitHub URLs (<a href="../issue-trackers/">Jira and Linear
+issues</a> work with every forge), Platform repository browsing and App/OAuth setup,
 inbound commands, and hosted <a href="../stacks/">stacks</a>. For GHE or GitLab comments, supply the graph input
 directly.</p>
+<p>Before first publication, GitHub delivery reads merge-queue policy for the exact repository and
+configured target branch. A confirmed queue owns integration with newer target commits, so delivery
+publishes the reviewed candidate without a local target merge or a review round caused only by target
+motion. Missing, malformed or failed policy reads never confirm a queue. Without a queue, delivery
+fetches and integrates the exact current target and returns changed candidates through repair and review.
+Push delivery and other forges retain their existing behavior.</p>
+<p>Later GitHub gates refresh policy, required checks and reviews on the exact head. If the queue was
+removed, current base/head ancestry routes an outdated head through ordinary authorized reconciliation,
+even when nonstrict protection reports <code>CLEAN</code>. This also works after recovery without a saved queue
+assumption. Adding a queue after ordinary integration permits queue admission only after that integration
+has been reviewed. Deferred integration never advances <code>reviewBaseRevision</code>; <code>sourceRevision</code> remains
+the admitted source. Queue admission still uses the exact reviewed head and success requires an observed
+merged revision.</p>
+<p>When delivery recognizes a forge refusal of the run-branch push due to branch protection or missing
+push permission, it stops with a policy refusal naming the run branch and the forge's message, without another
+agent round. Local work is preserved: let delivery push its run branch, then
+<a href="../observe-and-control/#restart-or-resume-a-failed-run">resume the run</a>. Other push rejections,
+including generic pre-receive hook messages, first return to the repair loop. If the next rejected
+push has the same branch, revision and reason in Git's ref-status line, delivery stops with a plain
+refusal, preserving the work. Changing server messages outside that status line do not reset the
+rule. A different revision or reason gets another repair attempt; a successful or exact-ref-confirmed
+push clears the rejection. This applies to GitHub, GitLab and plain Git delivery. Push failures
+without a rejected ref-status line retain their existing handling.</p>
+<p>Resume starts with fresh rejection memory. Once the cause is removed,
+<a href="../observe-and-control/#restart-or-resume-a-failed-run">select the <code>deliver</code> checkpoint</a> with
+<code>zeroshot resume RUN_ID --from-checkpoint CHECKPOINT_ID</code> to retry the retained candidate without
+another agent round. The resume keeps the current files. Add <code>--discard-workspace-changes</code> only
+to restore the checkpoint's files and index as well, which discards later edits; preserve them
+first. <code>zeroshot resume RUN_ID --restart</code> begins at the graph's entry and can run workers and
+reviewers again before delivery, potentially changing the candidate.</p>
 <p>Delivery preserves review identity across retries and confirms the integrated revision before
 reporting a merge. Comment retries reuse the original publication; captured MR scopes refuse stale
-base/head revisions. Required GitLab merge trains and synthetic merged-results pipelines remain
-pending. Escape standalone GitLab slash commands in comments and MR descriptions.</p>
+base/head revisions. Required GitLab merge trains remain pending; synthetic merged-results
+pipelines do not prove required CI for the captured head.</p>
+<p>Delivery checks unresolved review conversations before requesting merge. Human feedback requires
+fresh repository write/admin access on GitHub or active Developer-or-higher membership on GitLab.
+GitHub App bot feedback is authorized by GitHub's API actor type and stable identity on the bound
+repository when posted; removing the app later does not invalidate it. App actions attributed to a
+human follow that human's permission rule. Names, bot suffixes and comment text confer no authority.</p>
+<p>Authorized findings return through the existing worker and both reviewers. The worker supplies each
+addressed conversation's exact ID and revision, a disposition (<code>addressed</code> or <code>declined</code>) and a concise
+response. After both reviewers accept, trusted delivery posts the response and resolves only that
+unchanged conversation, then confirms resolution with the forge. Edits or new replies require
+reassessment. Forwarding a finding once never counts as resolving it. Unauthorized blocking
+conversations require a repository maintainer; delivery explains the blocker without dispatching
+repair or resolving it. Interrupted confirmation retains the exact reply receipt and approved
+revision: delivery rechecks resolved conversations too and confirms reopening any changed thread
+before repair can proceed. Failed receipt persistence or confirmation keeps resolution and merge blocked. Ignoring PR feedback suppresses
+automated repair and responses while retaining these conversation gates and all forge protections.
+Earlier verified conversation revisions remain checked during later repairs, including CI repairs
+whose worker returns no conversation responses.</p>
+<p>Trusted execution checkpoints preserve the exact reply and verified conversation revision across
+controller recovery, including when a later CI repair returns an empty response list. Restarting or
+rewinding graph work retains the latest owned conversation evidence, even with workspace
+snapshots disabled. Before posting a reply, delivery waits for durable acknowledgement of its
+authenticated author, unique response hash and approved conversation revision. It records the reply ID
+and resolution confirmation as the effects settle. If the forge accepts
+the reply but loses its acknowledgement, delivery reconciles that exact reply; it does not post again
+or ask the worker to repair its own response. Missing or ambiguous publication evidence blocks delivery
+for a maintainer to reconcile. A definitive authentication rejection retires the unposted intent
+before delivery refreshes credentials and retries. These receipts
+remain recoverable while delivery waits on CI or approvals. Delivery rechecks these retained conversations before feedback and merge
+admission. Changes discovered there are durably acknowledged before delivery continues or requests
+a merge, including partial settlement when a forge read fails. Failed acknowledgement preserves the
+previous receipts, including when removing the last conversation, so subsequent feedback and merge
+attempts must retry that checkpoint. Recovery reconciles receipts acknowledged before a runtime or controller failure before
+starting a successor. Compact receipt storage is bounded across repair rounds; reaching its limit stops
+further automated replies and resolution with a maintainer intervention diagnostic.</p>
+<p>When a reviewed response is replayed after recovery, an unrecognized resolved revision requires
+reassessment through the same repair loop.</p>
+<p>A GitHub merge rejection returns to conversation repair only when its complete forge response names
+that blocker and a fresh read confirms it. Unknown API/schema failures retain their normal handling.</p>
+<p>Delivery failures name the project, source and target branches, and the review and head revision
+when known. They also list the last confirmed publication, so a failed <code>--ship</code> can still identify
+the branch and PR/MR already available on the forge. A closed review must be reopened with its
+original branches before resuming. An already merged review can confirm delivery in merge mode
+with a clean workspace at its exact reviewed head; remaining work needs a new run from the target
+branch. When GitLab rejects a merge with HTTP 401 but a fresh authenticated read succeeds, delivery
+reports missing merge permission; grant the token that permission before resuming.</p>
+<p>The GitLab adapter makes slash-leading generated prose literal with a Markdown backslash escape,
+including endpoint descriptions such as <code>/health returns 200</code> and quick-action-looking text such as
+<code>/close</code>. Existing escapes remain unchanged. The same conservative escape applies to slash-leading
+lines inside code examples, without parsing Markdown or maintaining a command catalog. This normalization
+also applies to comments before publication hashing and durable intent; retries reuse the same
+write-once publication.</p>
+<p>Generated GitLab MR titles lose leading <code>Draft:</code>, <code>[Draft]</code>, and <code>(Draft)</code> prefixes (case-insensitively,
+including repeated prefixes). Empty results become <code>Zeroshot change</code>. Titles are limited to 255 Unicode
+characters; shortened titles retain the complete original once in the generated description section.
+The same title normalization runs before generated delivery commits, including repair commits pushed
+to an existing MR, so GitLab's push processing cannot mark it draft from zeroshot's commit message.
+Creation, refresh, and confirmation use the same canonical metadata, including for custom graphs.
+An existing MR without generated markers keeps its description and gains an appended generated section.
+Refresh replaces only the generated markers' contents and preserves surrounding human text; incomplete,
+duplicated or reversed markers are refused. A draft
+deliberately applied after creation keeps its existing title and draft status during refresh.</p>
+<p>GitLab <code>--pr</code> readiness, human-review handoff and <code>--ship</code> merging use the same required-CI policy.
+When the project's <strong>Pipelines must succeed</strong> setting (<code>only_allow_merge_if_pipeline_succeeds</code>) is
+explicitly <code>false</code>, CI is <code>NotRequired</code>: an absent, pending, running, successful, failed, skipped or
+canceled optional pipeline does not gate delivery. This never reports optional CI as <code>Passed</code>, and
+projects without CI gain no new wait. When the setting is <code>true</code>, missing or running captured-head
+CI stays pending, successful CI passes, failed CI follows the repair path, and skipped CI passes
+only if the project explicitly allows it. Missing or unknown policy cannot bypass CI. Drafts,
+conflicts, discussion policy, human approval for merging, and other forge gates still apply;
+merge submission remains SHA-guarded and requires authoritative confirmation of the merged revision.</p>
+<p>On fast-forward and semi-linear GitLab projects (<code>merge_method</code> <code>ff</code> or <code>rebase_merge</code>), a target
+branch that advances after the MR opens makes GitLab report <code>need_rebase</code>. Delivery then fetches the
+exact current target and merges it into the run branch locally, without asking GitLab to rebase, and
+the changed candidate returns through repair and review before it is published again. If GitLab still
+requires a rebase although the candidate already contains that target, delivery stops with a refusal
+naming the merge method and target revision.</p>
+<p>GitLab can omit both merge and squash commit SHAs after a fast-forward merge. Delivery confirms
+completion by proving that the exact reviewed head is on the target branch, including when the
+target has advanced again. Missing evidence keeps the merge unconfirmed.</p>
 <p>Resuming accepts intentional commits pushed to the run branch. If the complete restored candidate
 already matches its published tree and no merge is pending, delivery reuses that commit without another
 work round. Pending merges retain their normal reconciliation path. Different
 local content is preserved and returns to the review loop. Discovery checks every review from the run
-branch before validating its target; retargeted or ambiguous reviews are refused rather than duplicated.
-GitLab briefly rechecks a lagging merge-request head against the branch ref. Persistent disagreement
+branch across bounded complete pages before validating its target; retargeted or ambiguous reviews
+are refused rather than duplicated.
+GitLab briefly rechecks a lagging merge-request head against the branch ref, including after
+publishing an integration and before updating MR metadata. Persistent disagreement
 stops with both revisions in the diagnostic instead of polling indefinitely.</p>
+<p>If a worker rewrites history after publication, delivery refuses further publication. For a local
+run, restoring a checkpoint replaces files and the index but keeps the attached branch at its
+current tip. A checkpoint alone therefore cannot recover the published ancestry.</p>
+<p>To continue the same local run and review without rewinding the branch, first preserve any work
+you need by committing it on the run branch or saving it outside the checkout. Fetch the published
+branch from its delivery remote, merge its head into the run's attached branch, and resolve and
+commit any conflicts. Run the Git commands in the retained run workspace, using its managed
+worktree for <code>--worktree</code> runs. Then select a checkpoint taken before the rewrite:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">git fetch REMOTE refs/heads/BRANCH</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">git merge --no-edit FETCH_HEAD</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go">zeroshot checkpoints RUN_ID</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="go">zeroshot resume RUN_ID --from-checkpoint CHECKPOINT_ID --discard-workspace-changes</span>
+</code></pre></div>
+<p>Use the actual delivery remote and branch for <code>REMOTE</code> and <code>BRANCH</code>. The merge preserves the
+rewritten local commits and adds the published ancestry. The checkpoint restores its candidate
+files and index while keeping that merged tip attached; it discards current tracked, staged,
+untracked, and ignored files. If you cannot merge the histories, keep the old workspace for
+inspection and start a new run on a new feature branch based on the fetched published head.
+Neither procedure requires a force-push.</p>
+<p>For a named target, use <code>zeroshot checkpoints RUN_ID --target NAME</code>, then
+<code>zeroshot resume RUN_ID --from-checkpoint CHECKPOINT_ID --discard-workspace-changes --target NAME</code>
+with a checkpoint taken before the rewrite. The flag makes the target restore its retained checkout
+from that checkpoint; without it the rewritten checkout is kept and delivery refuses again.</p>
+<h2 id="forgejo">Forgejo<a class="headerlink" href="#forgejo" title="Permanent link">&para;</a></h2>
+<p>Forgejo is never identified automatically. Select it with <code>--source-provider source.forgejo</code> and
+<code>--source-base-url https://forge.example</code>, including the installation path when there is one, or
+with the equivalent <code>forge</code> object in a source file, as shown for GitLab:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">zeroshot run --title "Example change" --input task.json \</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">  --template software-change --uniform-runtime-config runtime.json --pr \</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">  --source-provider source.forgejo --source-base-url https://forge.example</span>
+</code></pre></div>
+<p>The Forgejo API uses HTTPS. Git checkout and push can use HTTPS or SSH. For a private certificate
+authority, use the <code>SSL_CERT_FILE</code> setting described above.</p>
+<p>The token is <code>FORGEJO_TOKEN</code> from the delivery connection: the default <code>forgejo</code> connection or the
+connection the delivery node declares, as shown for GitLab above. A self-hosted instance has no
+native login, so local runs read no ambient token and start no CLI for it. The scopes are
+<code>read:user</code> and <code>write:repository</code>, and the token's user needs push access. <code>check_access</code> refuses a
+read-only token before agents start.</p>
+<p>Required checks come from the rule in effect for the target branch, read through the branch
+endpoint: <code>enable_status_check</code> and <code>status_check_contexts</code>, with <code>*</code> and <code>?</code> patterns. Approvals
+come from <code>required_approvals</code>.</p>
+<p><strong>Protect the target branch.</strong> Without an enabled status check, a pull request whose CI has not
+reported yet has no statuses and counts as not required, so <code>--ship</code> can merge before CI starts.
+Enable a status check on the target branch for CI-gated delivery.</p>
+<p>A failed check carries the failed Forgejo Actions job logs into repair, with the same budgets and
+redaction as GitLab. Statuses from other CI systems contribute their status line only. Without
+Actions read access the status lines remain and the diagnostic says why details are missing.</p>
+<p><code>--ship</code> merges with the repository's default merge style when it is allowed, otherwise with the
+first allowed style. It pins the reviewed head with <code>head_commit_id</code>, never forces or schedules a
+merge, and keeps the head branch.</p>
+<p>Zeroshot rechecks the target just before submitting the merge. Forgejo uses the PR's target branch at
+merge time, so avoid retargeting during delivery. If a request's outcome is uncertain, Zeroshot
+observes the PR for confirmation while its controller is active.</p>
+<p><code>mergeable: false</code> is rechecked three times, two seconds apart, before it counts as a conflict,
+because Forgejo also reports it while its own conflict check runs.</p>
+<p>Not supported: review comment intake and conversation resolution, automatic head updates when the
+branch rule blocks outdated branches, and merge queues. A pull request blocked only by such a rule
+waits.</p>
+<h2 id="issue-nodes">Issue nodes<a class="headerlink" href="#issue-nodes" title="Permanent link">&para;</a></h2>
+<p><code>builtin.issue-delivery.write@1</code> is a trusted verifier that files issues and updates existing
+issues on the run's source forge. It uses no agent or model. Bind it with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"issue_delivery"</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">"maxIssues"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">"destinations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://github.com/acme/roadmap"</span><span class="p">],</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">"connections"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"github"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"GH_TOKEN"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>destinations</code> defaults to the source repository; an explicit empty list permits no destination.
+All destinations must be repository URLs on the source forge's provider and web base; a source
+without a remote is on GitHub.com.
+GitHub Enterprise, GitLab subgroups and HTTPS instances installed under a path prefix are supported.
+GitLab namespace and project names such as <code>issues</code> or <code>commit</code> are accepted; <code>/-/</code> separates
+project routes from repository paths.
+Use <code>gitlab.GITLAB_TOKEN</code> or <code>forgejo.FORGEJO_TOKEN</code> for those forges. GitHub tokens need
+<strong>Issues: write</strong>, GitLab tokens need <strong>api</strong> scope (a project token reaches only its own project),
+and Forgejo tokens need <strong>write:issue</strong>, with access to each destination.</p>
+<p>Before the first issue write, the node checks the server version using the same supported versions
+listed above. Unsupported or unidentifiable servers refuse the list without writing. This read-only
+check is cancellable and cached for the running controller; a resumed controller checks again.
+GitHub Cloud does not need Enterprise metadata. Empty lists and local input refusals make no request.</p>
+<p>The input has one field, <code>issues</code>, normally bound from upstream structured output or run input:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"issues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/acme/roadmap"</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Checkout fails for large carts"</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Steps to reproduce…"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"bug"</span><span class="p">],</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"First note"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Second note"</span><span class="p">]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/acme/roadmap/issues/123#issuecomment-9"</span><span class="p">,</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">      </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"confirmed"</span><span class="p">],</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">      </span><span class="nt">"removeLabels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"needs-triage"</span><span class="p">],</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">      </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Fixed by this run."</span><span class="p">],</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">      </span><span class="nt">"close"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="p">}</span>
+</code></pre></div>
+<p>A repository URL requires <code>title</code>, and accepts <code>body</code>, <code>labels</code> and <code>comments</code>. An issue URL
+accepts only <code>labels</code>, <code>removeLabels</code>, <code>comments</code> and <code>close</code>. Existing titles and bodies cannot
+be edited. Optional <code>null</code> values mean absent. Unknown fields and a label in both label lists
+are refused. GitHub and Forgejo issue paths are <code>/owner/repo/issues/NUMBER</code>; GitLab uses
+<code>/group/subgroup/project/-/issues/IID</code>. Query strings and fragments are dropped. Pull request
+and merge request URL forms are refused. Self-hosted source base URLs may include an installation
+prefix, including GitHub Enterprise; destinations include that same prefix.
+<strong>On GitHub and Forgejo, an issue URL whose number
+belongs to a pull request acts on that pull request.</strong></p>
+<p>The node checks the entire list before the first write. Every local refusal identifies its entry
+and writes nothing. <code>maxIssues</code> defaults to 10 and permits 1–1,000 entries per execution. Each of
+<code>labels</code>, <code>removeLabels</code> and <code>comments</code> permits 100 items per entry. There is no separate text-size
+limit: the existing 1 MiB node-input ceiling and the forge's own limits apply. An empty list succeeds.</p>
+<p>New issues are created with their labels, then comments are posted in order. Existing issues add
+labels, remove labels, post comments in order, then close last. An entry stops at its first failure.
+Removing a label the issue does not carry and closing an already closed issue succeed. Labels
+are tried without creating label definitions or checking permissions beforehand. GitLab may create
+unknown labels as part of its issue API operation. Forgejo needs label IDs, so the node reads and
+caches each repository's label catalogue per execution; an unknown added label fails that entry
+before filing. In a live GitHub test, creating an issue with an unknown label under a token with
+repository write access also created that label. GitHub may silently drop labels the token cannot
+set; that is accepted. The node never calls a label-definition mutation endpoint itself.</p>
+<p>Not-found, gone, locked and validation refusals fail that entry and allow later entries to run.
+Long forge reasons may be abbreviated in diagnostics; this does not stop later entries.
+Every failed entry and its forge reason are recorded separately in the run log. The final error
+carries a bounded summary and points to those logs, which also list issue URLs written, including
+partial entries. Authentication rejection, rate limits, server errors and network failures stop the list.
+Continuing the run sends what remains. There is no automatic mutation retry.</p>
+<p>Confirmed issue creations and comments are recorded outside workspace rollback, per run lineage
+and logical node, across loops, mapped items and continuations. Creation identity is destination,
+title and body. Comment identity is issue, text and occurrence among identical comments in its entry.
+Repeating a created issue with extra comments sends only the new comments. Label changes and close
+are sent again. If execution stops after a write but before its record is durable, the next execution
+sends that write again: one duplicate per interruption is possible. There is no attempted state,
+hidden text marker or forge search. All issue-node writes in a run are serial; GitHub content creation
+is paced. GitLab quick-action lines in descriptions and comments are escaped so text stays literal.</p>
+<p>Output is exactly <code>{"issues":[{"url":"https://github.com/acme/roadmap/issues/123"}]}</code>: one issue
+web URL per input entry, in order. It contains no comment URLs. The schemas are exposed as
+<code>native_v2_issue_delivery::issue_input_schema</code> and <code>issue_result_schema</code>; declare no verifier
+signals and a null diagnostic. Bind <code>issues</code> from state and consume the output using ordinary
+write bindings. Strict agent output lanes normalize optional <code>null</code> fields before binding.
+Caller input keeps its authored types; the node also accepts narrower input schemas that omit
+unused optionals or type them as <code>null</code>.</p>
+<p>Issue nodes may appear anywhere an executable may appear, including loops and maps, after Git
+delivery or comment delivery, and several times in one graph. They do not modify the workspace or
+satisfy a required-delivery policy. Local and Docker targets retain the records. Other hosts must
+advertise <code>openengine.issue-delivery/v1</code> and supply durable lineage storage; unsupported hosts
+refuse before work starts.</p>
 
 
 
@@ -2092,7 +2909,7 @@ stops with both revisions in the diagnostic instead of polling indefinitely.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    Last updated <time datetime="2026-11-08">8 November 2026</time>
+    Last updated <time datetime="2026-12-05">5 December 2026</time>
   </span>
 
     
@@ -2128,7 +2945,7 @@ stops with both revisions in the diagnostic instead of polling indefinitely.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../code-review/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Review a PR in depth">
+          <a href="../issue-trackers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Work from a Jira or Linear issue">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2138,7 +2955,7 @@ stops with both revisions in the diagnostic instead of polling indefinitely.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Review a PR in depth
+                Work from a Jira or Linear issue
               </div>
             </div>
           </a>
@@ -2194,6 +3011,14 @@ stops with both revisions in the diagnostic instead of polling indefinitely.</p>
     
     
     
+    <a href="https://zeroshot.sh/blog/?utm_source=github&utm_medium=docs&utm_campaign=zeroshot" target="_blank" rel="noopener" title="Research blog" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m368.5 18.3-50.1 50.1 125.3 125.3 50.1-50.1c21.9-21.9 21.9-57.3 0-79.2l-46.1-46.1c-21.9-21.9-57.3-21.9-79.2 0m-89.2 78.9-.5.1-144.1 43.2c-19.9 6-35.7 21.2-42.3 41L3.8 445.8c-2.9 8.7-1.9 18.2 2.5 26l155.4-155.4c-1.1-4-1.6-8.1-1.6-12.4 0-26.5 21.5-48 48-48s48 21.5 48 48-21.5 48-48 48c-4.3 0-8.5-.6-12.4-1.6L40.3 505.7c7.8 4.4 17.2 5.4 26 2.5l264.3-88.6c19.7-6.6 35-22.4 41-42.3l43.2-144.1.1-.5L279.4 97.2z"/></svg>
+    </a>
+  
+    
+    
+    
+    
       
       
     
@@ -2230,8 +3055,19 @@ stops with both revisions in the diagnostic instead of polling indefinitely.</p>
       
       
     
-    <a href="https://x.com/OpenEngineCo" target="_blank" rel="noopener" title="x.com" class="md-social__link">
+    <a href="https://x.com/OpenEngineHQ" target="_blank" rel="noopener" title="x.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.instagram.com/theopenengine/" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
 </div>
@@ -2252,8 +3088,13 @@ stops with both revisions in the diagnostic instead of polling indefinitely.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
+        <script src="../../javascripts/command-wrap.js"></script>
+      
     
+  <script type="module" src="https://zeroshot.sh/journey-entry.js"></script>
+
   </body>
 </html>

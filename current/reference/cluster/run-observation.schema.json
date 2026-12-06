@@ -10,11 +10,29 @@
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
         },
+        "mapIndices": {
+          "description": "Zero-based map indices, outermost first; empty outside maps.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
         "node": {
           "maxLength": 128,
           "minLength": 1,
           "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
           "type": "string"
+        },
+        "startedAt": {
+          "description": "Ledger recording time of this execution's `NodeStarted`, in Unix milliseconds.\nOmitted when unknown; not a precise provider start measurement.",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       },
       "required": [
@@ -73,6 +91,40 @@
         }
       ]
     },
+    "CheckpointId": {
+      "description": "Opaque run-scoped checkpoint identity. Clients must not interpret its spelling.",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+      "type": "string"
+    },
+    "ControllerObservation": {
+      "additionalProperties": false,
+      "description": "Availability observed by a reader, separate from the run's durable status.",
+      "properties": {
+        "observedAt": {
+          "description": "Time of this check, not the time the controller stopped.",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/$defs/ControllerState"
+        }
+      },
+      "required": [
+        "state",
+        "observedAt"
+      ],
+      "type": "object"
+    },
+    "ControllerState": {
+      "enum": [
+        "lost",
+        "unknown"
+      ],
+      "type": "string"
+    },
     "DomainErrorData": {
       "properties": {
         "code": {
@@ -85,10 +137,48 @@
       ],
       "type": "object"
     },
+    "ExhaustedLoop": {
+      "additionalProperties": false,
+      "description": "One completed exhausted loop visit, counted by the reducer rather than worker attempts.",
+      "properties": {
+        "completedIterations": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mapIndices": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "node": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "completedIterations"
+      ],
+      "type": "object"
+    },
     "FailureContext": {
       "additionalProperties": false,
       "description": "The known runtime cause and recent recorded node failures are deliberately separate.\nRecorded failures are evidence; retries or parallel branches may have recovered from them.",
       "properties": {
+        "exhaustedLoops": {
+          "description": "Latest exhausted visit per loop node and map path.",
+          "items": {
+            "$ref": "#/$defs/ExhaustedLoop"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
         "incomplete": {
           "default": false,
           "type": "boolean"
@@ -105,6 +195,14 @@
         },
         "recorded": {
           "default": [],
+          "items": {
+            "$ref": "#/$defs/FailureDiagnostic"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "verifiers": {
+          "description": "Latest recorded result per verifier node and map path, oldest first.",
           "items": {
             "$ref": "#/$defs/FailureDiagnostic"
           },
@@ -142,6 +240,261 @@
       },
       "required": [
         "message"
+      ],
+      "type": "object"
+    },
+    "FileAddress": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/FilePath"
+        },
+        "scope": {
+          "$ref": "#/$defs/FileScope"
+        }
+      },
+      "required": [
+        "scope",
+        "path"
+      ],
+      "type": "object"
+    },
+    "FilePath": {
+      "description": "Portable slash-separated names, with no aliases on supported filesystems. Empty denotes the\nselected root only; addresses require a nonempty path. Case collisions within a tree are invalid.",
+      "type": "string"
+    },
+    "FileScope": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "user",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "org",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "run",
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "runId"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "FileSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/FileAddress"
+        },
+        "member": {
+          "$ref": "#/$defs/FilePath"
+        }
+      },
+      "required": [
+        "address",
+        "member"
+      ],
+      "type": "object"
+    },
+    "InboxEntry": {
+      "additionalProperties": false,
+      "description": "A bounded inbox row; text, shape and answers are available only through show.",
+      "properties": {
+        "createdAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "expiresAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "node": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        "partId": {
+          "description": "Part that owns this record.",
+          "type": "string"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VectorId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runId": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "state": {
+          "$ref": "#/$defs/RequestState"
+        }
+      },
+      "required": [
+        "runId",
+        "partId",
+        "node",
+        "createdAt",
+        "expiresAt",
+        "state"
+      ],
+      "type": "object"
+    },
+    "InboxListParams": {
+      "additionalProperties": false,
+      "description": "Lists requests pending in current parts, ordered by logical run and request ID.",
+      "properties": {
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "includeRequestIds": {
+          "description": "Opt into per-request rows for running and suspended parts. Omission preserves the v1 list.",
+          "type": "boolean"
+        },
+        "limit": {
+          "format": "uint32",
+          "maximum": 100,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "InboxListResult": {
+      "additionalProperties": false,
+      "properties": {
+        "nextAfter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requests": {
+          "items": {
+            "$ref": "#/$defs/InboxEntry"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "requests"
+      ],
+      "type": "object"
+    },
+    "InboxShowParams": {
+      "additionalProperties": false,
+      "properties": {
+        "partId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VectorId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "runId"
+      ],
+      "type": "object"
+    },
+    "InboxShowResult": {
+      "additionalProperties": false,
+      "description": "The request made by this run, including its current disposition and continuation.",
+      "properties": {
+        "createdAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "node": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        "partId": {
+          "description": "Part that owns this record.",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RunRequest"
+        },
+        "runId": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/RequestState"
+        },
+        "successorPartId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "runId",
+        "partId",
+        "node",
+        "createdAt",
+        "request",
+        "state"
       ],
       "type": "object"
     },
@@ -357,6 +710,98 @@
           "type": "string"
         },
         "params": {
+          "$ref": "#/$defs/InboxListParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "type": "object"
+    },
+    "JsonRpcRequest6": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/InboxShowParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "type": "object"
+    },
+    "JsonRpcRequest7": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/RunVectorsParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "type": "object"
+    },
+    "JsonRpcRequest8": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/RunVectorParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "type": "object"
+    },
+    "JsonRpcRequest9": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
           "$ref": "#/$defs/RunForceParams"
         }
       },
@@ -412,6 +857,46 @@
       "anyOf": [
         {
           "$ref": "#/$defs/JsonRpcSuccess5"
+        },
+        {
+          "$ref": "#/$defs/JsonRpcErrorResponse"
+        }
+      ]
+    },
+    "JsonRpcResponse6": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JsonRpcSuccess6"
+        },
+        {
+          "$ref": "#/$defs/JsonRpcErrorResponse"
+        }
+      ]
+    },
+    "JsonRpcResponse7": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JsonRpcSuccess7"
+        },
+        {
+          "$ref": "#/$defs/JsonRpcErrorResponse"
+        }
+      ]
+    },
+    "JsonRpcResponse8": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JsonRpcSuccess8"
+        },
+        {
+          "$ref": "#/$defs/JsonRpcErrorResponse"
+        }
+      ]
+    },
+    "JsonRpcResponse9": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JsonRpcSuccess9"
         },
         {
           "$ref": "#/$defs/JsonRpcErrorResponse"
@@ -503,6 +988,82 @@
           "type": "string"
         },
         "result": {
+          "$ref": "#/$defs/InboxListResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "type": "object"
+    },
+    "JsonRpcSuccess6": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/InboxShowResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "type": "object"
+    },
+    "JsonRpcSuccess7": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/RunVectorsResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "type": "object"
+    },
+    "JsonRpcSuccess8": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/RunVectorResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "type": "object"
+    },
+    "JsonRpcSuccess9": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "jsonrpc": {
+          "type": "string"
+        },
+        "result": {
           "$ref": "#/$defs/RunForceResult"
         }
       },
@@ -549,6 +1110,273 @@
       ],
       "type": "object"
     },
+    "NetworkSteer": {
+      "additionalProperties": false,
+      "properties": {
+        "networks": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "origin": {
+          "$ref": "#/$defs/SteerOrigin"
+        }
+      },
+      "required": [
+        "networks",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "NodeInstructions": {
+      "maxLength": 262144,
+      "minLength": 1,
+      "pattern": "^[^\\u0000]*[^\\s\\u0000][^\\u0000]*$",
+      "type": "string"
+    },
+    "PayloadType": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "null",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "boolean",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "integer",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "number",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "string",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "filepath",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "additionalProperties": {
+                "$ref": "#/$defs/RecordField"
+              },
+              "propertyNames": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "kind": {
+              "const": "record",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "fields"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "$ref": "#/$defs/PayloadType"
+            },
+            "kind": {
+              "const": "array",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "enum",
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                "type": "string"
+              },
+              "maxItems": 4096,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "kind",
+            "values"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PublishedFile": {
+      "description": "Managed references retain captured bytes. Local references resolve the current working file.\nNeither form contains file bytes or changes the graph's authored JSON result.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "$ref": "#/$defs/FileAddress"
+            },
+            "kind": {
+              "const": "managed",
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "address"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "local",
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "root": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "root",
+            "path"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RecordField": {
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/PayloadType"
+        }
+      },
+      "required": [
+        "type",
+        "required"
+      ],
+      "type": "object"
+    },
+    "RequestAnswer": {
+      "additionalProperties": false,
+      "description": "A person's complete verifier result; diagnostics and artifacts remain host-owned.",
+      "properties": {
+        "output": true,
+        "signals": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "signals",
+        "output"
+      ],
+      "type": "object"
+    },
     "RequestId": {
       "anyOf": [
         {
@@ -559,6 +1387,15 @@
           "type": "integer"
         }
       ]
+    },
+    "RequestState": {
+      "enum": [
+        "pending",
+        "answered",
+        "expired",
+        "stopped"
+      ],
+      "type": "string"
     },
     "ResolvedGitRemote": {
       "additionalProperties": false,
@@ -688,6 +1525,10 @@
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
         },
+        "partId": {
+          "description": "Part that owns this record.",
+          "type": "string"
+        },
         "runId": {
           "type": "string"
         },
@@ -698,6 +1539,7 @@
       "required": [
         "subscriptionId",
         "runId",
+        "partId",
         "execution",
         "event"
       ],
@@ -712,6 +1554,13 @@
           "minLength": 1,
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
+        },
+        "partId": {
+          "description": "Select one physical part of this run. Omission addresses the logical run.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "runId": {
           "type": "string"
@@ -732,6 +1581,10 @@
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
         },
+        "partId": {
+          "description": "Part that owns this record.",
+          "type": "string"
+        },
         "runId": {
           "type": "string"
         },
@@ -742,6 +1595,7 @@
       "required": [
         "subscriptionId",
         "runId",
+        "partId",
         "execution"
       ],
       "type": "object"
@@ -750,6 +1604,13 @@
       "additionalProperties": false,
       "description": "Requests the MVP's only stop mode: force. Repeated requests are idempotent at the run ledger.",
       "properties": {
+        "partId": {
+          "description": "When supplied, the observed part must still be current.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "runId": {
           "type": "string"
         }
@@ -767,13 +1628,46 @@
           "description": "Durable cursor after the force request was recorded.",
           "type": "string"
         },
+        "contextSources": {
+          "items": {
+            "$ref": "#/$defs/ResolvedSource"
+          },
+          "type": "array"
+        },
+        "controller": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ControllerObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Omitted for responding controllers and finished runs. Never durable run state."
+        },
+        "currentPartId": {
+          "description": "Latest accepted part, including when inspecting an earlier part.",
+          "type": "string"
+        },
+        "omittedSteers": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "partId": {
+          "description": "Part whose state is projected.",
+          "type": "string"
+        },
         "runId": {
           "description": "Public identity of the run whose force request was recorded.",
           "type": "string"
         },
         "size": {
-          "$ref": "#/$defs/RunSize",
-          "description": "Immutable execution size selected for the run."
+          "description": "Immutable execution size selected for the run.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string"
         },
         "source": {
           "anyOf": [
@@ -790,6 +1684,12 @@
           "$ref": "#/$defs/RunStatus",
           "description": "Public phase projected after the force request was recorded."
         },
+        "steers": {
+          "items": {
+            "$ref": "#/$defs/RunSteer"
+          },
+          "type": "array"
+        },
         "title": {
           "description": "Immutable title captured when the run was admitted.",
           "maxLength": 256,
@@ -797,12 +1697,24 @@
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
         },
+        "workspace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunWorkspace"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "workspaceRecovery": {
           "$ref": "#/$defs/WorkspaceRecovery"
         }
       },
       "required": [
         "runId",
+        "partId",
+        "currentPartId",
         "title",
         "size",
         "atCursor",
@@ -826,6 +1738,19 @@
             "null"
           ]
         },
+        "mapIndices": {
+          "description": "Zero-based map indices of the associated execution; empty outside maps.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "partId": {
+          "description": "Part that owns this record.",
+          "type": "string"
+        },
         "record": {
           "$ref": "#/$defs/LogRecord"
         },
@@ -845,6 +1770,7 @@
       "required": [
         "subscriptionId",
         "runId",
+        "partId",
         "cursor",
         "timestamp",
         "record"
@@ -865,6 +1791,13 @@
           ]
         },
         "fromCursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partId": {
+          "description": "Select one physical part of this run. Omission addresses the logical run.",
           "type": [
             "string",
             "null"
@@ -903,6 +1836,15 @@
       "additionalProperties": false,
       "description": "Runtime-owned metadata accompanying terminal status and retained run history.",
       "properties": {
+        "artifacts": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+              "$ref": "#/$defs/PublishedFile"
+            }
+          },
+          "type": "object"
+        },
         "deliveryReceipt": {
           "description": "Confirmed native delivery evidence, independent of the graph's terminal output."
         },
@@ -919,15 +1861,60 @@
       },
       "type": "object"
     },
-    "RunSize": {
-      "enum": [
-        "small",
-        "medium",
-        "large",
-        "xl",
-        "gpu_t4"
+    "RunRequest": {
+      "additionalProperties": false,
+      "description": "The question and result shape declared by a host-run request verifier.",
+      "properties": {
+        "artifacts": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+              "$ref": "#/$defs/PublishedFile"
+            }
+          },
+          "type": "object"
+        },
+        "expiresAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "output": {
+          "$ref": "#/$defs/PayloadType"
+        },
+        "signals": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                "type": "string"
+              },
+              "maxItems": 4096,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "signals",
+        "output",
+        "expiresAt"
       ],
-      "type": "string"
+      "type": "object"
     },
     "RunStatus": {
       "description": "Public run state. The closed phase variants make impossible combinations unrepresentable:\nadmitted runs have no execution, stopping means force was requested, and finished runs have\nexactly one terminal result and no active execution. Running/stopping report every active\nexecution rather than a single \"current worker\" slot.",
@@ -954,9 +1941,23 @@
               },
               "type": "array"
             },
+            "graphResult": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TerminalResult"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Recorded graph outcome while postmortem and finalization are still pending.\nOnly `Finished.terminalResult` determines the final run outcome."
+            },
             "phase": {
               "const": "running",
               "type": "string"
+            },
+            "suspendRequested": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -974,6 +1975,17 @@
               },
               "type": "array"
             },
+            "graphResult": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TerminalResult"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Recorded graph outcome retained while stopping finalization."
+            },
             "phase": {
               "const": "stopping",
               "type": "string"
@@ -984,6 +1996,109 @@
             "activeExecutions"
           ],
           "type": "object"
+        },
+        {
+          "description": "Durable end of an attempt whose graph can continue in a successor.",
+          "oneOf": [
+            {
+              "properties": {
+                "createdAt": {
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "node": {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                  "type": "string"
+                },
+                "reason": {
+                  "const": "request",
+                  "type": "string"
+                },
+                "request": {
+                  "$ref": "#/$defs/RunRequest"
+                }
+              },
+              "required": [
+                "reason",
+                "node",
+                "createdAt",
+                "request"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "createdAt": {
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "node": {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                  "type": "string"
+                },
+                "reason": {
+                  "const": "command",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "node",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "createdAt": {
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "node": {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                  "type": "string"
+                },
+                "reason": {
+                  "const": "wait",
+                  "type": "string"
+                },
+                "wait": {
+                  "$ref": "#/$defs/RunWait"
+                }
+              },
+              "required": [
+                "reason",
+                "node",
+                "createdAt",
+                "wait"
+              ],
+              "type": "object"
+            }
+          ],
+          "properties": {
+            "metadata": {
+              "$ref": "#/$defs/RunMetadata",
+              "default": {}
+            },
+            "phase": {
+              "const": "suspended",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object",
+          "unevaluatedProperties": false
         },
         {
           "additionalProperties": false,
@@ -1011,6 +2126,13 @@
     "RunStatusParams": {
       "additionalProperties": false,
       "properties": {
+        "partId": {
+          "description": "Select one physical part of this run. Omission addresses the logical run.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "runId": {
           "type": "string"
         }
@@ -1026,11 +2148,44 @@
         "atCursor": {
           "type": "string"
         },
+        "contextSources": {
+          "items": {
+            "$ref": "#/$defs/ResolvedSource"
+          },
+          "type": "array"
+        },
+        "controller": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ControllerObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Omitted for responding controllers and finished runs. Never durable run state."
+        },
+        "currentPartId": {
+          "description": "Latest accepted part, including when inspecting an earlier part.",
+          "type": "string"
+        },
+        "omittedSteers": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "partId": {
+          "description": "Part whose state is projected.",
+          "type": "string"
+        },
         "runId": {
           "type": "string"
         },
         "size": {
-          "$ref": "#/$defs/RunSize"
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string"
         },
         "source": {
           "anyOf": [
@@ -1045,11 +2200,27 @@
         "status": {
           "$ref": "#/$defs/RunStatus"
         },
+        "steers": {
+          "items": {
+            "$ref": "#/$defs/RunSteer"
+          },
+          "type": "array"
+        },
         "title": {
           "maxLength": 256,
           "minLength": 1,
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
+        },
+        "workspace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunWorkspace"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "workspaceRecovery": {
           "$ref": "#/$defs/WorkspaceRecovery"
@@ -1057,6 +2228,8 @@
       },
       "required": [
         "runId",
+        "partId",
+        "currentPartId",
         "title",
         "size",
         "atCursor",
@@ -1064,18 +2237,749 @@
       ],
       "type": "object"
     },
-    "RunWatchEventNotification": {
+    "RunSteer": {
       "additionalProperties": false,
-      "description": "One durable public status projection. `cursor` is stable run history, not a connection-local\nsequence; clients resume strictly after it.",
       "properties": {
-        "cursor": {
+        "createdAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "excerpt": {
+          "type": "string"
+        },
+        "executions": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "executionsOmitted": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "mode": {
+          "$ref": "#/$defs/SteeringMode",
+          "default": "standing"
+        },
+        "network": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NetworkSteer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "node": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "receivedExecutions": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "textBytes": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "createdAt",
+        "textBytes",
+        "excerpt",
+        "receivedExecutions",
+        "executions"
+      ],
+      "type": "object"
+    },
+    "RunVectorParams": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "partId": {
+          "description": "Select one physical part of this run. Omission addresses the logical run.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "runId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "runId",
+        "id"
+      ],
+      "type": "object"
+    },
+    "RunVectorResult": {
+      "description": "Full vector content. Kept separate from page response bounds.",
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "steer",
+              "type": "string"
+            },
+            "mode": {
+              "$ref": "#/$defs/SteeringMode",
+              "default": "standing"
+            },
+            "network": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NetworkSteer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "text": {
+              "$ref": "#/$defs/NodeInstructions"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "conversation": {
+              "type": "string"
+            },
+            "execution": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+              "type": "string"
+            },
+            "kind": {
+              "const": "steer_receipt",
+              "type": "string"
+            },
+            "nodeInstance": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "steerId": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "steerId",
+            "conversation",
+            "execution",
+            "nodeInstance"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "artifacts": {
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+                  "$ref": "#/$defs/PublishedFile"
+                }
+              },
+              "type": "object"
+            },
+            "expiresAt": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "request",
+              "type": "string"
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            "output": {
+              "$ref": "#/$defs/PayloadType"
+            },
+            "signals": {
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+                  "items": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                  },
+                  "maxItems": 4096,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "type": "object"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "node",
+            "text",
+            "signals",
+            "output",
+            "expiresAt"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "answer": {
+              "$ref": "#/$defs/RequestAnswer"
+            },
+            "kind": {
+              "const": "answer",
+              "type": "string"
+            },
+            "requestId": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "requestId",
+            "answer"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "expiry",
+              "type": "string"
+            },
+            "requestId": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "requestId"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "suspend_request",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "suspension",
+              "type": "string"
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/VectorSuspensionReason"
+            }
+          },
+          "required": [
+            "kind",
+            "reason",
+            "node"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "checkpointId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CheckpointId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present when the operator explicitly rewound to a named checkpoint."
+            },
+            "historyThrough": {
+              "description": "Exact surviving public history boundary on an accepted rewind. Omitted for append.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "continuation",
+              "type": "string"
+            },
+            "resumedFrom": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "resumedFrom"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "dueAt": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "wait",
+              "type": "string"
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "node",
+            "dueAt"
+          ],
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "createdAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "partId": {
+          "$ref": "#/$defs/VectorId",
+          "description": "Physical part that originally recorded this vector, including inherited entries."
+        },
+        "runId": {
+          "$ref": "#/$defs/VectorId"
+        }
+      },
+      "required": [
+        "id",
+        "runId",
+        "partId",
+        "createdAt"
+      ],
+      "type": "object"
+    },
+    "RunVectorSummary": {
+      "description": "Bounded list projection. Full text, schemas and answers require run/vector.",
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "steer",
+              "type": "string"
+            },
+            "mode": {
+              "$ref": "#/$defs/SteeringMode",
+              "default": "standing"
+            },
+            "network": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NetworkSteer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "textBytes": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "textBytes"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "execution": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+              "type": "string"
+            },
+            "kind": {
+              "const": "steer_receipt",
+              "type": "string"
+            },
+            "steerId": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "steerId",
+            "execution"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "suspend_request",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "suspension",
+              "type": "string"
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/VectorSuspensionReason"
+            }
+          },
+          "required": [
+            "kind",
+            "reason",
+            "node"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "checkpointId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CheckpointId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present when the operator explicitly rewound to a named checkpoint."
+            },
+            "kind": {
+              "const": "continuation",
+              "type": "string"
+            },
+            "resumedFrom": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "resumedFrom"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "dueAt": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "wait",
+              "type": "string"
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "node",
+            "dueAt"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "expiresAt": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "request",
+              "type": "string"
+            },
+            "node": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "node",
+            "expiresAt"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "answer",
+              "type": "string"
+            },
+            "requestId": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "requestId"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "expiry",
+              "type": "string"
+            },
+            "requestId": {
+              "$ref": "#/$defs/VectorId"
+            }
+          },
+          "required": [
+            "kind",
+            "requestId"
+          ],
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "createdAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "partId": {
+          "$ref": "#/$defs/VectorId"
+        },
+        "runId": {
+          "$ref": "#/$defs/VectorId"
+        }
+      },
+      "required": [
+        "id",
+        "runId",
+        "partId",
+        "createdAt"
+      ],
+      "type": "object"
+    },
+    "RunVectorsParams": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VectorId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit": {
+          "format": "uint32",
+          "maximum": 100,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "partId": {
+          "description": "Select one physical part of this run. Omission addresses the logical run.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "runId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "runId"
+      ],
+      "type": "object"
+    },
+    "RunVectorsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "nextAfter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VectorId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partId": {
+          "description": "Part that owns this record.",
           "type": "string"
         },
         "runId": {
           "type": "string"
         },
+        "vectors": {
+          "items": {
+            "$ref": "#/$defs/RunVectorSummary"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "runId",
+        "partId",
+        "vectors"
+      ],
+      "type": "object"
+    },
+    "RunWait": {
+      "additionalProperties": false,
+      "description": "Absolute wall-clock deadline of a wait.",
+      "properties": {
+        "dueAt": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dueAt"
+      ],
+      "type": "object"
+    },
+    "RunWatchEventNotification": {
+      "additionalProperties": false,
+      "description": "One durable public status projection. `cursor` is stable run history, not a connection-local\nsequence; clients resume strictly after it.",
+      "properties": {
+        "contextSources": {
+          "items": {
+            "$ref": "#/$defs/ResolvedSource"
+          },
+          "type": "array"
+        },
+        "cursor": {
+          "type": "string"
+        },
+        "partId": {
+          "description": "Part that owns this record.",
+          "type": "string"
+        },
+        "recordedAt": {
+          "description": "Ledger recording time of the event producing this projection, in Unix milliseconds.\nCursor alone defines ordering. Imported history carries its import time; old times\nremain unknown rather than estimated.",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "runId": {
+          "type": "string"
+        },
         "size": {
-          "$ref": "#/$defs/RunSize"
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string"
         },
         "source": {
           "anyOf": [
@@ -1098,11 +3002,22 @@
           "minLength": 1,
           "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
           "type": "string"
+        },
+        "workspace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunWorkspace"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "subscriptionId",
         "runId",
+        "partId",
         "title",
         "size",
         "cursor",
@@ -1115,6 +3030,13 @@
       "description": "Establishes a durable run watch.\n\n`fromCursor` is exclusive. Reconnecting with the last delivered cursor therefore returns each\nlater watch record once, with no replayed boundary record and no skipped later record.",
       "properties": {
         "fromCursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partId": {
+          "description": "Select one physical part of this run. Omission addresses the logical run.",
           "type": [
             "string",
             "null"
@@ -1146,6 +3068,35 @@
         "subscriptionId",
         "runId",
         "atCursor"
+      ],
+      "type": "object"
+    },
+    "RunWorkspace": {
+      "additionalProperties": false,
+      "properties": {
+        "copyRoot": {
+          "description": "Local only: freeze the selected working folder's contents at the managed root.",
+          "type": "boolean"
+        },
+        "localDirectory": {
+          "description": "Exact local working folder; absent on contained placements.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placement": {
+          "$ref": "#/$defs/WorkspacePlacement"
+        },
+        "seeds": {
+          "items": {
+            "$ref": "#/$defs/FileSelection"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "placement"
       ],
       "type": "object"
     },
@@ -1181,6 +3132,41 @@
         "repository"
       ],
       "type": "object"
+    },
+    "SteerOrigin": {
+      "additionalProperties": false,
+      "properties": {
+        "execution": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string"
+        },
+        "node": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        "nodeInstance": {
+          "format": "uint64",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "node",
+        "nodeInstance",
+        "execution"
+      ],
+      "type": "object"
+    },
+    "SteeringMode": {
+      "enum": [
+        "once",
+        "standing"
+      ],
+      "type": "string"
     },
     "TerminalResult": {
       "description": "Authoritative terminal value for backends that can durably reconstruct a completed graph.\n\nThis is additive to [`GetResult`]: backends that do not yet expose terminal values leave the\noptional field absent, including when their status is already `finished`.",
@@ -1273,6 +3259,27 @@
       ],
       "type": "object"
     },
+    "VectorId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "type": "string"
+    },
+    "VectorSuspensionReason": {
+      "enum": [
+        "command",
+        "wait",
+        "request"
+      ],
+      "type": "string"
+    },
+    "WorkspacePlacement": {
+      "enum": [
+        "in_place",
+        "managed"
+      ],
+      "type": "string"
+    },
     "WorkspaceRecovery": {
       "additionalProperties": false,
       "description": "Public recovery state. It never contains credentials, workspace paths, or checkpoint bytes.",
@@ -1330,10 +3337,22 @@
       "$ref": "#/$defs/JsonRpcResponse4"
     },
     "force_request": {
-      "$ref": "#/$defs/JsonRpcRequest5"
+      "$ref": "#/$defs/JsonRpcRequest9"
     },
     "force_response": {
+      "$ref": "#/$defs/JsonRpcResponse9"
+    },
+    "inbox_list_request": {
+      "$ref": "#/$defs/JsonRpcRequest5"
+    },
+    "inbox_list_response": {
       "$ref": "#/$defs/JsonRpcResponse5"
+    },
+    "inbox_show_request": {
+      "$ref": "#/$defs/JsonRpcRequest6"
+    },
+    "inbox_show_response": {
+      "$ref": "#/$defs/JsonRpcResponse6"
     },
     "log_event_notification": {
       "$ref": "#/$defs/JsonRpcNotification2"
@@ -1349,6 +3368,24 @@
     },
     "status_response": {
       "$ref": "#/$defs/JsonRpcResponse"
+    },
+    "suspend_request": {
+      "$ref": "#/$defs/JsonRpcRequest"
+    },
+    "suspend_response": {
+      "$ref": "#/$defs/JsonRpcResponse"
+    },
+    "vector_request": {
+      "$ref": "#/$defs/JsonRpcRequest8"
+    },
+    "vector_response": {
+      "$ref": "#/$defs/JsonRpcResponse8"
+    },
+    "vectors_request": {
+      "$ref": "#/$defs/JsonRpcRequest7"
+    },
+    "vectors_response": {
+      "$ref": "#/$defs/JsonRpcResponse7"
     },
     "watch_event_notification": {
       "$ref": "#/$defs/JsonRpcNotification"
@@ -1372,6 +3409,16 @@
     "attach_request",
     "attach_response",
     "attach_event_notification",
+    "suspend_request",
+    "suspend_response",
+    "inbox_list_request",
+    "inbox_list_response",
+    "inbox_show_request",
+    "inbox_show_response",
+    "vectors_request",
+    "vectors_response",
+    "vector_request",
+    "vector_response",
     "force_request",
     "force_response"
   ],

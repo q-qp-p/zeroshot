@@ -26,7 +26,7 @@
   },
   "info": {
     "title": "Open Engine Cluster Protocol",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "methods": [
     {
@@ -37,7 +37,7 @@
           "name": "protocolVersion",
           "required": true,
           "schema": {
-            "const": "openengine.cluster/v1",
+            "const": "openengine.cluster/v4",
             "type": "string"
           }
         }
@@ -605,6 +605,17 @@
           "schema": {
             "type": "string"
           }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       ],
       "result": {
@@ -628,6 +639,17 @@
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         {
@@ -662,6 +684,17 @@
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         {
@@ -712,6 +745,17 @@
           }
         },
         {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
           "name": "execution",
           "required": true,
           "schema": {
@@ -744,6 +788,17 @@
           "schema": {
             "type": "string"
           }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "When supplied, the observed part must still be current.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       ],
       "result": {
@@ -752,6 +807,289 @@
           "$ref": "schema.json#/$defs/RunForceResult"
         }
       },
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "name": "run/steer",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "When supplied, the observed part must still be current.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "name": "text",
+          "required": true,
+          "schema": {
+            "$ref": "schema.json#/$defs/NodeInstructions"
+          }
+        },
+        {
+          "name": "mode",
+          "required": false,
+          "schema": {
+            "$ref": "schema.json#/$defs/SteeringMode",
+            "default": "standing"
+          }
+        },
+        {
+          "name": "node",
+          "required": false,
+          "schema": {
+            "$ref": "schema.json#/$defs/RunSteerParams/properties/node"
+          }
+        }
+      ],
+      "result": {
+        "name": "runSteerResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/RunSteerResult"
+        }
+      },
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "name": "run/suspend",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "runSuspendResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/RunStatusResult"
+        }
+      },
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "name": "run/vectors",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "name": "after",
+          "required": false,
+          "schema": {
+            "$ref": "schema.json#/$defs/RunVectorsParams/properties/after"
+          }
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "format": "uint32",
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "runVectorsResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/RunVectorsResult"
+        }
+      },
+      "summary": "Read an ordered page of the durable vector record",
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "description": "Read-only request inbox. Target discovery advertises request_ask (openengine.request-ask/v1). Targets with request_ids (openengine.request-ids/v1) support per-request selection and an enriched list. Reads leave execution state unchanged.",
+      "name": "inbox/list",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "includeRequestIds",
+          "required": false,
+          "schema": {
+            "description": "Opt into per-request rows for running and suspended parts. Omission preserves the v1 list.",
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "after",
+          "required": false,
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "format": "uint32",
+            "maximum": 100,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "inboxListResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/InboxListResult"
+        }
+      },
+      "summary": "List pending requests. Set includeRequestIds to include each waiting branch in running and suspended runs. Without it, the result contains one request per unambiguously suspended run.",
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "description": "Read-only request inbox. Target discovery advertises request_ask (openengine.request-ask/v1). Targets with request_ids (openengine.request-ids/v1) support per-request selection and an enriched list. Reads leave execution state unchanged.",
+      "name": "inbox/show",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "name": "requestId",
+          "required": false,
+          "schema": {
+            "$ref": "schema.json#/$defs/InboxShowParams/properties/requestId"
+          }
+        }
+      ],
+      "result": {
+        "name": "inboxShowResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/InboxShowResult"
+        }
+      },
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "name": "run/vector",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "$ref": "schema.json#/$defs/VectorId"
+          }
+        }
+      ],
+      "result": {
+        "name": "runVectorResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/RunVectorResult"
+        }
+      },
+      "summary": "Read one vector entry in full",
       "x-subscription": false,
       "x-transport-requirements": {
         "inboundNotifications": false,
@@ -768,6 +1106,17 @@
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "Select one physical part of this run. Omission addresses the logical run.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         {
@@ -812,7 +1161,50 @@
       }
     },
     {
-      "description": "Omitting from or selecting restart starts the graph at its root on the latest retained workspace. Selecting checkpoint restores the matching workspace and predecessor outputs and reruns the named node or atomic concurrent group. Original admission and delivery metadata remain fixed. Credentials are resolved again for the successor; provider sessions are not resumed.",
+      "name": "run/resume_requirements",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "When supplied, the observed part must still be current.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "name": "runtime",
+          "required": true,
+          "schema": {
+            "$ref": "schema.json#/$defs/RunResumeRequirementsParams/properties/runtime"
+          }
+        }
+      ],
+      "result": {
+        "name": "runResumeRequirementsResult",
+        "schema": {
+          "$ref": "schema.json#/$defs/RunResumeRequirementsResult"
+        }
+      },
+      "summary": "Resolve runtime replacement connection declarations without starting a successor",
+      "x-subscription": false,
+      "x-transport-requirements": {
+        "inboundNotifications": false,
+        "serverPush": false
+      }
+    },
+    {
+      "description": "RunId identifies the original submission. PartId must identify its current part. A successful resume keeps runId and returns the new currentPartId. A checkpoint keeps the exact graph history through its saved cursor, removes the superseded suffix and reruns the selected node or atomic concurrent group. Restart begins at the original graph entry, including after an answer or previous recovery. Omission continues a suspension or restarts a failed run. Recovery keeps the current workspace; discardWorkspaceChanges explicitly restores checkpoint files or the original prepared root. Send that field only with workspace_preservation (openengine.workspace-preservation/v1). Prepared recovery skips startup. Graph, input, source and delivery metadata remain fixed. Optional runtime replaces the saved runtime after ordinary admission and requires resume_runtime (openengine.resume-runtime/v1). Credentials are resolved again. Checkpoint and suspended continuations restore captured node-instance conversations; root restart starts new ones. Request continuation requires answer with signals and output, or explicit expiry, and request_ask (openengine.request-ask/v1); deadline expiry settles the held verifier with timeout.",
       "name": "run/resume",
       "paramStructure": "by-name",
       "params": [
@@ -824,10 +1216,25 @@
           }
         },
         {
-          "name": "successorRunId",
+          "name": "partId",
+          "required": true,
+          "schema": {
+            "description": "Part observed by the caller. This must still be the current part when resume claims it.",
+            "type": "string"
+          }
+        },
+        {
+          "name": "successorPartId",
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "runtime",
+          "required": false,
+          "schema": {
+            "$ref": "schema.json#/$defs/RunResumeParams/properties/runtime"
           }
         },
         {
@@ -842,7 +1249,18 @@
                 "type": "null"
               }
             ],
-            "description": "Omission preserves restarting from the latest retained workspace."
+            "description": "Omission continues a suspension or restarts the graph, keeping current files."
+          }
+        },
+        {
+          "name": "discardWorkspaceChanges",
+          "required": false,
+          "schema": {
+            "description": "Keep the exact current workspace unless explicitly true. Sent only with the\nopenengine.workspace-preservation/v1 discovery capability.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         {
@@ -914,6 +1332,21 @@
             ],
             "description": "Author and committer of every commit the successor's delivery creates. Omission keeps the\ntarget's default delivery identity."
           }
+        },
+        {
+          "name": "commitCoAuthor",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommitIdentity"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Person credited by a `Co-authored-by` trailer on every commit carrying the successor's\nchanges. Author and committer stay as `commitIdentity` selects."
+          }
         }
       ],
       "result": {
@@ -938,6 +1371,17 @@
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "partId",
+          "required": false,
+          "schema": {
+            "description": "When supplied, the observed part must still be current.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       ],

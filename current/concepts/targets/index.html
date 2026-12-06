@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Run the same graph locally, on a self-hosted Docker target or on a managed target. Compare source preparation, connections and durable run state.">
+        <meta name="description" content="Choose local execution, a self-hosted target on Docker or Kubernetes, or zeroshot Platform. Connect a target and prepare its source and credentials.">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../runtimes-and-connections/">
       
       
-        <link rel="next" href="../../guides/planning/">
+        <link rel="next" href="../delivery-validation/">
       
       
         
@@ -26,10 +26,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
-      
-        <title>Targets - Zeroshot</title>
-      
-    
+  <title>Targets | zeroshot docs</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -62,18 +60,17 @@
   
   
     
-    
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="zeroshot">
     <meta property="og:title" content="Targets | zeroshot docs">
-    <meta property="og:description" content="Run the same graph locally, on a self-hosted Docker target or on a managed target. Compare source preparation, connections and durable run state.">
+    <meta property="og:description" content="Choose local execution, a self-hosted target on Docker or Kubernetes, or zeroshot Platform. Connect a target and prepare its source and credentials.">
     <meta property="og:url" content="https://zeroshot.sh/docs/current/concepts/targets/">
     <meta property="og:image" content="https://zeroshot.sh/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Targets | zeroshot docs">
-    <meta name="twitter:description" content="Run the same graph locally, on a self-hosted Docker target or on a managed target. Compare source preparation, connections and durable run state.">
+    <meta name="twitter:description" content="Choose local execution, a self-hosted target on Docker or Kubernetes, or zeroshot Platform. Connect a target and prepare its source and credentials.">
     <meta name="twitter:image" content="https://zeroshot.sh/og.jpg">
     
       
@@ -116,11 +113,12 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
+    <a href="https://zeroshot.sh" title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
   <img src="../../brand/oec-crow.png" alt="logo">
 
@@ -132,9 +130,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="https://zeroshot.sh" aria-label="zeroshot home">
             Zeroshot
-          </span>
+          </a>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
@@ -257,7 +255,7 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
+    <a href="https://zeroshot.sh" title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
   <img src="../../brand/oec-crow.png" alt="logo">
 
@@ -444,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -488,6 +490,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What a graph is made of
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -598,7 +628,9 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -607,20 +639,31 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#manage-named-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage named targets
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#local-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Local controller
+        Run locally
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Local controller">
+    <nav class="md-nav" aria-label="Run locally">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -643,12 +686,12 @@
   <a href="#direct-target" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Direct target
+        Run a Docker target
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Direct target">
+    <nav class="md-nav" aria-label="Run a Docker target">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -668,15 +711,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hosted-target" class="md-nav__link">
+  <a href="#kubernetes-target" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hosted target
+        Run a Kubernetes target
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Hosted target">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hosted-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use a hosted target
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Use a hosted target">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -690,8 +744,30 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#workspace-export-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspace export protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sizes-and-supported-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizes and supported agents
+      
+    </span>
+  </a>
   
 </li>
       
@@ -706,10 +782,49 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#requests-on-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests on targets
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delivery-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -730,6 +845,16 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -797,6 +922,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use zeroshot through a plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -917,6 +1070,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guides/ask-a-person/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask a person
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/wait/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wait until a time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/file-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work with files and folders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/review/" class="md-nav__link">
         
   
@@ -953,6 +1190,34 @@
     
   
     Review a PR in depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/issue-trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work from a Jira or Linear issue
   
 
     
@@ -1128,6 +1393,8 @@
       
         
       
+        
+      
     
     
     
@@ -1240,7 +1507,7 @@
   <span class="md-ellipsis">
     
   
-    Python API
+    Implementation details
   
 
     
@@ -1253,6 +1520,215 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Implementation details
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/target-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/target-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and delivery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/active-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1445,10 +1921,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
             
   
   
@@ -1466,8 +1942,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1733,6 +2209,8 @@
       
         
       
+        
+      
     
     
     
@@ -1777,6 +2255,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/plugins-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin review cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1911,7 +2417,7 @@
   <span class="md-ellipsis">
     
   
-    Zeroshot Platform
+    zeroshot Platform
   
 
     
@@ -1964,7 +2470,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1973,20 +2481,31 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#manage-named-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage named targets
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#local-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Local controller
+        Run locally
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Local controller">
+    <nav class="md-nav" aria-label="Run locally">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2009,12 +2528,12 @@
   <a href="#direct-target" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Direct target
+        Run a Docker target
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Direct target">
+    <nav class="md-nav" aria-label="Run a Docker target">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2034,15 +2553,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hosted-target" class="md-nav__link">
+  <a href="#kubernetes-target" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hosted target
+        Run a Kubernetes target
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Hosted target">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hosted-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use a hosted target
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Use a hosted target">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2056,8 +2586,30 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#workspace-export-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspace export protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sizes-and-supported-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizes and supported agents
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2066,6 +2618,17 @@
     <span class="md-ellipsis">
       
         Source and delivery credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-on-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests on targets
       
     </span>
   </a>
@@ -2093,260 +2656,221 @@
 
 
 <h1 id="targets">Targets<a class="headerlink" href="#targets" title="Permanent link">&para;</a></h1>
-<p>A target owns source preparation and the processes that execute graph nodes; it also stores durable
-run state and resolves connections. The graph protocol stays the same when the target changes.</p>
-<p>Targets advertise their enabled harness/provider pairs through the
-<code>openengine.runtime-harnesses/v1</code> discovery extension. The CLI checks every selected lane before
-requesting an access token or submitting a run or profile, and the target enforces its catalog
-again during admission. Older targets without this extension accept only the established core
-harnesses through client preflight.</p>
-<p>Targets may advertise accepted machine size identities through
-<code>extensions.run_sizes: {kind: "openengine.run-sizes/v1", sizes: ["medium", "large", "xl", "gpu_t4"]}</code>.
-The CLI checks this catalog before requesting access tokens or submitting inline runs or profiles.
-An explicit empty list permits no sizes. Without the exact extension, client preflight retains
-<code>small</code>, <code>medium</code> and <code>large</code>; <code>xl</code> and <code>gpu_t4</code> require positive advertisement. Hosts choose machine
-resources and enforce size availability at admission. A runtime size is shared by the graph's agents,
-independently of their harness/provider lanes. Zeroshot does not define AWS shapes or billing prices.</p>
-<p>Official local builds include contributed adapters; Platform and the default target image enable
-only core adapters. See <a href="../../project/harness-adapters/">Harness adapters</a> for availability and
-provider support.</p>
-<h2 id="local-controller">Local controller<a class="headerlink" href="#local-controller" title="Permanent link">&para;</a></h2>
-<p>Omit <code>--target</code> to work in an existing local folder. <code>--cwd FOLDER</code> selects the folder for one run;
-the default is the invoking folder. Input, graph, runtime, and environment file arguments remain
-relative to the invoking folder. A folder inside a Git checkout resolves to its canonical checkout
-root. Resume uses the original stored workspace.</p>
-<p>A run without Git delivery also accepts plain folders, remoteless repositories, detached checkouts,
-and unborn repositories. Zeroshot starts a detached controller and keeps the ledger under the local
-state directory, where later CLI invocations can list, watch, or stop the run. It does not initialize
-Git to run in a plain folder.</p>
-<p>The workspace and active Zeroshot state directory must be disjoint, including symlink aliases.
-If either contains the other, select another folder or set <code>ZEROSHOT_STATE_DIR</code> outside the workspace.
-Existing inactive state folders do not impose a separate admission rule. Disjoint workspaces can
-run concurrently. Aliases share one lease; a folder and its subtree cannot run at the same time. Reusing a submission key for
-another folder returns a conflict rather than a run from the first folder.</p>
-<p>Local execution is the only mode that mutates the caller's existing folder; each selected
-installed harness runs as the current user. A plan with
-<a href="../../reference/runtime-plan/#per-node-lanes">per-node lanes</a> needs every lane's CLI installed. The
-adapter declares whether its lane can reuse the CLI's native login; otherwise it needs the provider's
-<a href="../../reference/runtime-plan/#connections">connection values</a>. Declared credentials take precedence
-over native login state. Before the controller starts,
-<code>zeroshot run</code> and <code>zeroshot resume</code> check that each lane's executable is on <code>PATH</code>; they do not
-check login state, so a missing login fails at that lane's first turn.</p>
-<p>Local Codex runs with <code>provider: "openai"</code> use the model provider and transport configured in the
-user's Codex configuration, including OpenAI-compatible proxies such as LiteLLM. Zeroshot supplies
-the runtime's model and any explicit reasoning effort, but leaves web search and sandbox network
-access to Codex's configuration. Explicit <code>openrouter</code>, <code>bedrock</code>, <code>foundry</code>, and <code>gateway</code> selections configure
-those providers; hosted targets use their own isolated provider setup.</p>
-<p>Local Claude runs use the current user's home and <code>CLAUDE_CONFIG_DIR</code>, when set. Local runs
-also inherit the shell's endpoint variables, including <code>OPENAI_BASE_URL</code>
-for Codex and <code>ANTHROPIC_BASE_URL</code> for Claude. Declared connection values take precedence over these
-shell defaults. Hosted adapters receive declared connection values without inheriting the host's
-shell settings. Explicit gateway selections use their <code>GATEWAY_BASE_URL</code> connection value. Local
-<code>anthropic</code> runs also inherit Claude's shell provider-selection flags. Explicit <code>openrouter</code>,
-<code>bedrock</code>, <code>foundry</code>, and <code>gateway</code> selections retain their provider setup and reject declared transport flags
-that would route to an incompatible provider.</p>
-<p>Local Copilot runs use the current user's <code>COPILOT_HOME</code> and system credential store. Ambient
-<code>COPILOT_GITHUB_TOKEN</code>, <code>GH_TOKEN</code>, or <code>GITHUB_TOKEN</code> values are selected in native precedence and
-sent through private RPC rather than the Copilot process or its tools. Copilot endpoint, proxy,
-certificate, and custom-provider environment settings are inherited locally. Static BYOK endpoint,
-credential, header, wire, and model-mapping settings are materialized into the private Copilot RPC
-session and removed from agent tool environments. <code>COPILOT_PROVIDER_API_KEY_COMMAND</code> crosses the
-singular private provider contract, which lets the pinned CLI refresh rotating keys for each request.
-Eligible helper-only invoking-shell fields are all marked through Copilot's <code>--secret-env-vars</code>, so
-they remain available to the internal provider command but are not inherited by agent shell or MCP
-environments. Runtime, auth, provider, and parent-process loader controls are excluded.
-That filtering is not a separate OS identity boundary against adversarial same-UID processes.
-A bounded <code>COPILOT_PROVIDERS_CONFIG</code> or default <code>COPILOT_HOME/providers.json</code> registry crosses as
-protocol provider/model values because the headless server does not import that path into sessions;
-a nonempty registry wins over legacy provider variables. An explicit declared token suppresses
-ambient BYOK and offline controls. Declared endpoint and credential fields cannot accidentally retain
-ambient credentials for a different route. The runtime model remains the process-level registry
-selection while provider <code>modelId</code> capability and wire-model mappings stay intact. A registry
-command translated to the singular RPC contract uses its authored <code>modelId</code> as that session's model.
-Contained targets use a private Copilot home and require the canonical <code>COPILOT_GITHUB_TOKEN</code>
-connection instead.</p>
-<p>Local Pi runs use the current user's <code>~/.pi/agent</code> for a <code>pi/anthropic</code>, <code>pi/openai</code> or <code>pi/github</code> lane, which
-reuses a stored Pi login. Any other Pi lane, a declared credential, or a caller-owned endpoint
-instead receives a private agent directory so no ambient catalog or credential is inherited. A
-declared or ambient <code>ANTHROPIC_BASE_URL</code>, <code>OPENAI_BASE_URL</code>, or <code>OPENAI_API_BASE</code> becomes a Pi
-provider override that keeps that provider's own protocol, and <code>pi/gateway</code> carries
-<code>GATEWAY_BASE_URL</code>, <code>GATEWAY_API_KEY</code>, and an authored <code>GATEWAY_API</code> wire protocol. Pi exposes no
-permission control, so Pi runs add no bypass flag; containment remains the boundary.</p>
-<p>The local target intentionally has the same-user trust boundary as running the harness CLI directly:
-native config, user files, and credential-store access remain subject to that harness's own sandbox
-and tool policy. Zeroshot transfers the invoking shell through a private, one-shot bootstrap and
-deletes it before the controller performs run effects; the detached controller itself receives only
-minimal platform environment. A later local CLI startup removes a bootstrap orphaned beyond the
-controller handoff window. This snapshot is never written to a run ledger or sent to a hosted target.</p>
-<p>Hosted Codex and Claude workers and verifiers always run with
-<code>--dangerously-bypass-approvals-and-sandbox</code> or <code>--dangerously-skip-permissions</code>, respectively.
-Zeroshot does not inspect the harness's native permission policy for hosted turns; the disposable
-capsule is the isolation boundary.</p>
-<p>Local Codex and Claude workers and verifiers use those flags only when no permission policy is
-configured. Before each local turn, Zeroshot queries the harness's resolved settings without sending
-a model prompt. Explicit approval, sandbox, permission rules, and managed restrictions take
-precedence, so Zeroshot adds no bypass flag in those cases. Claude shell permission controls are
-inherited locally too. If inspection fails or the CLI does not support it, the harness keeps its
-native permission behavior. Inspection adds one CLI startup per local turn and is bounded to sixty
-seconds. A timeout reports that Zeroshot is continuing without its automatic permission bypass.
-The probe must finish cleanup before the model turn starts; unconfirmed cleanup stops the run and
-identifies configuration inspection in its diagnostic. Inspection does not rewrite settings files,
-though the CLI may update its own startup state.</p>
-<p>Every agent verifier node, including those in custom profiles, uses the same permission handling as
-workers. Zeroshot automatically adds instructions to inspect without modifying source, tests,
-configuration, or other material under review or implementing repairs. Verifiers may run checks and
-create temporary files and generated artifacts, and must report failed or unavailable checks accurately.
-The built-in acceptance verifier also tries to run the repository's pre-commit checks and reports
-the results.</p>
-<p>Local and hosted verifiers operate directly on the candidate: the restriction on edits is instruction
-guidance, not a filesystem boundary. Hosted nodes share the prepared workspace and its owner identity.
-They retain separate session homes and process cleanup markers, so ending one node does not terminate
-another node or the run's startup services.</p>
-<p>Hosting applications can supply nonsecret machine facts and operating guidance through
-<code>ProductionHostingConfig.agent_context</code>, using an <code>AgentContextProvider</code>. Zeroshot samples this
-context before every agent execution, including resumed attempts and auxiliary agents, and adds
-it to the prompt for every harness. The context is transient: it does not change the saved graph,
-runtime plan, or durable invocation. Local and direct targets attach no host context by default.</p>
-<p>Zeroshot controls the response format and session continuation. Web search follows Codex's
-configuration: by default it uses live search with full access and cached search otherwise. For local
-runs, an explicit <code>web_search="cached"</code> prevents Zeroshot from adding bypass because Codex can
-otherwise promote cached search to live search under full access. Hosted turns always use maximum
-bypass inside the disposable capsule, so Codex may promote cached search to live. Command network
-access follows the selected sandbox policy locally; hosted command isolation comes from the capsule.</p>
-<p>For local Codex, Zeroshot reads the active provider's <code>env_key</code> and environment-based header names
-from Codex's resolved configuration, then forwards only those values from the invoking shell to the
-model process. This lets custom OpenAI-compatible gateways keep using their existing Codex setup.
-Declared connection values take precedence, and a declared <code>OPENAI_API_KEY</code> remains available under
-that name. Zeroshot also supplies <code>CODEX_API_KEY</code> for native OpenAI authentication when needed.
-Values discovered from local configuration are not persisted or sent to hosted targets. See
-<a href="../runtimes-and-connections/">Runtimes and connections</a>.</p>
+<p>A target is where your agents run and their run history is stored. Choose it independently of the
+graph and models.</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Use it for</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>Work in a folder on your machine</td>
+<td>Your existing files, including uncommitted changes</td>
+</tr>
+<tr>
+<td>Direct (Docker or Kubernetes)</td>
+<td>Run on infrastructure you manage</td>
+<td>An exact committed Git revision</td>
+</tr>
+<tr>
+<td>Hosted</td>
+<td>Use a service such as zeroshot Platform</td>
+<td>An exact committed Git revision</td>
+</tr>
+</tbody>
+</table>
+<p>Local and Direct targets work without a zeroshot Platform account.
+<a href="../../reference/installation/#network-access">See what the CLI connects to.</a></p>
+<p>The model provider still receives the code and context its agent needs. Self-hosting the target
+does not make model processing local.</p>
+<h2 id="manage-named-targets">Manage named targets<a class="headerlink" href="#manage-named-targets" title="Permanent link">&para;</a></h2>
+<p>Use <code>zeroshot target list</code> to see each registered name, origin and hosted/direct kind, including
+the built-in <code>platform</code> target. Add <code>--json</code> for machine-readable output. Listing reads local
+configuration and prints no stored login data or device token.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">zeroshot target list</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">zeroshot target remove old-target</span>
+</code></pre></div>
+<p>Removal deletes the local registration, its stored login and saved resume permissions. It does not
+contact the target or stop its runs. You can then register that name again with <code>target add</code>.
+The built-in <code>platform</code> target and unknown names are refused. <code>target remove NAME --json</code> returns
+a removal receipt. If cleanup fails, the registration remains so you can retry.
+On Linux, removal clears both credential stores after a store switch. Older file-store selections
+may also require access to Secret Service to finish cleanup.</p>
+<h2 id="local-controller">Run locally<a class="headerlink" href="#local-controller" title="Permanent link">&para;</a></h2>
+<p>Omit <code>--target</code> for a local run. Add <code>--cwd FOLDER</code> to choose the workspace; otherwise zeroshot uses
+the invoking folder. A folder inside a Git checkout resolves to its root. Input and configuration
+file paths remain relative to where you invoked the command.</p>
+<p>Local agents edit this workspace as your user. With <code>--delivery none</code>, Git is optional. Install and
+sign in to every agent CLI your runtime plan uses. zeroshot checks for executables before starting;
+a missing login fails at the agent's first turn.</p>
+<p>Keep the workspace separate from the active zeroshot state directory. Independent workspaces can
+run concurrently, but overlapping folders cannot. Set <code>ZEROSHOT_STATE_DIR</code> outside the workspace
+if needed.</p>
+<p>Local Codex and Claude runs respect configured permission policies. When none is configured,
+zeroshot may add permission-bypass flags. Reviewers share the workspace; their instruction not to
+edit reviewed files is not filesystem isolation. See
+<a href="../../reference/target-runtime/#local-workspace-and-authentication">local authentication and permissions</a>
+for each harness's behavior.</p>
 <h3 id="workspace-snapshot-disk-usage">Workspace snapshot disk usage<a class="headerlink" href="#workspace-snapshot-disk-usage" title="Permanent link">&para;</a></h3>
-<p>Workspace snapshots recursively copy entries without applying <code>.gitignore</code>, including generated
-directories such as <code>target/</code> and <code>node_modules/</code>.</p>
-<p>Zeroshot tries filesystem cloning or reflinks where supported. Otherwise, each capture needs space
-for another full workspace copy during staging, in addition to Restic checkpoint storage. Concurrent
-runs increase peak disk usage and can fail with <code>no space left on device</code>.</p>
-<p>On tight disks, clean unnecessary build artifacts or keep large generated directories outside the
-workspace where practical.</p>
-<p>Restic progress streams are drained with bounded memory, retaining the final snapshot summary.
-Large progress output does not abort a backup. Failures identify the operation and failure stage
-or exit status without exposing private child output; the previous published checkpoint remains
-available when a later backup fails.</p>
-<h2 id="direct-target">Direct target<a class="headerlink" href="#direct-target" title="Permanent link">&para;</a></h2>
-<p>A direct target exposes Zeroshot's HTTP and OECP contracts without application-level authentication.
-The released container includes Zeroshot plus the pinned core harness CLIs listed in
-<a href="../../project/harness-adapters/">Harness adapters</a>.
-A run can mix their lanes; its connection requirements are then the union over its nodes, such as
-<code>OPENAI_API_KEY</code> and <code>ANTHROPIC_API_KEY</code> for a Codex worker with Claude Code reviewers.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">docker run --detach --restart unless-stopped --name zeroshot-target \</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">  -p 127.0.0.1:8080:8080 \</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">  -v zeroshot-data:/var/lib/zeroshot \</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">  ghcr.io/the-open-engine/zeroshot-target:latest</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">zeroshot target add local-target \</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">  --url http://127.0.0.1:8080 \</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">  --direct</span>
+<p>Snapshots include ignored files such as <code>node_modules/</code> and <code>target/</code>. Where filesystem cloning is
+unavailable, staging needs another full workspace copy as well as checkpoint storage. Concurrent
+runs increase peak usage. Remove unnecessary build artifacts or keep large generated directories
+outside the workspace when disk space is tight.</p>
+<p>Restic failures report the operation and failure stage or exit status without exposing private
+child output. A failed backup leaves the previous published checkpoint available.</p>
+<h2 id="direct-target">Run a Docker target<a class="headerlink" href="#direct-target" title="Permanent link">&para;</a></h2>
+<p>The Docker image includes zeroshot and its core agent CLIs. It is published for <code>linux/amd64</code>.
+Start a persistent target and register it with your CLI:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">docker run --detach --restart unless-stopped --name zeroshot-target \</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">  -p 127.0.0.1:8080:8080 \</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">  -v zeroshot-data:/var/lib/zeroshot \</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">  ghcr.io/the-open-engine/zeroshot-target:latest</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">zeroshot target add local-target \</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">  --url http://127.0.0.1:8080 \</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">  --direct</span>
 </code></pre></div>
-<p>The target keeps running between runs. Docker restarts it after a reboot or unexpected exit with
-<code>--restart unless-stopped</code>; manually stopping it keeps it stopped until <code>docker start zeroshot-target</code>.
-Docker itself must be running. Stopping the target stops its runtime; restart retains history and
-marks interrupted runs as lost. When recovery data is available, start a successor with
-<code>zeroshot resume RUN_ID --target local-target</code>.</p>
-<p>The image's <code>target serve</code> process also serves the UI at <code>http://127.0.0.1:8080/ui/</code>.
-Profiles and run history persist under <code>--storage</code> in the named <code>zeroshot-data</code> volume, including
-when you recreate a container previously started with <code>--rm</code>. If you change the published port or
-use a proxy, set <code>--public-origin</code> to the exact browser origin.</p>
 <div class="admonition danger">
-<p class="admonition-title">Direct means unauthenticated</p>
-<p>Keep the published port on loopback or a trusted private network. Put an authenticated reverse
-proxy with WebSocket forwarding in front of it before broader exposure.</p>
+<p class="admonition-title">Direct targets have no authentication</p>
+<p>Keep the port on loopback or a trusted private network. Before broader exposure, add an
+authenticated reverse proxy that forwards WebSockets.</p>
 </div>
-<p>Use <code>--target local-target</code> on run and observation commands to select it. Docker and hosted targets
-require a Git source with an exact committed revision. <code>--cwd</code> selects the client checkout inspected
-for source selection; targets receive the remote revision, not that local folder or its uncommitted
-files. The attached upstream takes precedence; otherwise select the unique eligible HTTPS or SSH
-remote. Ambiguous remotes require an upstream or an explicit <code>--repository</code> selection.</p>
-<p><code>--repository</code> accepts a credential-free HTTPS/SSH clone URL or the existing GitHub <code>owner/name</code>
-shorthand. <code>--branch</code> overrides the branch, and <code>--revision</code> supplies an exact commit instead of
-resolving the remote branch tip. Detached worktrees require repository and branch overrides.
-Generic transport and credentials require a target advertising <code>openengine.git-transport/v1</code>;
-the CLI rejects an older target before submitting the request or acquiring an access token.</p>
-<p>If a proxy, VPN or tunnel loses the reply to a direct or hosted target submission, the CLI resends
-the identical submission with the same submission key, and the target returns the run it already
-admitted. If the outcome still cannot be confirmed, the error says so and names the key. Check
-<code>zeroshot list --target NAME</code>, or rerun the same command with <code>--submission-key KEY</code> to get that
-run instead of starting a second one.</p>
+<p>Add <code>--target local-target</code> to run and observation commands. Open <code>http://127.0.0.1:8080/ui/</code> for
+profiles and run history. The <code>zeroshot-data</code> volume preserves both when the container is recreated.
+If you change the browser origin, set <code>--public-origin</code> to match it.</p>
+<p>Docker must be running. The restart policy recovers from reboots and unexpected exits; after a
+manual stop, use <code>docker start zeroshot-target</code>. Interrupted runs are marked lost. If recovery data
+exists, start a successor with <code>zeroshot resume RUN_ID --target local-target</code>.</p>
+<p>Direct and hosted runs use an exact committed Git revision from the remote. <code>--cwd</code> chooses the
+client checkout used to select that source. Its upstream takes precedence; otherwise zeroshot
+selects the unique eligible HTTPS or SSH remote. For ambiguous remotes, set an upstream or pass
+<code>--repository</code> with a credential-free clone URL or GitHub <code>owner/name</code>. Use <code>--branch</code> and
+<code>--revision</code> to select a branch and exact commit. Detached worktrees need repository and branch
+overrides. Generic Git transport requires a target advertising <code>openengine.git-transport/v1</code>.</p>
+<p>If a submission reply is lost, zeroshot retries with the same submission key. If it still cannot
+confirm the result, check <code>zeroshot list --target NAME</code> or rerun with the reported
+<code>--submission-key KEY</code> to recover the same run.</p>
 <h3 id="image-tags-and-remote-hosts">Image tags and remote hosts<a class="headerlink" href="#image-tags-and-remote-hosts" title="Permanent link">&para;</a></h3>
-<p>The image is published for <code>linux/amd64</code> only. Each release publishes a version tag such as
-<code>ghcr.io/the-open-engine/zeroshot-target:X.Y.Z</code> and a <code>sha-COMMIT</code> tag. <code>latest</code> moves to each newer
-release, so pin a version tag or an image digest when a host must keep the same image.</p>
-<p>To use a target on another machine, keep the published port on that host's loopback interface, as in
-the command above, and open an SSH tunnel from your workstation:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">ssh -N -L 8080:127.0.0.1:8080 USER@HOST</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">zeroshot target add remote-target --url http://127.0.0.1:8080 --direct</span>
+<p>Pin <code>ghcr.io/the-open-engine/zeroshot-target:X.Y.Z</code> or an image digest for a stable deployment.
+<code>latest</code> advances with releases; <code>sha-COMMIT</code> tags identify their source.</p>
+<p>For a remote machine, keep its port on loopback and open an SSH tunnel:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">ssh -N -L 8080:127.0.0.1:8080 USER@HOST</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">zeroshot target add remote-target --url http://127.0.0.1:8080 --direct</span>
 </code></pre></div>
-<p>Keep the tunnel open while you use the target. If a local target already uses port 8080, forward
-another local port and start the remote target with <code>--public-origin</code> set to that local origin,
-such as <code>http://127.0.0.1:18080</code>; the target advertises its endpoint from that origin. The
-<a href="https://github.com/the-open-engine/zeroshot/blob/main/docker/zeroshot-target/README.md">target image README</a>
-covers reverse proxies, Docker access for runs, and building the image.</p>
-<h2 id="hosted-target">Hosted target<a class="headerlink" href="#hosted-target" title="Permanent link">&para;</a></h2>
-<p>A hosted target adds discovery and user authentication around the same native contracts:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">zeroshot target add production --url https://TARGET_ORIGIN</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">zeroshot target login production</span>
+<p>Keep the tunnel open. If port 8080 is taken locally, forward another port and set the target's
+<code>--public-origin</code> to that origin, such as <code>http://127.0.0.1:18080</code>.
+The <a href="https://github.com/the-open-engine/zeroshot/blob/main/docker/zeroshot-target/README.md">target image README</a>
+covers proxies, Docker access and image builds.</p>
+<h2 id="kubernetes-target">Run a Kubernetes target<a class="headerlink" href="#kubernetes-target" title="Permanent link">&para;</a></h2>
+<p>The public Helm chart deploys a single direct target. It requires a Linux <code>amd64</code> node, a writable
+volume that supports POSIX ownership and permissions, and a namespace that allows the target to
+start as root so it can launch isolated worker UIDs.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">helm upgrade --install zeroshot-target \</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">  oci://ghcr.io/the-open-engine/charts/zeroshot-target \</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">  --namespace zeroshot --create-namespace --wait</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">kubectl --namespace zeroshot port-forward service/zeroshot-target 8080:8080</span>
 </code></pre></div>
-<p>The hosting service owns login, source authorization, organization-scoped connections, queue policy,
-and capacity. Zeroshot's CLI and protocol do not prescribe those product policies.</p>
-<p>Follow the <a href="https://app.zeroshot.sh/docs">Platform documentation</a> for Zeroshot Platform. Its pages
-should link to the version of these core docs that matches the deployed target, as described in
-<a href="../../project/versioning/">Documentation versions</a>.</p>
+<p>Keep the port forward open. In another terminal, use a Zeroshot CLI release that matches the target.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">zeroshot target add kubernetes --url http://127.0.0.1:8080 --direct</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">zeroshot list --target kubernetes</span>
+</code></pre></div>
+<p>Use <code>--target kubernetes</code> for runs and observation commands. Open <code>http://127.0.0.1:8080/ui/</code> for
+profiles and run history. Any workload that can reach the target's ClusterIP Service can submit runs.
+Restrict network access to trusted workloads.</p>
+<p>Helm selects the newest stable chart and its matching image. Pass <code>--version X.Y.Z</code> to pin a release
+on install or upgrade. A pod replacement interrupts active runs. The persistent volume preserves
+profiles and run history. See the <a href="https://github.com/the-open-engine/zeroshot/blob/main/charts/zeroshot-target/README.md">chart guide</a>
+for storage and proxy settings, uninstall behavior, and Docker access.</p>
+<h2 id="hosted-target">Use a hosted target<a class="headerlink" href="#hosted-target" title="Permanent link">&para;</a></h2>
+<p>For zeroshot Platform, run <code>zeroshot target login platform</code>, then use <code>--target platform</code>.
+To register another hosting service:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">zeroshot target add production --url https://TARGET_ORIGIN</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">zeroshot target login production</span>
+</code></pre></div>
+<p>The service manages login, source access, organization connections, queues and capacity.
+See the <a href="https://app.zeroshot.sh/docs">Platform docs</a> for its setup.</p>
 <h3 id="api-keys">API keys<a class="headerlink" href="#api-keys" title="Permanent link">&para;</a></h3>
-<p>Hosted targets that advertise API key authentication support machine delegations. Sign in as a
-human to create one:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">zeroshot target login platform</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">zeroshot delegation create ci</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">zeroshot delegation create release --owner org --organization ORGANIZATION_UUID</span>
+<p>For CI, sign in as a human and create a delegation:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">zeroshot target login platform</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">zeroshot delegation create ci</span>
 </code></pre></div>
-<p>Any user can delegate their own current permissions. Organization owners and admins can create
-organization delegations. Creation prints an <code>api_key</code> once; store it as <code>ZEROSHOT_API_KEY</code> in your
-CI secret store. Keys expire after 90 days by default; <code>--expires-in-days</code> accepts 1–365.</p>
-<p>With the key set, use the normal CLI with <code>--target platform</code>, including connections, profiles, merge
-plans, live sessions, and resume. For a user key, set <code>ZEROSHOT_ORGANIZATION</code> to the organization
-UUID when organization selection is needed. Organization keys stay in their own organization.
-Omitted connection and profile scopes follow the owner's scope.</p>
-<p>Delegation management requires human login. Unset <code>ZEROSHOT_API_KEY</code> before managing keys:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">zeroshot delegation list</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">zeroshot delegation key create DELEGATION_ID --name rotation</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go">zeroshot delegation key revoke DELEGATION_ID OLD_KEY_ID</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="go">zeroshot delegation disable DELEGATION_ID</span>
+<p>Store the one-time <code>api_key</code> as <code>ZEROSHOT_API_KEY</code> in your CI secret store. It carries your current
+permissions. Keys expire after 90 days by default; <code>--expires-in-days</code> accepts 1–365.
+Set <code>ZEROSHOT_ORGANIZATION</code> to the organization UUID when a user key needs organization selection.</p>
+<p>Organization owners and admins can create an organization delegation instead:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">zeroshot delegation create release --owner org --organization ORGANIZATION_UUID</span>
 </code></pre></div>
-<p>Create the replacement before revoking the old key. Revoking a key blocks further calls while
-accepted runs continue. API keys authenticate the CLI; keep provider and source credentials in
-their usual connections.</p>
+<p>Organization keys stay in their organization. Omitted profile and connection scopes follow the
+owner's scope. Keep provider and source credentials in their usual connections.</p>
+<p>Unset <code>ZEROSHOT_API_KEY</code> and use human login to manage delegations. Create a replacement key before
+revoking the old one:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">zeroshot delegation list</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">zeroshot delegation key create DELEGATION_ID --name rotation</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="go">zeroshot delegation key revoke DELEGATION_ID OLD_KEY_ID</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="go">zeroshot delegation disable DELEGATION_ID</span>
+</code></pre></div>
+<p>Revocation blocks further calls; already accepted runs continue.</p>
+<h3 id="workspace-export-protocol">Workspace export protocol<a class="headerlink" href="#workspace-export-protocol" title="Permanent link">&para;</a></h3>
+<p>To download files, see <a href="../../guides/observe-and-control/#download-a-retained-workspace">Download a retained workspace</a>.
+For hosting integrations, see the <a href="../../reference/target-runtime/#workspace-export-protocol">workspace export contract</a>.</p>
+<h2 id="sizes-and-supported-agents">Sizes and supported agents<a class="headerlink" href="#sizes-and-supported-agents" title="Permanent link">&para;</a></h2>
+<p>Run <code>zeroshot target sizes NAME</code> to list available sizes; add <code>--json</code> for structured output.
+Omitting a size uses the target's default. Local execution and direct targets offer <code>host</code>, using
+the machine's resources. The target decides which other sizes are available.</p>
+<p>Official local builds include contributed adapters; Platform and the default Docker image include
+core adapters only. Check <a href="../../project/harness-adapters/">harness support</a> before choosing a runtime.
+<a href="../../reference/target-runtime/#discovery-and-sizes">Target discovery</a> specifies size and adapter negotiation.</p>
 <h2 id="source-and-delivery-credentials">Source and delivery credentials<a class="headerlink" href="#source-and-delivery-credentials" title="Permanent link">&para;</a></h2>
-<p>Git checkout and push use shared HTTPS or SSH transport. A local push needs an attached, committed branch
-and an eligible remote; it uses the invoking user's native Git configuration and authentication when
-no source connection is selected. PR and merge support GitHub (including Enterprise) and GitLab;
-see <a href="../../guides/forge-delivery/">forge setup</a> for supported versions and authentication.
-Other Git hosts support checkout and push.</p>
-<p>For local PR and merge delivery, the target branch is the current branch's upstream when configured;
-otherwise, Zeroshot uses the local branch name. Preparation verifies that the selected remote
-contains the target before agent execution. A fresh worktree may not have an upstream configured. To
-target <code>main</code>, run <code>git branch --set-upstream-to=origin/main</code> in the worktree, or create it from
-<code>origin/main</code> so Git configures the tracking branch. A missing branch is reported separately from a
-remote access or authentication failure.</p>
-<p><code>--source-connection KEY</code> selects private transport authority without granting it to agent nodes.
-HTTPS connections declare <code>GIT_USERNAME</code> and <code>GIT_PASSWORD</code>; SSH connections declare
-<code>GIT_SSH_PRIVATE_KEY</code> and <code>GIT_SSH_KNOWN_HOSTS</code>. Explicit SSH authentication uses those pinned hosts
-and its private key. Contained runs inherit no host Git login state.</p>
-<p>Named GitHub.com runs retain <code>GH_TOKEN</code> checkout and delivery support. That token is not automatically
-applied to another Git host. A model provider receives a connection field only when its own runtime
-binding declares it. Transport values stay out of source records, ledgers, observations, and
-checkpoint snapshots. Direct-target resume reuses the original source connection authorization and
-resolves fresh values.</p>
-<p>After admission, the CLI reports the target, repository, branch, exact revision, and whether the
-client checkout is dirty before emitting the receipt. Uncommitted files stay on the client.
-See <a href="../../project/source-code-adapters/">Source-code adapters</a> for the contribution boundary.</p>
+<p>Local Git operations can reuse your Git authentication. PR and merge delivery support GitHub and
+GitLab; other Git hosts support checkout and push. See <a href="../../guides/forge-delivery/">forge setup</a>.</p>
+<p>In-place local delivery commits on the checked-out branch and pushes to the remote branch with the
+same name, including any existing unpushed commits. <code>--pr</code> and <code>--ship</code> target a different upstream
+branch when configured, or the remote's default branch. If you're on the target branch, start from
+a feature branch or use <code>--worktree</code>. Explicit <code>--push</code> can publish any checked-out branch,
+including <code>main</code>. Non-fast-forward pushes and forge policy refusals stop delivery before an agent
+repair round.</p>
+<p><code>--worktree</code> selects a separate retained worktree on a managed run branch. It starts at local HEAD,
+including committed unpushed work. <code>--worktree-base remote</code> fetches the invoking branch's upstream;
+without one, configure it or choose <code>--worktree-base local</code>. Delivery commits and publishes that
+same managed branch. PR/MR targets use the invoking branch's upstream, or its own name when none
+is set. zeroshot verifies the target before starting agents.</p>
+<p>The invoking checkout's files, index, HEAD and branch tips remain unchanged in worktree mode.
+Only committed files enter the new worktree; ignored dependencies, <code>.env</code> and untracked resources
+are neither copied nor linked, and zeroshot performs no dependency setup. Both successful and
+failed worktrees remain for inspection. Resume uses the recorded workspace and keeps HEAD attached
+to its run branch without rewinding shared refs. Remove it explicitly with
+<code>git worktree remove PATH</code> after inspection. Named targets and hosted runs keep their managed run
+branches and do not use these local flags.</p>
+<p>Contained targets do not inherit your Git login. <code>--source-connection KEY</code> selects transport
+credentials: <code>GIT_USERNAME</code> and <code>GIT_PASSWORD</code> for HTTPS, or <code>GIT_SSH_PRIVATE_KEY</code> and
+<code>GIT_SSH_KNOWN_HOSTS</code> for SSH. These credentials are separate from agent model connections.</p>
+<p>Named targets normally resolve GitHub access from their stored <code>github</code> connection. To forward
+local <code>GH_TOKEN</code> for GitHub.com checkout and delivery, pass <code>--forward-gh-token</code> to <code>run</code>, <code>resume</code>
+or <code>stack submit</code>. The flag fails if the token is unset and does not apply it to another Git host.
+It can also fill a declared <code>GH_TOKEN</code> connection field and support direct-target <code>--task-from</code>
+resolution. Model nodes receive credentials only through their declared connections.</p>
+<p>Transport secrets stay out of source records, history and checkpoints. Direct-target resume keeps
+the original source authorization and resolves fresh values. The submission receipt reports the
+selected repository, branch and revision; uncommitted files stay on the client.</p>
+<p>Direct targets (<code>zeroshot target serve</code>) support suspension, wait verifiers and vector reads. Suspended attempts retain the same exclusively claimable workspace and checkpoints as failed attempts, including across target restart. Continuation preserves files changed after the checkpoint and resolves fresh credentials against the original admitted requirements.</p>
+<h2 id="requests-on-targets">Requests on targets<a class="headerlink" href="#requests-on-targets" title="Permanent link">&para;</a></h2>
+<p>Direct targets support <code>answer --target NAME</code> and <code>inbox list/show --target NAME</code> and advertise
+<code>request_ask: {"kind":"openengine.request-ask/v1"}</code>. Request suspension retains the workspace; an
+answer uses the existing resume route, fresh credentials matched to the original authorization,
+and a successor with no earlier node rerun. <code>--forward-gh-token</code> follows resume's rules. Requests
+have a 7-day default deadline and a 30-day maximum. A late answer continues through the request's
+<code>timeout</code> error; direct targets have no timer, and inbox reads never continue runs. Hosted inbox
+reads require advertised routes in the independent <code>hosted_inbox</code> extension, kind
+<code>openengine.hosted-inbox/v1</code>. Vector reads need only <code>openengine.run-vectors/v1</code>.
+See <a href="../../guides/ask-a-person/">Ask a person</a>.</p>
+<p>On a local or direct target, a run keeps its original ID across suspension, answers and checkpoint
+retries. Status includes the current part ID. Each part owns its logs and checkpoints. A Docker
+or Helm target keeps the handoff records on the same persistent volume as its run storage.</p>
 
 
 
@@ -2367,7 +2891,7 @@ See <a href="../../project/source-code-adapters/">Source-code adapters</a> for t
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    Last updated <time datetime="2026-11-06">6 November 2026</time>
+    Last updated <time datetime="2026-11-27">27 November 2026</time>
   </span>
 
     
@@ -2420,13 +2944,13 @@ See <a href="../../project/source-code-adapters/">Source-code adapters</a> for t
         
         
           
-          <a href="../../guides/planning/" class="md-footer__link md-footer__link--next" aria-label="Next: Plan work before running it">
+          <a href="../delivery-validation/" class="md-footer__link md-footer__link--next" aria-label="Next: Delivery validation">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Plan work before running it
+                Delivery validation
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2469,6 +2993,14 @@ See <a href="../../project/source-code-adapters/">Source-code adapters</a> for t
     
     
     
+    <a href="https://zeroshot.sh/blog/?utm_source=github&utm_medium=docs&utm_campaign=zeroshot" target="_blank" rel="noopener" title="Research blog" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m368.5 18.3-50.1 50.1 125.3 125.3 50.1-50.1c21.9-21.9 21.9-57.3 0-79.2l-46.1-46.1c-21.9-21.9-57.3-21.9-79.2 0m-89.2 78.9-.5.1-144.1 43.2c-19.9 6-35.7 21.2-42.3 41L3.8 445.8c-2.9 8.7-1.9 18.2 2.5 26l155.4-155.4c-1.1-4-1.6-8.1-1.6-12.4 0-26.5 21.5-48 48-48s48 21.5 48 48-21.5 48-48 48c-4.3 0-8.5-.6-12.4-1.6L40.3 505.7c7.8 4.4 17.2 5.4 26 2.5l264.3-88.6c19.7-6.6 35-22.4 41-42.3l43.2-144.1.1-.5L279.4 97.2z"/></svg>
+    </a>
+  
+    
+    
+    
+    
       
       
     
@@ -2505,8 +3037,19 @@ See <a href="../../project/source-code-adapters/">Source-code adapters</a> for t
       
       
     
-    <a href="https://x.com/OpenEngineCo" target="_blank" rel="noopener" title="x.com" class="md-social__link">
+    <a href="https://x.com/OpenEngineHQ" target="_blank" rel="noopener" title="x.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.instagram.com/theopenengine/" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
 </div>
@@ -2527,8 +3070,13 @@ See <a href="../../project/source-code-adapters/">Source-code adapters</a> for t
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
+        <script src="../../javascripts/command-wrap.js"></script>
+      
     
+  <script type="module" src="https://zeroshot.sh/journey-entry.js"></script>
+
   </body>
 </html>

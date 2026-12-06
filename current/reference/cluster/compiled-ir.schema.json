@@ -1,5 +1,44 @@
 {
   "$defs": {
+    "ArtifactPath": {
+      "description": "An explicitly published workspace path. Bindings require the distinct filepath type.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "literal",
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "binding",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/DataSelector"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "ChoiceBranch": {
       "additionalProperties": false,
       "properties": {
@@ -184,6 +223,16 @@
         {
           "additionalProperties": false,
           "properties": {
+            "artifacts": {
+              "additionalProperties": false,
+              "description": "Files exposed only by builtin.request.ask@1. Ordinary verifiers cannot publish.",
+              "patternProperties": {
+                "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+                  "$ref": "#/$defs/ArtifactPath"
+                }
+              },
+              "type": "object"
+            },
             "attempts": {
               "maximum": 9007199254740991,
               "minimum": 1,
@@ -246,7 +295,7 @@
               "type": "object"
             },
             "timeoutMs": {
-              "description": "Omit to run until completion or cancellation.",
+              "description": "Omit to run until completion or cancellation; request ask nodes default to seven days.",
               "maximum": 9007199254740991,
               "minimum": 1,
               "type": [
@@ -508,6 +557,7 @@
               "type": "string"
             },
             "maxItems": {
+              "description": "Maximum active complete item bodies. Larger inputs queue; every item runs unless authored control flow stops it.",
               "maximum": 9007199254740991,
               "minimum": 1,
               "type": "integer"
@@ -552,7 +602,72 @@
         },
         {
           "additionalProperties": false,
+          "description": "A saved profile reference. The submitter fills the body and input schema when linking.",
           "properties": {
+            "body": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/GraphNode"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "initialInput": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PayloadType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "kind": {
+              "const": "profile",
+              "type": "string"
+            },
+            "name": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            "profile": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            "writeBindings": {
+              "description": "Copy fields of this profile's successful completion result into caller state.",
+              "items": {
+                "$ref": "#/$defs/WriteBinding"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "profile"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "artifacts": {
+              "additionalProperties": false,
+              "description": "Files exposed only when this success terminates the outer graph.",
+              "patternProperties": {
+                "^[A-Za-z_][A-Za-z0-9_.-]*$": {
+                  "$ref": "#/$defs/ArtifactPath"
+                }
+              },
+              "type": "object"
+            },
             "bindings": {
               "items": {
                 "$ref": "#/$defs/InputBinding"
@@ -597,7 +712,7 @@
             "reason": {
               "maxLength": 128,
               "minLength": 1,
-              "pattern": "^(?!(?:unhandled|runtime_failed|runtime_lost|environment_setup_failed|environment_startup_failed|environment_preparation_timeout)$)[A-Za-z_][A-Za-z0-9_.-]*$",
+              "pattern": "^(?!(?:unhandled|runtime_failed|runtime_lost|environment_setup_failed|environment_startup_failed|environment_preparation_timeout|context_checkout_unavailable)$)[A-Za-z_][A-Za-z0-9_.-]*$",
               "type": "string"
             }
           },
@@ -865,7 +980,7 @@
       ]
     },
     "NodeInstructions": {
-      "maxLength": 16384,
+      "maxLength": 262144,
       "minLength": 1,
       "pattern": "^[^\\u0000]*[^\\s\\u0000][^\\u0000]*$",
       "type": "string"
@@ -1038,6 +1153,19 @@
         {
           "additionalProperties": false,
           "properties": {
+            "kind": {
+              "const": "filepath",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
             "fields": {
               "additionalProperties": {
                 "$ref": "#/$defs/RecordField"
@@ -1146,6 +1274,38 @@
       ],
       "type": "object"
     },
+    "SteeringNetwork": {
+      "additionalProperties": false,
+      "description": "Graph-local participants and explicit publishing authority for a steering network.",
+      "properties": {
+        "members": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "publishers": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "members"
+      ],
+      "type": "object"
+    },
     "StructuralBounds": {
       "additionalProperties": false,
       "properties": {
@@ -1164,11 +1324,13 @@
           "type": "object"
         },
         "maxNodeExecutions": {
+          "description": "Upper limit on logical executable visits, derived statically or enforced at runtime.",
           "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer"
         },
         "peakConcurrency": {
+          "description": "Structural concurrency upper limit, capped by the runtime execution ceiling.",
           "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer"
@@ -1263,6 +1425,18 @@
     },
     "initialInput": {
       "$ref": "#/$defs/PayloadType"
+    },
+    "networks": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SteeringNetwork"
+      },
+      "propertyNames": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+        "type": "string"
+      },
+      "type": "object"
     },
     "policy": {
       "$ref": "#/$defs/PolicyBinding"

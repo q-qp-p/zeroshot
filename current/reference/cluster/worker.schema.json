@@ -238,6 +238,19 @@
         {
           "additionalProperties": false,
           "properties": {
+            "kind": {
+              "const": "filepath",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
             "fields": {
               "additionalProperties": {
                 "$ref": "#/$defs/RecordField"
@@ -468,6 +481,8 @@
         "policy_denied",
         "interactive_input_required",
         "authentication_required",
+        "model_unavailable",
+        "stopped",
         "malformed_result"
       ],
       "type": "string"
@@ -509,7 +524,9 @@
                     "enum": [
                       "policy_denied",
                       "interactive_input_required",
-                      "authentication_required"
+                      "authentication_required",
+                      "model_unavailable",
+                      "stopped"
                     ]
                   }
                 },
