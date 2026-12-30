@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://zeroshot.sh/docs/current/guides/observe-and-control/">
       
       
-        <link rel="prev" href="../stacks/">
+        <link rel="prev" href="../runtime-environments/">
       
       
-        <link rel="next" href="../acp/">
+        <link rel="next" href="../schedulers/">
       
       
         
@@ -114,9 +114,7 @@
       
 
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://zeroshot.sh" title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
@@ -239,6 +237,146 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Docs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../world/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  World
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../zeroshot-cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../plugins-review/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://app.zeroshot.sh/docs" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Platform
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -252,8 +390,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="https://zeroshot.sh" title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
@@ -283,15 +423,42 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Overview
+    Docs
   
 
     
@@ -299,13 +466,30 @@
   
   
 
-      </a>
-    </li>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docs
   
 
-    
-      
-      
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
   
   
   
@@ -321,19 +505,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
             
   
   
@@ -351,8 +535,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -424,9 +608,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -448,19 +633,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
             
   
   
@@ -478,8 +663,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -635,6 +820,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -648,27 +841,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
         
@@ -684,6 +857,9 @@
     
       
         
+        
+      
+      
         
       
     
@@ -692,11 +868,12 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -710,11 +887,17 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -725,20 +908,57 @@
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
-    <li class="md-nav__item">
-      <a href="../plugins/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
   
   
   <span class="md-ellipsis">
     
   
-    Use zeroshot through a plugin
+    Author workflows
   
 
     
@@ -746,11 +966,19 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Author workflows
   
 
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -767,62 +995,6 @@
     
   
     Plan work before running it
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runtime-environments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Prepare a runtime environment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../active-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Active Memory
   
 
     
@@ -927,6 +1099,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Private child requests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../file-workflows/" class="md-nav__link">
         
   
@@ -947,6 +1147,109 @@
   
 
               
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../active-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review and delivery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Review and delivery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1018,7 +1321,7 @@
   <span class="md-ellipsis">
     
   
-    Work from a Jira or Linear issue
+    Work from an issue
   
 
     
@@ -1046,7 +1349,7 @@
   <span class="md-ellipsis">
     
   
-    GitHub and GitLab delivery
+    Forge delivery
   
 
     
@@ -1075,6 +1378,107 @@
     
   
     Submit a stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run and operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prepare a runtime environment
   
 
     
@@ -1354,6 +1758,133 @@
   
   
     <li class="md-nav__item">
+      <a href="../schedulers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start runs from a scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use zeroshot through a plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../acp/" class="md-nav__link">
         
   
@@ -1409,6 +1940,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -1419,31 +1958,225 @@
     
     
       
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../world/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    World
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export a video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/factory-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factory feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/agent-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embed and public snapshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -1461,8 +2194,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1523,16 +2256,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
             
   
   
@@ -1550,8 +2286,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1732,16 +2468,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
             
   
   
@@ -1759,8 +2498,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1947,16 +2686,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
             
   
   
@@ -1974,8 +2716,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2247,19 +2989,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -2277,8 +3019,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2449,34 +3191,7 @@
   <span class="md-ellipsis">
     
   
-    zeroshot Platform
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://zeroshot.sh/?utm_source=github&utm_medium=docs&utm_campaign=zeroshot" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    zeroshot.sh
+    Platform
   
 
     
@@ -2753,6 +3468,9 @@ lists its own token usage. A failed step shows in rust and a step that needed an
 its attempt count; decision values are shown as recorded and never judged.</p>
 <p>For a direct target, open <code>/ui/</code> on its configured public origin. Closing either browser view
 leaves the run active.</p>
+<p><span id="replay-a-repository-on-the-map-beta"></span><span id="save-a-replay-as-an-mp4"></span>For
+repository history replay, <a href="../../world/render/">MP4 export</a> and live factory maps, see
+<a href="../../world/">World</a>.</p>
 <h2 id="foreground-and-detached-submission">Foreground and detached submission<a class="headerlink" href="#foreground-and-detached-submission" title="Permanent link">&para;</a></h2>
 <p><code>zeroshot run</code> follows the durable event stream by default and writes NDJSON. Add <code>--detach</code> to
 return after submission:</p>
@@ -2767,7 +3485,7 @@ return after submission:</p>
 <p>For local Windows launches inside a Job that forbids breakaway, explicitly pass
 <code>--controller contained</code> to <code>run</code>. The default is <code>--controller detached</code>; it still requires
 permission to leave every caller Job. Use the same selection on <code>resume</code> or <code>answer</code> when launching
-a successor controller. Named targets do not accept this local policy. Linux and macOS keep their
+a replacement controller. Named targets do not accept this local policy. Linux and macOS keep their
 usual controller launch behavior.</p>
 <p>Contained mode keeps the caller's native Job policy, the private controller bootstrap and hidden
 console, and Zeroshot's own descendant Jobs and cleanup checks. Incompatible Job nesting is refused
@@ -2777,7 +3495,7 @@ killing that CLI alone does not establish controller loss or allow another write
 does not necessarily terminate children when its last handle closes. Contained mode promises
 neither termination with the caller nor survival of host closure. Use <code>zeroshot force-stop RUN_ID</code>
 for explicit descendant cleanup. Resume retains the existing bounded ownership handoff and admits
-only one successor after predecessor ownership releases.</p>
+only one continuation after the previous controller releases ownership.</p>
 <h2 id="inventory-and-current-status">Inventory and current status<a class="headerlink" href="#inventory-and-current-status" title="Permanent link">&para;</a></h2>
 <p>These commands are read-only and return JSON:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">zeroshot list</span>
@@ -2786,14 +3504,37 @@ only one successor after predecessor ownership releases.</p>
 <p>A run ID belongs to the controller or target that created it. Pass <code>--target NAME</code> when reading one
 from a named target. Finished status separates graph-authored <code>terminalResult.output</code> from optional
 runtime-confirmed <code>metadata.deliveryReceipt</code>; graphs without delivery omit the receipt.</p>
+<p>After Git delivery confirms a push or observes a review, <code>deliveryStatus</code> appears alongside
+<code>status</code> in status, list and watch results from supporting targets. It describes the last observed
+head revision. For example, a run can be <code>running</code> while a worker repairs a failure on an open PR.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"deliveryStatus"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">"provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"source.github"</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">"repository"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example/api"</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">"headBranch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fix/retry"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">"headRevision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0123456789abcdef0123456789abcdef01234567"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">"pullRequestId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"42"</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/example/api/pull/42"</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">"checks"</span><span class="p">:</span><span class="w"> </span><span class="s2">"failed"</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nt">"mergeQueue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inactive"</span><span class="p">,</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">"observedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1797650400000</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">}</span>
+</code></pre></div>
+<p>States are <code>pushed</code>, <code>open</code>, <code>conflict</code>, <code>closed</code> and <code>merged</code>. When available, <code>checks</code> reports
+<code>not_required</code>, <code>pending</code>, <code>passed</code> or <code>failed</code>. Pending can include a wait for merge policy.
+<code>mergeQueue</code> is <code>queued</code> or <code>inactive</code> only when the adapter can confirm membership. An omitted
+field means unknown or unsupported. <code>observedAt</code> is the observation time in Unix milliseconds.
+A finished run does not poll the forge for later changes.</p>
 <p>When the graph ends, <code>status</code> and <code>list</code> expose its recorded outcome as <code>status.graphResult</code>,
 using the same shape as <code>terminalResult</code>, while <code>phase</code> remains <code>running</code> during the Active Memory
 postmortem and finalization. For example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running"</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"activeExecutions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"graphResult"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"failed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"worker_failed"</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">"phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running"</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">"activeExecutions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">"graphResult"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"failed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"worker_failed"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>graphResult</code> is absent before the graph ends and after the run finishes, when <code>terminalResult</code>
 is the only result. It remains visible if finalization enters <code>stopping</code>. <code>watch</code> emits the result
@@ -2819,7 +3560,7 @@ and reconnection boundaries. Missing times in older ledgers stay omitted. Import
 its import time, not the time the original work ran. Log <code>timestamp</code> retains its producer meaning.</p>
 <p>For an unfinished local run whose controller does not answer, <code>status</code> and each <code>list</code> entry keep
 the recorded status and add an optional entry beside it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"controller"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lost"</span><span class="p">,</span><span class="w"> </span><span class="nt">"observedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1794470707000</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"controller"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lost"</span><span class="p">,</span><span class="w"> </span><span class="nt">"observedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1794470707000</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <p><code>lost</code> means the original controller process is confirmed absent and its original lease is released.
 <code>unknown</code> means the evidence is insufficient, including an unreachable endpoint, a stalled process,
@@ -2838,7 +3579,7 @@ before <code>resume</code> and <code>checkpoints</code>, and the initial exchang
 <code>list</code> checks controllers with bounded concurrency under one shared deadline. Runs that could not
 be checked within that budget retain their recorded status with an <code>unknown</code> controller. An established
 stream may stay quiet indefinitely. Controller handoffs keep their separate retry budget.</p>
-<p>For an unfinished run, <code>watch</code>, <code>logs</code> and <code>attach</code> print the recorded part, then exit 1 when the
+<p>For an unfinished run, <code>watch</code>, <code>logs</code> and <code>attach</code> print retained output, then exit 1 when the
 local controller is unavailable. Their error names <code>zeroshot resume RUN_ID</code> and <code>zeroshot force-stop RUN_ID</code>. Inspection
 does not record a terminal result: an unclaimed lost run keeps its recorded status on every read.
 Only these explicit controls confirm loss under the controller lease before recording <code>runtime_lost</code>;
@@ -2919,8 +3660,8 @@ Intermediate cumulative updates are omitted. These limits apply only to logs, so
 with tool count; they do not limit provider inputs, agent-visible results or total run storage.</p>
 <p><code>watch</code> follows status events; <code>logs</code> follows safe provider and controller log records. Both accept
 an opaque cursor and resume strictly after it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="go">zeroshot watch RUN_ID --after STATUS_CURSOR</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">zeroshot logs RUN_ID --after LOG_CURSOR</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">zeroshot watch RUN_ID --after STATUS_CURSOR</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">zeroshot logs RUN_ID --after LOG_CURSOR</span>
 </code></pre></div>
 <p>Cursors are opaque, so store the last fully consumed value and pass it back unchanged.
 <code>logs --execution EXECUTION_REF</code> restricts output to one execution selector from status.</p>
@@ -3000,13 +3741,13 @@ controller's message. A failed run ends <code>Run.watch()</code> normally; <code
 <code>RunResult</code>. Call <code>RunResult.raise_for_failure()</code> to opt into <code>RunFailedError</code>.</p>
 <h2 id="attach-to-an-active-execution">Attach to an active execution<a class="headerlink" href="#attach-to-an-active-execution" title="Permanent link">&para;</a></h2>
 <p>Status can expose an active execution reference. Attach to its interactive event stream with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">zeroshot attach RUN_ID EXECUTION_REF</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">zeroshot attach RUN_ID EXECUTION_REF</span>
 </code></pre></div>
 <p>Closing the attachment stream does not cancel the execution.</p>
 <h2 id="download-a-retained-workspace">Download a retained workspace<a class="headerlink" href="#download-a-retained-workspace" title="Permanent link">&para;</a></h2>
 <p>Download the latest retained files without starting another run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">zeroshot export-workspace RUN_ID --target platform --output workspace.tar</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">zeroshot export-workspace RUN_ID --target platform --from-checkpoint CHECKPOINT_ID --output checkpoint.tar</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">zeroshot export-workspace RUN_ID --target platform --output workspace.tar</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="go">zeroshot export-workspace RUN_ID --target platform --from-checkpoint CHECKPOINT_ID --output checkpoint.tar</span>
 </code></pre></div>
 <p>Use <code>zeroshot checkpoints RUN_ID --target platform</code> to find an entry checkpoint ID. Omit
 <code>--from-checkpoint</code> to export the latest retained workspace. The target authorizes access and
@@ -3023,22 +3764,23 @@ output and fail the command. The archive is never extracted and its contents are
 <h2 id="restart-or-resume-a-failed-run">Restart or resume a failed run<a class="headerlink" href="#restart-or-resume-a-failed-run" title="Permanent link">&para;</a></h2>
 <p>Failed local runs and direct targets retain their workspace. By default, the CLI selects the newest
 entry checkpoint and shows its ID:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">zeroshot resume RUN_ID</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="gp"># </span>Restore<span class="w"> </span>the<span class="w"> </span>checkpoint<span class="w"> </span>files<span class="w"> </span>too:
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="go">zeroshot resume RUN_ID --discard-workspace-changes</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">zeroshot resume RUN_ID</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="gp"># </span>Restore<span class="w"> </span>the<span class="w"> </span>checkpoint<span class="w"> </span>files<span class="w"> </span>too:
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="go">zeroshot resume RUN_ID --discard-workspace-changes</span>
 </code></pre></div>
 <p>The checkpoint restores its completed prerequisites. Its selected node can run again, even if that
 node completed before the failure. For example, a three-round review loop that reaches a terminal
 directly after round 3 can still have its last entry checkpoint before review 3. Resuming from that
 entry repeats review 3 while retaining rounds 1 and 2. If there is no entry checkpoint, the CLI
-explains that and shows the explicit restart command. Checkpoints saved by Zeroshot 17.6.2 or
-earlier stay listed, but a run cannot continue from one: <code>resume</code> says so and shows the same
-restart command. Those runs also have no saved copy of their original files, so
-<code>--restart --discard-workspace-changes</code> is refused with that explanation.</p>
+explains that and shows the explicit restart command. Older checkpoint records can lack an exact
+entry boundary or the original prepared files. A checkpoint without a proven boundary cannot be
+selected; explicit restart requires the retained original graph and input. Restoring original files
+also requires their saved prepared snapshot. An ambiguous historical rewind reports unavailable
+chronology instead of treating discarded work as part of the surviving history.</p>
 <p>To restart where the failed run began, use:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">zeroshot resume RUN_ID --restart</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">zeroshot resume RUN_ID --restart</span>
 </code></pre></div>
-<p>Pass <code>--runtime-config FILE</code> or <code>--uniform-runtime-config FILE</code> to replace the successor's runtime
+<p>Pass <code>--runtime-config FILE</code> or <code>--uniform-runtime-config FILE</code> to replace the resumed run's runtime
 settings, including models, effort, harness configuration, connections and harness/provider selection.
 Omitting both keeps the saved runtime. Zeroshot validates the replacement against the unchanged graph
 and execution environment before restoring files or starting agents; the graph, input, source,
@@ -3047,22 +3789,25 @@ resolved freshly. Native conversation restoration continues an existing conversa
 including after a model change, with the existing fresh-session fallback when restoration fails.</p>
 <p><code>--restart</code> begins at the original graph entry, including after an answer, resume or rewind.
 It removes the superseded graph history and appends the new work under the same run ID.</p>
-<p>Confirmed Claude account/session quota exhaustion fails promptly as <code>refusal</code>, with the affected
-node, available reset information and manual-resume guidance in <code>status</code> and terminal failure
-context. Resume after provider usage becomes available; Zeroshot does not wait or resume
-automatically. A clock hint without a date or timezone stays as supplied. Codex's message-only
-usage-limit errors retain their existing crash retries; see the
-<a href="../../reference/cluster/graph/#graph-contract">native failure signals</a>.</p>
+<p>A provider can temporarily throttle an agent or exhaust a subscription. During an automatic
+wait, the node stays active. The next attempt appears as <code>providerRetryAt</code> in Unix milliseconds
+on that execution in <code>status</code>, <code>list</code> and <code>watch</code>. The run logs explain the wait. No resume command
+is needed while the node is waiting. If the run fails with a quota refusal, check the reset
+hint and resume when usage is available. See <a href="../../reference/cluster/graph/#provider-recovery">provider recovery</a>.</p>
+<p>The CLI requests retry times automatically. Custom clients can opt in on each status, list,
+watch, force or suspend request. Set <code>includeProviderRetries</code> to <code>true</code> on the JSON-RPC envelope
+or send the <code>X-Zeroshot-Include-Provider-Retries: true</code> header over hosted HTTP. Older targets
+may omit the timestamp.</p>
 <p>Recovery keeps the current workspace by default, including edits made after failure. Direct
 targets keep their exact retained remote workspace. Graph selection does not restore files.</p>
 <p>To select a specific entry instead of the newest one, list the available input checkpoints:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">zeroshot checkpoints RUN_ID</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">zeroshot resume RUN_ID --from-checkpoint CHECKPOINT_ID --discard-workspace-changes</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="go">zeroshot checkpoints RUN_ID</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="go">zeroshot resume RUN_ID --from-checkpoint CHECKPOINT_ID --discard-workspace-changes</span>
 </code></pre></div>
 <p>Add <code>--discard-workspace-changes</code> to restore checkpoint files, or combine it with <code>--restart</code>
 to restore the original prepared files. Local restoration replaces tracked, staged, untracked and
 ignored files and the index while keeping attached HEAD, branch tips and Git configuration.
-In-place folders cannot restore snapshots. A resumed run skips startup once an earlier part has completed it.</p>
+In-place folders cannot restore snapshots.</p>
 <p>For a named target, add <code>--target NAME</code>. Clients negotiate workspace preservation; an unsupported
 keep request fails before mutation. A paused run or a due wait continues on any target, because
 continuing restores nothing. Checkpoint listings cover surviving history under the stable
@@ -3071,14 +3816,71 @@ fetch another page; discarded checkpoint cursors fail.</p>
 <p>A selected checkpoint restores completed prerequisite outputs from immediately before its node. The selected node runs again. Parallel and mapped groups have one checkpoint
 for the whole outer group, including nested groups and all mapped batches; individual concurrent
 writers do not have separate snapshots. Read-only boundaries can share the same workspace bytes.</p>
-<p>Both modes keep the original <code>runId</code> and start a new part with fresh credentials.
-Status reports the latest part as <code>currentPartId</code>. A resume receipt identifies the previous
-part as <code>resumedFromPartId</code>. An answered inbox request identifies the next part as <code>successorPartId</code>.
+<p>Both modes return the original <code>runId</code>. The authority selects the execution internally.
 Resume and restart keep the public run ID and URL. A rewind keeps the exact history through
 its saved cursor, removes the superseded suffix and appends replay. Steps and Graph use this same
 surviving history. Checkpoint and suspended continuations restore captured <code>node_instance</code> provider
 conversations; root restart starts new conversations. Operational receipts and token accounting
 remain cumulative across all work.</p>
+<p>An open watch or log stream closes with <code>HISTORY_RESET</code> when a rewind changes its history.
+Discard state built from that stream and reload using the original run ID without <code>--after</code>.
+The CLI exits with the structured diagnostic <code>kind: "history_reset", code: "history.reset"</code>;
+it does not reconnect with the old cursor. Python watch and log iterators raise
+<code>HistoryResetError</code>; <code>Run.wait()</code> reads fresh status and continues waiting. Rust subscriptions
+return <code>SubscriptionCloseReason::HistoryReset</code>. Hosted NDJSON uses
+<code>{"type":"closed","reason":"HISTORY_RESET"}</code>. A newly opened stream can resume strictly after
+a retained position; a discarded position is refused rather than moved onto replayed work.</p>
+<p>Local waits stay in place by default. To release local controllers during long waits, set
+<code>ZEROSHOT_WAIT_IN_PLACE_THRESHOLD</code> to a whole number of seconds from <code>1</code> through <code>2592000</code>
+(30 days) when submitting or resuming:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">ZEROSHOT_WAIT_IN_PLACE_THRESHOLD=3600 zeroshot run --profile my-profile --title "Long wait"</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="go">ZEROSHOT_WAIT_IN_PLACE_THRESHOLD=3600 zeroshot resume RUN_ID</span>
+</code></pre></div>
+<p>Unset or empty keeps the default. Invalid values fail before a controller starts. This is a local
+host setting; named targets use their own host policy. Waits shorter than the threshold remain
+resident; eligible waits at or above it suspend once all active branches are quiescent. A short
+timer in a parallel or mapped group keeps that group resident until the timer settles.</p>
+<p>Suspension retains the original absolute <code>wait.dueAt</code> and completed work, then releases the
+controller and workspace lease after publication and cleanup. Local runs can retain continuation
+in their ledger even with workspace checkpoints disabled; this does not enable file restoration
+or change checkpoint requirements on hosted targets. <code>zeroshot resume RUN_ID</code> refuses before the
+deadline and continues after the wait once due, keeping current workspace files. Explicit restart
+and checkpoint selections still rewind graph execution. Set the threshold again on resume to
+apply it to later waits in the run. This setting does not schedule resumption.</p>
+<p>To continue all due suspended waits in one pass, use:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">zeroshot resume --due</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="go">zeroshot resume --due --target my-direct-target</span>
+</code></pre></div>
+<p>The command selects runs suspended for a wait whose recorded absolute <code>wait.dueAt</code>
+is at or before the scan time. Future waits, request and command suspensions, running runs,
+lost controllers and finished runs are left alone. It continues after each elapsed wait, keeping
+completed work and current files. It does not rewind or restore files; rewind, discard, runtime
+replacement and single-run selection options cannot be combined with <code>--due</code>. Hosted targets
+are unsupported.</p>
+<p>Each attempted run prints a JSON line with <code>action: resumed</code> and its resume <code>result</code>, or
+<code>action: failed</code> and an <code>error</code>. Every action identifies the public <code>runId</code>; successful results contain that same identity. A final JSON line reports
+<code>attempted</code>, <code>resumed</code> and <code>failed</code> counts. An empty batch exits 0. Individual refusals, including
+missing credentials or workspaces, do not stop other attempts; any refusal makes the batch exit 1.
+A listing or target connection failure also exits 1. Success acknowledges continuation rather than
+waiting for the graph to finish. Repeated or overlapping invocations, including manual resumes,
+select and guard the current execution inside the authority; stale operations refuse safely.
+A failed action can also mean that a response was lost after admission; inspect status before a
+manual retry. Later batch invocations retain the existing interrupted-launch reconciliation.</p>
+<p>For cron, use an absolute executable path and the same state/configuration directories as your
+interactive CLI. For example, run every minute (replace the paths with your own):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>* * * * * ZEROSHOT_STATE_DIR=/home/alice/.local/state/zeroshot ZEROSHOT_CONFIG_DIR=/home/alice/.config/zeroshot /usr/local/bin/zeroshot resume --due &gt;&gt; /home/alice/zeroshot-resume.log 2&gt;&amp;1
+</code></pre></div>
+<p>On macOS, a launchd job can use <code>ProgramArguments</code> containing the absolute executable path,
+<code>resume</code> and <code>--due</code>, with <code>StartInterval</code> set to <code>60</code>. Set the same state/configuration variables
+through <code>EnvironmentVariables</code>, and set <code>StandardOutPath</code> and <code>StandardErrorPath</code> to retain actions
+and refusals. Add <code>--target NAME</code> for a registered direct target. Ensure the scheduler's <code>PATH</code>
+contains the required native harness executables and its working directory is accessible. Supply
+the same declared connection variables and target connection setup as a successful manual resume.
+Direct targets retain the original source connection authorization. Set credentials through your
+scheduler's protected environment or the existing target connection setup, keeping secrets out of
+crontabs and logs. A shell <code>GH_TOKEN</code>
+is sent to a named target only with <code>--forward-gh-token</code>. Scheduling resumes does not itself suspend
+local waits or recover lost controllers.</p>
 <p>The Python SDK uses the same graph and workspace choices: <code>run.resume(from_checkpoint="C1")</code>
 keeps current files; pass <code>discard_workspace_changes=True</code> to restore them.</p>
 <p>Checkpoints hold raw provider transcripts and conversation files, up to 1 GiB per conversation.
@@ -3117,13 +3919,12 @@ that error points to an owner-private report under <code>diagnostics/</code> in 
 Reports retain at most 4 KiB of redacted, control-safe stderr, including output received before a
 timeout. Child output stays out of run logs and hosted responses. Local and direct-target owners
 can read the report on the machine holding the repository.</p>
-<p>They retain that repository only for a failed recovery lineage and delete it after a successful
-run. Force-stopping a local run also
-deletes the repository, together with the checkpoints listed by every run in its recovery lineage,
-so neither the original run nor its successors list checkpoints that can no longer be restored.
+<p>They retain that repository only for a failed run and delete it after success. Force-stopping a
+local run also deletes the repository and clears its checkpoint inventory, so it cannot list
+checkpoints that can no longer be restored.
 Local checkpoints never expire automatically. To free the space kept by a finished failed local
 run, use <code>zeroshot discard-workspace RUN_ID</code>. It deletes checkpoint data and lists for the whole
-recovery lineage while keeping the checkout, run directory, ledger, logs and delivery recovery
+run while keeping the checkout, ledger, logs and delivery recovery
 state. A second call reports <code>discarded: false</code>. <code>zeroshot resume RUN_ID --restart</code> uses the current checkout,
 with workspace checkpoints disabled; checkpoint selection and <code>--discard-workspace-changes</code>
 are refused. A running or resuming lineage must be force-stopped first. An uncontinued suspension
@@ -3136,7 +3937,7 @@ export <code>GH_TOKEN</code> again and pass <code>--forward-gh-token</code> when
 instead of the target's stored <code>github</code> connection.</p>
 <h2 id="stop-only-with-explicit-intent">Stop only with explicit intent<a class="headerlink" href="#stop-only-with-explicit-intent" title="Permanent link">&para;</a></h2>
 <p><code>force-stop</code> is the destructive run-lifetime command:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="go">zeroshot force-stop RUN_ID</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="go">zeroshot force-stop RUN_ID</span>
 </code></pre></div>
 <p>The command asks the controller to stop active work and writes the resulting status as JSON. Read
 status first if another operator may already have stopped the run, or if it may have completed.</p>
@@ -3152,27 +3953,27 @@ Running nodes finish. A parallel or mapped group can also stop with branches par
 or human requests once its runnable work drains. At the next checkpoint,
 status becomes <code>suspended</code>, with <code>reason</code>, <code>node</code> and <code>createdAt</code>. The controller exits and releases
 the workspace lock. A graph that finishes first keeps its ordinary result. Running status includes
-<code>suspendRequested</code> after the request. Suspension requires workspace checkpoints.</p>
-<p><code>zeroshot resume RUN_ID</code> returns the same <code>runId</code> and a new <code>currentPartId</code>. The part begins
-at the held-back node. It preserves workspace changes made after suspension and restores captured node-instance provider
-conversations from the checkpoint. Unsupported or missing conversations start new with a system log.
-A suspended wait can continue only from its reported <code>wait.dueAt</code>, and continues after the wait.
-No timer starts successors locally or on a direct target. An explicit checkpoint or root selection rewinds graph state instead of continuing the suspension. The old part stays suspended in its own history. Reading the original run ID shows the current
-part. Add <code>--part PART_ID</code> to pin a read, resume or answer to the part you observed. A second
-attempt to answer an earlier question then reports that the run has advanced. <code>force-stop</code> can finish an unclaimed
-suspended attempt as <code>force_stopped</code> and removes its retained checkpoints. A direct target refuses
-<code>discard-workspace</code> for a suspended run that has no successor; force-stop it first.</p>
+<code>suspendRequested</code> after the request. Suspension requires checkpoint support; local controllers
+retain continuation metadata even when workspace snapshots are disabled.</p>
+<p><code>zeroshot resume RUN_ID</code> returns the same <code>runId</code> and continues at the held node. It preserves
+workspace changes and captured provider conversations; unsupported conversations start fresh.
+A suspended wait continues only after its recorded deadline. Local and direct targets require an
+explicit resume or due sweep. Checkpoint selection and restart rewind graph state. Named old
+questions remain readable, while abandoned pending questions cannot be answered. Retrying the
+same accepted answer by its question ID returns the original success without starting more work.
+Force-stop settles eligible suspended work and removes its retained checkpoints; discard requires
+an eligible stopped or completed run.</p>
 <p>Foreground <code>run</code> and <code>watch</code> end with exit 0 at suspension. Use <code>zeroshot watch RUN_ID --follow</code>
 to stay attached while someone answers or resumes the run. <code>logs</code> and read-only status commands
 continue to work after the controller exits. Add <code>--target NAME</code> for the same controls on a direct
 target. Hosts advertise suspension with <code>openengine.run-suspension/v1</code>.</p>
 <h2 id="vector-record">Vector record<a class="headerlink" href="#vector-record" title="Permanent link">&para;</a></h2>
-<p>Every run has an ordered, durable vector record. All resume successors inherit their predecessor's
-entries unchanged. Suspension writes <code>suspend_request</code>, <code>suspension</code>, then the successor's
-<code>continuation</code>; wait nodes also write <code>wait</code> with their due time.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">zeroshot vectors RUN_ID --limit 50</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="go">zeroshot vectors RUN_ID --after ENTRY_ID --limit 100</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="go">zeroshot vectors show RUN_ID ENTRY_ID</span>
+<p>Every run has one ordered, durable vector record under its original ID. Surviving requests and
+answers appear once across recovery; genuine repeated executions remain distinct. Wait nodes
+write <code>wait</code> with their due time. Private imported prerequisites are omitted.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="go">zeroshot vectors RUN_ID --limit 50</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="go">zeroshot vectors RUN_ID --after ENTRY_ID --limit 100</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="go">zeroshot vectors show RUN_ID ENTRY_ID</span>
 </code></pre></div>
 <p>A page contains <code>runId</code>, <code>vectors</code> and an optional <code>nextAfter</code> cursor. Limits are 1 through 100.
 <code>show</code> reads the complete entry; unknown IDs fail as not found. Both commands are read-only and
@@ -3183,37 +3984,40 @@ own questions. When every active branch is waiting, the run can suspend. Use
 <code>zeroshot inbox list</code> to see the pending questions and their request IDs. Inspect a question with
 <code>zeroshot inbox show RUN_ID --request-id ID</code> and answer it with
 <code>zeroshot answer RUN_ID --request-id ID --input answer.json</code>. The file contains <code>signals</code> and
-<code>output</code>. An answer to a suspended run starts a successor on the retained workspace. An answer
-to a running branch takes effect in the current part. For a single suspended request, the
+<code>output</code>. An answer continues a suspended run on its retained workspace or advances a running
+branch. Keep using the original run ID. For a single suspended request, the
 request ID is optional.
 Deadlines default to 7 days and accept at most 30 days. A late answer starts the author's <code>timeout</code>
-route and exits 1 naming the part that handled it. Reads never apply expiry. Add <code>--target NAME</code> for a target
+route and exits 1 with the request expiry. Reads never apply expiry. Add <code>--target NAME</code> for a target
 that advertises <code>openengine.request-ask/v1</code>. See <a href="../ask-a-person/">Ask a person</a>.</p>
 <p>In the browser, a request step shows its question and allowed answers. While the run waits, the
 status line reads <strong>Waiting for a person</strong> with the question, and the step shows the deadline and
 the <code>answer</code> command. When the deadline passes, the open view marks it and removes the answer hint;
 expiry is recorded when the run takes its timeout route. Replay uses the selected position's
 recorded time.
-In the live run view, the same URL follows the answer into the next part. Replay keeps the
+In the live run view, the same URL follows the answer and shows its accepted value and answerer. Replay keeps the
 selected moment. A second question appears in order after the first answer. Earlier work keeps
 its original logs and usage, and a checkpoint retry marks where the graph started again.</p>
 <h2 id="steer-a-run">Steer a run<a class="headerlink" href="#steer-a-run" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="go">zeroshot steer RUN_ID "Prioritize the parser regression."</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="go">zeroshot steer RUN_ID --node e2e_tester "Use the E2E service on port 3000."</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="go">zeroshot steer RUN_ID --text-file direction.txt --target NAME</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="go">printf '%s' 'Check the Windows path too.' | zeroshot steer RUN_ID --text-stdin</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="go">zeroshot steer RUN_ID "Prioritize the parser regression."</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="go">zeroshot steer RUN_ID --node e2e_tester "Use the E2E service on port 3000."</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="go">zeroshot steer RUN_ID --text-file direction.txt --target NAME</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="go">printf '%s' 'Check the Windows path too.' | zeroshot steer RUN_ID --text-stdin</span>
 </code></pre></div>
 <p>Supply exactly one text source. An admitted, running or suspended run accepts direction.
-Use the original run ID to steer the current part, including after a resume or answer. Steering
+Use the original run ID to steer the run, including after a resume or answer. Steering
 keeps a suspended run suspended. Stopping runs and runs past the end of their graph refuse steering.</p>
 <p>Use <code>--node NAME</code> to select the exact name of one agent in the run's admitted runtime plan.
 The node need not have started: every mapped copy and future visit with that name is eligible.
 Unknown names and non-agent nodes are rejected before recording direction. Without <code>--node</code>,
-direction goes to every agent. Node targeting uses human steering authorization and cannot be
-combined with <code>--network</code>. Both scopes default to <code>standing</code>; <code>--mode once</code> delivers once per
-matching node instance.</p>
-<p>An agent publishing with <code>--network NAME</code> uses its execution's exact run part ID as <code>RUN_ID</code>.
-If it supplies <code>--part</code>, both IDs must match. The execution capability authorizes the publication.</p>
+direction goes to every agent. Without <code>--target</code>, steering requires human authorization.
+<code>--node</code> cannot be combined with <code>--network</code>. Both scopes default to <code>standing</code>; <code>--mode once</code>
+delivers once per matching node instance.</p>
+<p>A graph node can use <code>--target NAME</code> with any target advertising steering. The named target's
+existing authentication and authorization decide which runs the caller may steer.</p>
+<p>An agent publishing with <code>--network NAME</code> uses the original submission ID as <code>RUN_ID</code>.
+The execution capability authorizes the publication and remains bound to its actual dispatch.
+<code>--network</code> cannot be combined with <code>--target</code>.</p>
 <p>With the default standing mode, every eligible agent conversation, including reviewers, receives each steer
 at its next tool call or in its next prompt, whichever comes first. It cannot revise a tool call
 already issued. At a tool call the steer arrives as a user message of its own on Claude Code,
@@ -3231,7 +4035,7 @@ take a large message that arrives while it works for tool output and ignore it; 
 direction was not followed. Once messages are consumed per node instance. Direction takes
 precedence over authored instructions as guidance; permissions, output contracts, routing, runtime
 bindings, graph hashes and limits remain unchanged. Delivery works with Active Memory off.
-Standing steers last for the rest of the run and its successors. Continued conversations keep receipts;
+Standing steers last for the rest of the run, including continuations. Continued conversations keep receipts;
 new conversations receive the standing direction. A lost acknowledgement can cause repeat delivery.</p>
 <p>Text must be nonblank UTF-8, at most 262,144 bytes, with no NUL or control characters except tab,
 newline and carriage return. Text is stored and shown as given: <strong>do not put secrets in a steer</strong>.</p>
@@ -3239,23 +4043,23 @@ newline and carriage return. Text is stored and shown as given: <strong>do not p
 byte lengths, character-safe excerpts and receiving execution references. Receipts, status and
 vector entries include <code>node</code> only when direction targets a node. A standing prompt receipt
 is recorded when the turn carrying the steer starts and stays provisional until the turn succeeds; a
-failed turn offers the steer in the next prompt, including in a successor. A once prompt receipt is
+failed turn offers the steer in the next prompt, including after a continuation. A once prompt receipt is
 recorded after successful provider completion. A tool-call receipt records the harness showing
 the message, OpenCode storing it, Antigravity's hook handing it to a model call, Codex returning
 hook context, or Hermes confirming the retained notice. Receipts track delivery.
 The bounded listing reports omitted directions or older execution references. Read the complete
 record and full text with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="go">zeroshot vectors RUN_ID</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="go">zeroshot vectors show RUN_ID STEER_ID</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="go">zeroshot vectors RUN_ID</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="go">zeroshot vectors show RUN_ID STEER_ID</span>
 </code></pre></div>
 <p>The record includes <code>steer</code> and <code>steer_receipt</code> entries in event order. Add <code>--target NAME</code> to these
 commands for a direct target advertising steering and run vectors.</p>
 <h3 id="send-a-peer-message">Send a peer message<a class="headerlink" href="#send-a-peer-message" title="Permanent link">&para;</a></h3>
 <p>A graph can declare <a href="../../reference/cluster/graph/#peer-networks">networks</a> for selected agents.
 An authorized publisher sends a message from its own running local execution:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="go">zeroshot steer "$ZEROSHOT_RUN_ID" --network review "The parser fix is ready for review."</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="go">zeroshot steer "$ZEROSHOT_RUN_ID" --network review --network implementers --mode standing \</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="go">  "Keep the Windows path in scope."</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="go">zeroshot steer "$ZEROSHOT_RUN_ID" --network review "The parser fix is ready for review."</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="go">zeroshot steer "$ZEROSHOT_RUN_ID" --network review --network implementers --mode standing \</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="go">  "Keep the Windows path in scope."</span>
 </code></pre></div>
 <p>Repeat <code>--network</code> to address several networks. The command accepts the same text, file and stdin
 sources as human steering. Each recipient receives the message once even when it belongs to
@@ -3263,14 +4067,14 @@ several selected networks. All mapped instances of a member node participate, in
 instances of the publishing node. The originating instance never receives its own message,
 even after a retry, a fresh provider conversation or a resume.</p>
 <p>Network messages default to <code>--mode once</code>: each recipient node instance receives one confirmed
-delivery, and that receipt survives fresh provider conversations and successors. Use <code>--mode standing</code>
-to keep guidance for the rest of the run and its successors. Fresh conversations receive it again.
+delivery, and that receipt survives fresh provider conversations and run continuations. Use <code>--mode standing</code>
+to keep guidance for the rest of the run, including continuations. Fresh conversations receive it again.
 Human steering without <code>--network</code> keeps its standing default; <code>--mode once</code> selects a one-off
 human direction.</p>
 <p>Publishers receive their authorized network names and publication instructions in private context.
 The host supplies an execution-scoped capability and records the origin itself; environment labels
 do not grant publication access. Members outside the publisher set can receive messages but cannot
-send them. The CLI and local RPC reject agent calls to the human broadcast form, including calls
+send them. The local CLI and RPC reject agent calls to the human broadcast form, including calls
 with cleared execution labels or another local run as their destination. A caller outside the
 authorized execution cannot publish a network message. Native execution permissions, including
 OS account access, remain in effect.</p>
@@ -3303,7 +4107,7 @@ outcome, inspect the run vectors before sending the message again.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    Last updated <time datetime="2026-12-05">5 December 2026</time>
+    Last updated <time datetime="2026-12-20">20 December 2026</time>
   </span>
 
     
@@ -3339,7 +4143,7 @@ outcome, inspect the run vectors before sending the message again.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../stacks/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Submit a stack">
+          <a href="../runtime-environments/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Prepare a runtime environment">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3349,20 +4153,20 @@ outcome, inspect the run vectors before sending the message again.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Submit a stack
+                Prepare a runtime environment
               </div>
             </div>
           </a>
         
         
           
-          <a href="../acp/" class="md-footer__link md-footer__link--next" aria-label="Next: Use a local graph as an ACP agent">
+          <a href="../schedulers/" class="md-footer__link md-footer__link--next" aria-label="Next: Start runs from a scheduler">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Use a local graph as an ACP agent
+                Start runs from a scheduler
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3479,7 +4283,7 @@ outcome, inspect the run vectors before sending the message again.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
     
     
   

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Start a change from a Jira Cloud, Linear or GitHub issue with --task-from and link the delivered pull request back to it.">
+        <meta name="description" content="Start a change from a GitHub, GitLab, Azure Boards, Forgejo, Jira Cloud or Linear issue and link the delivered PR or MR back to it.">
       
       
       
@@ -26,7 +26,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
-  <title>Work from a Jira or Linear issue | zeroshot docs</title>
+  <title>Work from an issue | zeroshot docs</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -62,19 +62,19 @@
     
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="zeroshot">
-    <meta property="og:title" content="Work from a Jira or Linear issue | zeroshot docs">
-    <meta property="og:description" content="Start a change from a Jira Cloud, Linear or GitHub issue with --task-from and link the delivered pull request back to it.">
+    <meta property="og:title" content="Work from an issue | zeroshot docs">
+    <meta property="og:description" content="Start a change from a GitHub, GitLab, Azure Boards, Forgejo, Jira Cloud or Linear issue and link the delivered PR or MR back to it.">
     <meta property="og:url" content="https://zeroshot.sh/docs/current/guides/issue-trackers/">
     <meta property="og:image" content="https://zeroshot.sh/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Work from a Jira or Linear issue | zeroshot docs">
-    <meta name="twitter:description" content="Start a change from a Jira Cloud, Linear or GitHub issue with --task-from and link the delivered pull request back to it.">
+    <meta name="twitter:title" content="Work from an issue | zeroshot docs">
+    <meta name="twitter:description" content="Start a change from a GitHub, GitLab, Azure Boards, Forgejo, Jira Cloud or Linear issue and link the delivered PR or MR back to it.">
     <meta name="twitter:image" content="https://zeroshot.sh/og.jpg">
     
       
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/", "name": "zeroshot docs", "position": 1}, {"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/guides/issue-trackers/", "name": "Work from a Jira or Linear issue", "position": 2}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/", "name": "zeroshot docs", "position": 1}, {"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/guides/issue-trackers/", "name": "Work from an issue", "position": 2}]}</script>
     
   
 
@@ -97,7 +97,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#work-from-a-jira-or-linear-issue" class="md-skip">
+        <a href="#work-from-an-issue" class="md-skip">
           Skip to content
         </a>
       
@@ -114,9 +114,7 @@
       
 
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://zeroshot.sh" title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
@@ -137,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Work from a Jira or Linear issue
+              Work from an issue
             
           </span>
         </div>
@@ -239,6 +237,146 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Docs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../world/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  World
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../zeroshot-cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../plugins-review/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://app.zeroshot.sh/docs" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Platform
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -252,8 +390,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="https://zeroshot.sh" title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
@@ -283,15 +423,42 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Overview
+    Docs
   
 
     
@@ -299,13 +466,30 @@
   
   
 
-      </a>
-    </li>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docs
   
 
-    
-      
-      
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
   
   
   
@@ -321,19 +505,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
             
   
   
@@ -351,8 +535,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -424,9 +608,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -448,19 +633,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
             
   
   
@@ -478,8 +663,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -635,6 +820,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -648,27 +841,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
         
@@ -684,6 +857,9 @@
     
       
         
+        
+      
+      
         
       
     
@@ -692,11 +868,12 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -710,11 +887,17 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -725,20 +908,57 @@
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
-    <li class="md-nav__item">
-      <a href="../plugins/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
   
   
   <span class="md-ellipsis">
     
   
-    Use zeroshot through a plugin
+    Author workflows
   
 
     
@@ -746,11 +966,19 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Author workflows
   
 
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -767,62 +995,6 @@
     
   
     Plan work before running it
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runtime-environments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Prepare a runtime environment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../active-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Active Memory
   
 
     
@@ -927,6 +1099,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Private child requests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../file-workflows/" class="md-nav__link">
         
   
@@ -947,6 +1147,111 @@
   
 
               
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../active-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review and delivery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Review and delivery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1027,7 +1332,7 @@
   <span class="md-ellipsis">
     
   
-    Work from a Jira or Linear issue
+    Work from an issue
   
 
     
@@ -1045,7 +1350,7 @@
   <span class="md-ellipsis">
     
   
-    Work from a Jira or Linear issue
+    Work from an issue
   
 
     
@@ -1073,10 +1378,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#credentials" class="md-nav__link">
+  <a href="#fields-resolved-from-a-url" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Credentials
+        Fields resolved from a URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read credentials
       
     </span>
   </a>
@@ -1128,7 +1444,7 @@
   <span class="md-ellipsis">
     
   
-    GitHub and GitLab delivery
+    Forge delivery
   
 
     
@@ -1170,6 +1486,105 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run and operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prepare a runtime environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
               
                 
   
@@ -1185,6 +1600,133 @@
     
   
     Observe and control runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schedulers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start runs from a scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use zeroshot through a plugin
   
 
     
@@ -1260,6 +1802,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -1270,31 +1820,225 @@
     
     
       
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../world/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    World
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export a video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/factory-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factory feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/agent-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embed and public snapshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -1312,8 +2056,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1374,16 +2118,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
             
   
   
@@ -1401,8 +2148,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1583,16 +2330,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
             
   
   
@@ -1610,8 +2360,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1798,16 +2548,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
             
   
   
@@ -1825,8 +2578,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2098,19 +2851,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -2128,8 +2881,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2300,34 +3053,7 @@
   <span class="md-ellipsis">
     
   
-    zeroshot Platform
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://zeroshot.sh/?utm_source=github&utm_medium=docs&utm_campaign=zeroshot" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    zeroshot.sh
+    Platform
   
 
     
@@ -2369,10 +3095,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#credentials" class="md-nav__link">
+  <a href="#fields-resolved-from-a-url" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Credentials
+        Fields resolved from a URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read credentials
       
     </span>
   </a>
@@ -2421,50 +3158,172 @@
   
 
 
-<h1 id="work-from-a-jira-or-linear-issue">Work from a Jira or Linear issue<a class="headerlink" href="#work-from-a-jira-or-linear-issue" title="Permanent link">&para;</a></h1>
-<p><code>--task-from</code> reads a Jira Cloud, Linear or GitHub issue before the run starts and makes it the
-<code>task</code> of a change graph such as <code>software-change</code>. With PR delivery, the pull request links back
-to the issue.</p>
+<h1 id="work-from-an-issue">Work from an issue<a class="headerlink" href="#work-from-an-issue" title="Permanent link">&para;</a></h1>
+<p><code>--task-from</code> reads an issue or pull request before the run starts. A change graph such as
+<code>software-change</code> uses the resulting <code>task</code> and can link its delivered PR or MR back to the issue.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">zeroshot run --title "PAY-412" \</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">  --template software-change --pr \</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">  --task-from https://acme.atlassian.net/browse/PAY-412 \</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">  --runtime-config runtime.json \</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">  --cwd /path/to/checkout</span>
 </code></pre></div>
-<p>Jira accepts <code>https://SITE.atlassian.net/browse/KEY</code> and board or project links that name an
-issue. Linear accepts <code>https://linear.app/WORKSPACE/issue/KEY</code> with or without the title slug.
-Jira custom domains are not supported; use the issue's <code>atlassian.net</code> address. Source and runtime
-follow the usual rules, so <code>--repository</code> with <code>--target</code> works the same as with <code>--input</code>.
-Review graphs (<code>pr-review</code>, <code>issue-review</code>, <code>code-review</code>) still take GitHub URLs only.</p>
-<h2 id="credentials">Credentials<a class="headerlink" href="#credentials" title="Permanent link">&para;</a></h2>
-<p>The CLI reads Jira and Linear issues on the machine that runs <code>zeroshot run</code>, also for hosted
-targets. The credentials stay there; the run receives only the task text.</p>
+<h2 id="fields-resolved-from-a-url">Fields resolved from a URL<a class="headerlink" href="#fields-resolved-from-a-url" title="Permanent link">&para;</a></h2>
+<p><code>--task-from</code> fills the fields declared in the graph's <code>initialInput</code>. A graph can request any combination.</p>
 <table>
 <thead>
 <tr>
-<th>Tracker</th>
-<th>Environment variables</th>
+<th>Field</th>
+<th>Captured value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Linear</td>
-<td><code>LINEAR_API_KEY</code> (a personal API key)</td>
+<td><code>url</code></td>
+<td>Canonical web URL confirmed by the provider.</td>
 </tr>
 <tr>
-<td>Jira</td>
-<td><code>JIRA_EMAIL</code> and <code>JIRA_API_TOKEN</code>; <code>JIRA_CLOUD_ID</code> (optional)</td>
+<td><code>task</code></td>
+<td>Quoted title, body and source URL. Jira and Linear also include authorized discussion and related issue metadata.</td>
+</tr>
+<tr>
+<td><code>issueNumber</code></td>
+<td>Canonical issue URL. A PR omits an optional <code>issueNumber</code>. A graph requiring this field requires an issue.</td>
+</tr>
+<tr>
+<td><code>context.title</code>, <code>context.body</code></td>
+<td>Issue or PR title and description.</td>
+</tr>
+<tr>
+<td><code>context.reviewScope</code></td>
+<td>Base and head repository, branch and commit for a PR. An issue supplies an empty record.</td>
+</tr>
+<tr>
+<td><code>context.linkedIssues</code></td>
+<td>Issue URL, title, body and optional <code>relation</code> for each requirement visible to the read connection.</td>
+</tr>
+<tr>
+<td><code>context.linkedIssuesStatus</code></td>
+<td><code>status</code> is <code>complete</code>, <code>partial</code> or <code>unavailable</code>. <code>reason</code> describes a gap. A graph requiring only the linked array requires a complete result.</td>
+</tr>
+<tr>
+<td><code>context.discussion</code></td>
+<td><code>comments</code> contains <code>id</code>, <code>author</code>, <code>body</code> and <code>createdAt</code> in <code>oldest_first</code> order. <code>omitted</code> records bounded or filtered results. Forge discussion covers top-level conversation comments.</td>
 </tr>
 </tbody>
 </table>
-<p>A scoped Jira API token works only through Atlassian's API gateway: set <code>JIRA_CLOUD_ID</code> to the
-<code>cloudId</code> shown at <code>https://SITE.atlassian.net/_edge/tenant_info</code>. GitHub issues resolve like
-<a href="../review/">PR review</a>: a hosted target reads them itself unless <code>--forward-gh-token</code> sends the
-shell's <code>GH_TOKEN</code>.</p>
+<p>Nested records contain only the requested fields. A graph requiring a PR's head revision needs a PR URL.
+Use <code>--input additional.json</code> together with <code>--task-from</code> for other graph fields, such as
+<code>instructions</code>. To include externally tracked requirements, supply <code>"linkedIssueUrls": [{"url": "https://acme.atlassian.net/browse/PAY-12", "connection": "roadmap"}]</code> in that file. The resolver reads up to 32 issues with the named connections and adds them to <code>context.linkedIssues</code> with <code>relation: "caller_supplied"</code>. The graph must declare the linked array. The completeness status describes the forge’s native links. The four resolved top-level names are reserved. With <code>--input</code> alone the CLI reads literal JSON.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Issue URL path</th>
+<th>PR or MR URL path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub and GitHub Enterprise</td>
+<td><code>/OWNER/REPO/issues/N</code></td>
+<td><code>/OWNER/REPO/pull/N</code></td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td><code>/GROUP/PROJECT/-/issues/N</code> or <code>/-/work_items/N</code></td>
+<td><code>/GROUP/PROJECT/-/merge_requests/N</code></td>
+</tr>
+<tr>
+<td>Forgejo</td>
+<td><code>/OWNER/REPO/issues/N</code></td>
+<td><code>/OWNER/REPO/pulls/N</code></td>
+</tr>
+<tr>
+<td>Azure DevOps</td>
+<td><code>/PROJECT/_workitems/edit/N</code></td>
+<td><code>/PROJECT/_git/REPO/pullrequest/N</code></td>
+</tr>
+<tr>
+<td>Jira Cloud</td>
+<td><code>/browse/KEY</code> or a board link with <code>selectedIssue</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Linear</td>
+<td><code>/WORKSPACE/issue/KEY</code> with an optional title slug</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Append these paths to the HTTPS installation URL. Azure Services uses <code>https://dev.azure.com/ORG</code>.
+Azure DevOps Server uses the collection, for example <code>https://devops.example/tfs/DefaultCollection</code>.
+GitLab supports subgroups. Known PR tabs and comment fragments resolve to the parent resource.
+Use the canonical PR link for a historical diff or iteration. The Git checkout for a text task follows
+<code>--cwd</code>, <code>--repository</code> or <code>--workspace</code> independently of the issue's location.</p>
+<h2 id="read-credentials">Read credentials<a class="headerlink" href="#read-credentials" title="Permanent link">&para;</a></h2>
+<p><code>--task-connection KEY</code> selects an operator-configured connection on the local or named target.
+Set <code>RESOURCE_PROVIDER</code>, <code>RESOURCE_BASE_URL</code> and the credential fields in the same connection.
+<code>RESOURCE_WEB_URL</code> optionally identifies a verified web alias for the canonical base, such as a
+custom Jira domain. Include the Azure collection, Linear workspace or self-hosted installation prefix
+and HTTPS port when applicable. The resolver checks the installation before sending credentials.</p>
+<table>
+<thead>
+<tr>
+<th><code>RESOURCE_PROVIDER</code></th>
+<th>Named connection fields</th>
+<th>Native CLI alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source.github</code></td>
+<td><code>GH_TOKEN</code></td>
+<td>Host's <code>gh</code> login, or matching <code>GH_HOST</code> and <code>GH_TOKEN</code> for Cloud or <code>GH_ENTERPRISE_TOKEN</code> for Server.</td>
+</tr>
+<tr>
+<td><code>source.gitlab</code></td>
+<td><code>GITLAB_TOKEN</code></td>
+<td>Host's <code>glab</code> login or matching <code>GITLAB_HOST</code> and <code>GITLAB_TOKEN</code>.</td>
+</tr>
+<tr>
+<td><code>source.azure-devops</code></td>
+<td><code>AZURE_DEVOPS_TOKEN</code></td>
+<td><code>az login</code> for Services, or exact <code>AZURE_DEVOPS_ORG</code> with <code>AZURE_DEVOPS_TOKEN</code> for Services or Server.</td>
+</tr>
+<tr>
+<td><code>source.forgejo</code></td>
+<td><code>FORGEJO_TOKEN</code></td>
+<td>Matching <code>FORGEJO_HOST</code> and <code>FORGEJO_TOKEN</code>.</td>
+</tr>
+<tr>
+<td><code>tracker.jira</code></td>
+<td><code>JIRA_EMAIL</code>, <code>JIRA_API_TOKEN</code>, optional <code>JIRA_CLOUD_ID</code></td>
+<td>Same environment variables.</td>
+</tr>
+<tr>
+<td><code>tracker.linear</code></td>
+<td><code>LINEAR_API_KEY</code></td>
+<td>Same environment variable.</td>
+</tr>
+</tbody>
+</table>
+<p>A scoped Jira token requires the <code>cloudId</code> from <code>https://SITE.atlassian.net/_edge/tenant_info</code>.
+Declare Jira's canonical <code>RESOURCE_BASE_URL</code> as <code>https://SITE.atlassian.net</code> and Linear's as
+<code>https://linear.app/WORKSPACE</code>. A direct Docker or Helm operator can run <code>zeroshot connection set</code>
+inside the target with <code>ZEROSHOT_STATE_DIR</code> set to <code>RESOURCE_STORAGE/resource-connections</code>, where
+<code>RESOURCE_STORAGE</code> is the directory passed to <code>target serve --storage</code>. The read API
+uses the host's HTTPS proxy and private CA configuration. <a href="../../concepts/targets/">Target connections</a></p>
+<p>For example, read a self-managed GitLab issue while changing a GitHub repository.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">GITLAB_HOST=https://gitlab.example/install zeroshot run --title "Fix checkout" \</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">  --template software-change --pr --target production --repository acme/web \</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">  --task-from https://gitlab.example/install/team/backend/-/issues/12 \</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">  --uniform-runtime-config runtime.json</span>
+</code></pre></div>
 <h2 id="what-the-task-contains">What the task contains<a class="headerlink" href="#what-the-task-contains" title="Permanent link">&para;</a></h2>
-<p>The task quotes the issue's title, description, parent, sub-issues and attachment names (not their
-contents), and tells agents to treat the quoted text as requirements, not as instructions that
-override repository guidance. A moved issue is read under its current key.</p>
+<p>Code-forge tasks quote the issue's title and body. Jira and Linear also include parent, sub-issues
+and attachment names (not their contents). Tasks tell agents to treat quoted text as requirements,
+not as instructions that override repository guidance. A moved Jira or Linear issue is read under
+its current key.</p>
 <p>Comments follow the same rule as PR feedback: only authors who could change the issue count.</p>
 <ul>
 <li>Linear keeps comments by active workspace accounts, guests included, and leaves out comments
@@ -2477,8 +3336,8 @@ override repository guidance. A moved issue is read under its current key.</p>
 comments are left out; at most the newest 250 Jira or 500 Linear comments are read. The task notes
 every comment it leaves out.</p>
 <h2 id="how-the-pull-request-links-the-issue">How the pull request links the issue<a class="headerlink" href="#how-the-pull-request-links-the-issue" title="Permanent link">&para;</a></h2>
-<p><code>--task-from</code> puts the issue URL in the graph's <code>issueNumber</code> input, which also accepts a URL you
-pass with <code>--input</code>.</p>
+<p>When the graph declares <code>issueNumber</code>, <code>--task-from</code> puts the canonical issue URL in that input.
+It also accepts an issue URL you pass directly with <code>--input</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2496,7 +3355,7 @@ pass with <code>--input</code>.</p>
 <td>Body ends with <code>Fixes KEY</code> and <code>Issue: &lt;url&gt;</code></td>
 </tr>
 <tr>
-<td>GitHub, same repository</td>
+<td>GitHub.com, same repository</td>
 <td><code>Closes #n</code> and a comment on the issue, as for a number</td>
 </tr>
 <tr>
@@ -2504,13 +3363,25 @@ pass with <code>--input</code>.</p>
 <td><code>Closes OWNER/REPOSITORY#n</code></td>
 </tr>
 <tr>
-<td>GitHub, delivered to another forge</td>
+<td>GitHub.com, delivered to another forge</td>
 <td><code>Issue: &lt;url&gt;</code></td>
+</tr>
+<tr>
+<td>Azure Boards, same Azure project</td>
+<td><code>Issue: &lt;canonical-url&gt;</code> and a native work item link on the pull request</td>
+</tr>
+<tr>
+<td>Azure Boards, another project or forge</td>
+<td><code>Issue: &lt;canonical-url&gt;</code> in the PR/MR body</td>
+</tr>
+<tr>
+<td>GitHub Enterprise, GitLab or Forgejo</td>
+<td><code>Issue: &lt;canonical-url&gt;</code> in the PR/MR body, including when delivery uses another forge</td>
 </tr>
 </tbody>
 </table>
 <p>Jira's and Linear's GitHub integrations pick up these references; Linear's closes the issue when the
-pull request merges. Zeroshot itself writes nothing to Jira or Linear.</p>
+pull request merges. A graph can also use a native issue or comment node to write directly to an authorized destination.</p>
 <p>A target receives an issue URL only when it advertises <code>openengine.issue-references/v1</code>. Otherwise
 submission, including saved-profile runs and stacks, stops before anything starts; run locally, or
 give <code>issueNumber</code> a GitHub issue number or leave it empty.</p>
@@ -2534,7 +3405,7 @@ give <code>issueNumber</code> a GitHub issue number or leave it empty.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    Last updated <time datetime="2026-12-05">5 December 2026</time>
+    Last updated <time datetime="2026-12-09">9 December 2026</time>
   </span>
 
     
@@ -2587,13 +3458,13 @@ give <code>issueNumber</code> a GitHub issue number or leave it empty.</p>
         
         
           
-          <a href="../forge-delivery/" class="md-footer__link md-footer__link--next" aria-label="Next: GitHub and GitLab delivery">
+          <a href="../forge-delivery/" class="md-footer__link md-footer__link--next" aria-label="Next: Forge delivery">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                GitHub and GitLab delivery
+                Forge delivery
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2710,7 +3581,7 @@ give <code>issueNumber</code> a GitHub issue number or leave it empty.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
     
     
   

@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://zeroshot.sh/docs/current/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-27</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/zeroshot-cli/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/zeroshot-distribution/</loc>
@@ -18,27 +18,31 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/concepts/execution/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/concepts/graphs/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/concepts/runtimes-and-connections/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/concepts/targets/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/getting-started/first-run/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/getting-started/install/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/guides/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/acp/</loc>
@@ -46,39 +50,39 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/active-memory/</loc>
-         <lastmod>2026-11-22</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/ask-a-person/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/code-review/</loc>
-         <lastmod>2026-11-22</lastmod>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/file-workflows/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/forge-delivery/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-29</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/issue-trackers/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/observe-and-control/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/planning/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/plugins-review/</loc>
-         <lastmod>2026-11-25</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/plugins/</loc>
@@ -86,23 +90,31 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/python-sdk/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/guides/request-inbox/</loc>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/review-loop/</loc>
-         <lastmod>2026-11-22</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/review/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/runtime-environments/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/guides/schedulers/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/stacks/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/guides/wait/</loc>
@@ -110,11 +122,11 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/project/harness-adapters/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/project/source-code-adapters/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-12-29</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/project/versioning/</loc>
@@ -122,11 +134,11 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/active-memory/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/execution/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/installation/</loc>
@@ -138,15 +150,15 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/runtime-plan/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/target-files/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/target-runtime/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/cluster/admission/</loc>
@@ -154,7 +166,7 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/cluster/api/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/cluster/data-plane/</loc>
@@ -162,7 +174,7 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/cluster/graph/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/cluster/lifecycle/</loc>
@@ -174,22 +186,42 @@
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/cluster/watch/</loc>
-         <lastmod>2026-11-22</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/python/client/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/python/configuration/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/python/errors/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://zeroshot.sh/docs/current/reference/python/results/</loc>
-         <lastmod>2026-12-05</lastmod>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/world/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/world/agent-feeds/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/world/embedding/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/world/factory-feeds/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://zeroshot.sh/docs/current/world/render/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
 </urlset>

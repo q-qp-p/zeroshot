@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Set up GitHub, GitLab and Forgejo delivery with native CLI logins or token connections.">
+        <meta name="description" content="Set up GitHub, GitLab, Azure DevOps and Forgejo delivery with native CLI logins or token connections.">
       
       
       
@@ -26,7 +26,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
-  <title>GitHub and GitLab delivery | zeroshot docs</title>
+  <title>Forge delivery | zeroshot docs</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
@@ -62,19 +62,19 @@
     
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="zeroshot">
-    <meta property="og:title" content="GitHub and GitLab delivery | zeroshot docs">
-    <meta property="og:description" content="Set up GitHub, GitLab and Forgejo delivery with native CLI logins or token connections.">
+    <meta property="og:title" content="Forge delivery | zeroshot docs">
+    <meta property="og:description" content="Set up GitHub, GitLab, Azure DevOps and Forgejo delivery with native CLI logins or token connections.">
     <meta property="og:url" content="https://zeroshot.sh/docs/current/guides/forge-delivery/">
     <meta property="og:image" content="https://zeroshot.sh/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GitHub and GitLab delivery | zeroshot docs">
-    <meta name="twitter:description" content="Set up GitHub, GitLab and Forgejo delivery with native CLI logins or token connections.">
+    <meta name="twitter:title" content="Forge delivery | zeroshot docs">
+    <meta name="twitter:description" content="Set up GitHub, GitLab, Azure DevOps and Forgejo delivery with native CLI logins or token connections.">
     <meta name="twitter:image" content="https://zeroshot.sh/og.jpg">
     
       
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/", "name": "zeroshot docs", "position": 1}, {"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/guides/forge-delivery/", "name": "GitHub and GitLab delivery", "position": 2}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/", "name": "zeroshot docs", "position": 1}, {"@type": "ListItem", "item": "https://zeroshot.sh/docs/current/guides/forge-delivery/", "name": "Forge delivery", "position": 2}]}</script>
     
   
 
@@ -97,7 +97,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#github-gitlab-and-forgejo-delivery" class="md-skip">
+        <a href="#forge-delivery" class="md-skip">
           Skip to content
         </a>
       
@@ -114,9 +114,7 @@
       
 
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://zeroshot.sh" title="Zeroshot" class="md-header__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
@@ -137,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              GitHub and GitLab delivery
+              Forge delivery
             
           </span>
         </div>
@@ -239,6 +237,146 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Docs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../world/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  World
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../zeroshot-cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../plugins-review/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://app.zeroshot.sh/docs" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Platform
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -252,8 +390,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="https://zeroshot.sh" title="Zeroshot" class="md-nav__button md-logo" aria-label="Zeroshot" data-md-component="logo">
       
@@ -283,15 +423,42 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Overview
+    Docs
   
 
     
@@ -299,13 +466,30 @@
   
   
 
-      </a>
-    </li>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docs
   
 
-    
-      
-      
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
   
   
   
@@ -321,19 +505,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
             
   
   
@@ -351,8 +535,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -424,9 +608,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -448,19 +633,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
             
   
   
@@ -478,8 +663,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -635,6 +820,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -648,27 +841,7 @@
     
       
         
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
+          
         
       
         
@@ -684,6 +857,9 @@
     
       
         
+        
+      
+      
         
       
     
@@ -692,11 +868,12 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -710,11 +887,17 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -725,20 +908,57 @@
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
-    <li class="md-nav__item">
-      <a href="../plugins/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
   
   
   <span class="md-ellipsis">
     
   
-    Use zeroshot through a plugin
+    Author workflows
   
 
     
@@ -746,11 +966,19 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Author workflows
   
 
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -767,62 +995,6 @@
     
   
     Plan work before running it
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runtime-environments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Prepare a runtime environment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../active-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Active Memory
   
 
     
@@ -927,6 +1099,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Private child requests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../file-workflows/" class="md-nav__link">
         
   
@@ -947,6 +1147,111 @@
   
 
               
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../active-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review and delivery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Review and delivery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1018,7 +1323,7 @@
   <span class="md-ellipsis">
     
   
-    Work from a Jira or Linear issue
+    Work from an issue
   
 
     
@@ -1055,7 +1360,7 @@
   <span class="md-ellipsis">
     
   
-    GitHub and GitLab delivery
+    Forge delivery
   
 
     
@@ -1073,7 +1378,7 @@
   <span class="md-ellipsis">
     
   
-    GitHub and GitLab delivery
+    Forge delivery
   
 
     
@@ -1112,10 +1417,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#azure-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure DevOps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#docker-and-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
         Docker and Platform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github-permissions-and-merge-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub permissions and merge controls
       
     </span>
   </a>
@@ -1192,6 +1519,105 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run and operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prepare a runtime environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
               
                 
   
@@ -1207,6 +1633,133 @@
     
   
     Observe and control runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schedulers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start runs from a scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use zeroshot through a plugin
   
 
     
@@ -1282,6 +1835,14 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
     
       
       
@@ -1292,31 +1853,225 @@
     
     
       
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../world/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    World
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export a video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/factory-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factory feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/agent-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../world/embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embed and public snapshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -1334,8 +2089,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1396,16 +2151,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
             
   
   
@@ -1423,8 +2181,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1605,16 +2363,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
             
   
   
@@ -1632,8 +2393,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1820,16 +2581,19 @@
     
     
       
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
             
   
   
@@ -1847,8 +2611,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2120,19 +2884,19 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -2150,8 +2914,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2322,34 +3086,7 @@
   <span class="md-ellipsis">
     
   
-    zeroshot Platform
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://zeroshot.sh/?utm_source=github&utm_medium=docs&utm_campaign=zeroshot" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    zeroshot.sh
+    Platform
   
 
     
@@ -2402,10 +3139,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#azure-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure DevOps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#docker-and-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
         Docker and Platform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github-permissions-and-merge-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub permissions and merge controls
       
     </span>
   </a>
@@ -2465,11 +3224,8 @@
   
 
 
-<h1 id="github-gitlab-and-forgejo-delivery">GitHub, GitLab and Forgejo delivery<a class="headerlink" href="#github-gitlab-and-forgejo-delivery" title="Permanent link">&para;</a></h1>
-<p>GitHub.com, GitHub Enterprise, and GitLab use the same delivery nodes for PR/MR creation, merging,
-and issue or review comments. Self-hosted Forgejo uses them for pull request creation, required
-checks and merging, and issue nodes; see <a href="#forgejo">Forgejo</a>.
-Issue nodes support all three forges; conversation-comment delivery retains its existing support.</p>
+<h1 id="forge-delivery">Forge delivery<a class="headerlink" href="#forge-delivery" title="Permanent link">&para;</a></h1>
+<p>GitHub, GitLab, Forgejo and Azure Repos use the same delivery nodes for pull requests, merge checks and conversation comments. Issue nodes also work with Azure Boards work items, Jira Cloud projects and Linear teams.</p>
 <table>
 <thead>
 <tr>
@@ -2495,6 +3251,16 @@ Issue nodes support all three forges; conversation-comment delivery retains its 
 <td><code>GITLAB_TOKEN</code></td>
 </tr>
 <tr>
+<td>Azure DevOps Services</td>
+<td>Hosted service</td>
+<td><code>AZURE_DEVOPS_TOKEN</code></td>
+</tr>
+<tr>
+<td>Azure DevOps Server</td>
+<td>2022.1 (REST 7.1)</td>
+<td><code>AZURE_DEVOPS_TOKEN</code></td>
+</tr>
+<tr>
 <td>Self-hosted Forgejo</td>
 <td>16.0.0</td>
 <td><code>FORGEJO_TOKEN</code></td>
@@ -2504,15 +3270,15 @@ Issue nodes support all three forges; conversation-comment delivery retains its 
 <p>Instances must be reachable over HTTPS with certificate verification enabled. Local delivery honors
 the invoking shell's <code>HTTPS_PROXY</code>, <code>HTTP_PROXY</code>, <code>ALL_PROXY</code>, <code>NO_PROXY</code>, their lower-case forms,
 <code>SSL_CERT_FILE</code> and <code>SSL_CERT_DIR</code>. Git transport, the early forge check and delivery use the same
-captured settings, including after resume. GitHub and GitLab API requests use the captured proxy
-and CA settings. Both accept private CA certificates from the named PEM file or certificate
-directories and support <code>socks5://</code> and <code>socks5h://</code> proxy URLs. An unreadable certificate file
+captured settings, including after resume. The GitHub, GitLab and Azure API clients accept private
+CA certificates from the named PEM file or certificate directories and support <code>socks5://</code> and
+<code>socks5h://</code> proxy URLs. An unreadable certificate file
 is reported by name. Proxy credentials stay private. Relative CA paths are anchored to the invoking
 directory before a delivery worktree is created.</p>
 <p>Older or unidentifiable servers fail version checks. Use a web base without a trailing slash,
 including any GitLab or Forgejo installation prefix (such as <code>https://gitlab.example/install</code>).
-GitHub Git and conversation-comment delivery use a root web URL. Issue nodes also support Enterprise
-installation prefixes.</p>
+Use the root web URL for GitHub.com and GitHub Enterprise Cloud. For Enterprise Server, specify the
+full installation URL, including a path prefix when the instance uses one.</p>
 <h2 id="local-setup">Local setup<a class="headerlink" href="#local-setup" title="Permanent link">&para;</a></h2>
 <p>Before agents start, local <code>--pr</code> and <code>--ship</code> runs make one authenticated, read-only forge request
 to check connectivity, token acceptance, project readability and the supported server version.
@@ -2524,7 +3290,7 @@ Runs without forge delivery and <code>--validate-only</code> keep their existing
 <p>Local <code>--push</code>, <code>--pr</code> and <code>--ship</code> runs require a clean checkout before agents start. Commit, stash
 or remove staged, unstaged and unignored untracked changes named in the refusal. Finish or abort a
 pending merge first. Changed submodule commit pointers count; files inside submodules do not.
-<code>zeroshot resume RUN_ID --restart</code> does not repeat this check: the successor works on the checkout as it is,
+<code>zeroshot resume RUN_ID --restart</code> does not repeat this check: the run continues on the checkout as it is,
 so changes you make after a failure can be delivered with the run's own work. Runs without Git
 delivery keep their normal behavior. Delivery shows Git's warning when a run adds an unregistered
 embedded repository, but permits the gitlink; register it as a submodule when others need to clone it.</p>
@@ -2535,9 +3301,12 @@ target branch, start from a feature branch or use <code>--worktree</code>. Expli
 <code>main</code>. A non-fast-forward push or forge policy refusal names the branch and stops delivery before
 an agent repair round.</p>
 <p>Delivery can publish existing committed work without creating another commit and confirm that same
-published commit again on resume. Before a fresh
-PR/MR publication, it reconciles the target and sends an updated candidate through review,
-including when the feature branch already exists on the remote.
+published commit again on resume. Before a fresh PR/MR publication, it observes the configured target
+and publishes the reviewed candidate on its existing base, including when the feature branch already
+exists on the remote. An enforced branch update or a merge conflict can send the candidate through
+repair and review. After an interruption during that update, select the last reviewed checkpoint
+with workspace restoration to recover the earlier reviewed tree. Resuming with the retained
+workspace keeps later changes.
 Runs without a bound review reuse an unambiguous active review or open a new one, including
 resumes before any delivery was recorded. Closed and merged reviews on a reused feature branch
 belong to earlier runs. Bound review IDs retain terminal-review safeguards.
@@ -2573,7 +3342,7 @@ values take precedence; partial connections fail. Ambient tokens are bound to <c
 <code>*.ghe.com</code>, require a matching selector, a per-host CLI login, or declared connection values.
 Use <code>repo</code> and <code>read:org</code> for a classic GitHub PAT,
 or <code>api</code> and <code>write_repository</code> for a GitLab PAT. Git fetch and push must also work.</p>
-<p>GitHub.com and GitLab.com remotes identify themselves automatically. Other hosts need a configured
+<p>GitHub.com, GitLab.com and Azure DevOps Services remotes identify themselves automatically. Other hosts need a configured
 <code>gh</code>/<code>glab</code> login or explicit selection; a host configured in both CLIs needs explicit selection:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">zeroshot run --title "Example change" --input task.json \</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">  --template software-change --uniform-runtime-config runtime.json --pr \</span>
@@ -2581,6 +3350,39 @@ or <code>api</code> and <code>write_repository</code> for a GitLab PAT. Git fetc
 </code></pre></div>
 <p>Use <code>source.github</code> for GitHub. The paired flags select the current remote's forge; they do not change
 the remote. Supply them for GitLab installation prefixes.</p>
+<h2 id="azure-devops">Azure DevOps<a class="headerlink" href="#azure-devops" title="Permanent link">&para;</a></h2>
+<p>Sign in with <code>az login</code> to use your Microsoft Entra account for local delivery. Zeroshot requests
+an access token for Azure DevOps at admission. For runs that may outlive that token, use a
+personal access token (PAT) valid for the run or a hosted connection that refreshes it. For a
+declared connection, put the access token in
+<code>azure-devops.AZURE_DEVOPS_TOKEN</code>. For a shell token, set <code>AZURE_DEVOPS_ORG</code> to the complete
+organization URL alongside <code>AZURE_DEVOPS_TOKEN</code>. Git fetch and push use your existing Git
+credential helper, SSH key, or the source connection's Git credentials. For PR delivery, grant
+Code read/write and Build read access for build validation. Boards mutations need Work Items
+read/write access.</p>
+<p>Azure HTTPS and <code>git@ssh.dev.azure.com:v3/ORG/PROJECT/REPO</code> clone URLs select the provider
+automatically. The named-target identity uses <code>source.azure-devops</code>, <code>baseUrl</code> of
+<code>https://dev.azure.com/ORG</code> and <code>repository</code> of <code>PROJECT/REPO</code>. Spaces in project and repository
+names are URL-encoded in links and plain text in the repository ID.</p>
+<p>Azure DevOps Server uses the HTTPS collection URL, including the virtual directory, such as <code>https://devops.example/tfs/DefaultCollection</code>. Select <code>source.azure-devops</code> and that full base URL, and bind a Server PAT to the collection. Install its CA on the executor when the certificate uses a private CA.</p>
+<p>Azure Repos checks the active pull request and its target branch policies before completing it.
+Build validation verifies the build definition, repository and temporary merge commit. Required
+external statuses must identify the current PR iteration. A status published only on the PR,
+without an iteration, leaves delivery waiting. Completion binds the reviewed
+source commit and confirms the resulting merge commit. The Azure completion API has no atomic
+check for the target branch. Avoid retargeting a PR during completion. Zeroshot checks the target
+before and after the write and reports a mismatch if another editor changes it in that window.
+Azure keeps linked work items open on PR completion. Use an issue node with <code>close: true</code> to
+transition a specific item. See Microsoft’s <a href="https://learn.microsoft.com/en-us/rest/api/azure/devops/git/pull-requests/update?view=azure-devops-rest-7.1">completion API</a>
+and <a href="https://learn.microsoft.com/en-us/azure/devops/repos/git/pull-request-status#iteration-status">iteration status documentation</a>.</p>
+<p>Automated review feedback uses the author's Azure identity, license and effective <strong>Contribute</strong>
+permission on the target repository. The delivery credential needs access to identities, member
+entitlements and repository permissions to verify other authors. Azure serves identity and
+entitlement reads at <code>vssps.dev.azure.com</code> and <code>vsaex.dev.azure.com</code> under the same organization.
+On Server 2022.1, the collection can verify the authenticated actor’s <strong>Contribute</strong> permission.
+Server manages other users’ access levels separately and lacks the Services entitlement endpoint.
+Their feedback remains available in the discussion and requires a maintainer to authorize repairs.
+<a href="https://learn.microsoft.com/en-us/azure/devops/organizations/security/change-access-levels?view=azure-devops-server">Server access levels</a></p>
 <h2 id="docker-and-platform">Docker and Platform<a class="headerlink" href="#docker-and-platform" title="Permanent link">&para;</a></h2>
 <p>Contained runs need an exact Git source. Set <code>remote.forge</code> to the provider, repository and HTTPS
 web base, separately from the Git locator:</p>
@@ -2606,31 +3408,66 @@ web base, separately from the Git locator:</p>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">"connections"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"company-forge"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"GITLAB_TOKEN"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
 </code></pre></div>
-<p>Default API connections are <code>github.GH_TOKEN</code>, <code>gitlab.GITLAB_TOKEN</code> and <code>forgejo.FORGEJO_TOKEN</code>;
+<p>Default API connections are <code>github.GH_TOKEN</code>, <code>gitlab.GITLAB_TOKEN</code>, <code>azure-devops.AZURE_DEVOPS_TOKEN</code> and <code>forgejo.FORGEJO_TOKEN</code>;
 explicit bindings keep their names.
 Named targets read the declared field names for both submission and resume. Native CLI aliases such
 as <code>GH_ENTERPRISE_TOKEN</code> and <code>GITLAB_ACCESS_TOKEN</code> apply only to local runs.
 One static connection can hold both transport and API fields; inline run values work too. GitHub uses
 <code>GH_TOKEN</code>. An API field alone does not authorize a private clone or push. Agents receive only the
 connection fields their own bindings declare.</p>
+<h2 id="github-permissions-and-merge-controls">GitHub permissions and merge controls<a class="headerlink" href="#github-permissions-and-merge-controls" title="Permanent link">&para;</a></h2>
+<p><strong>Who gets the credentials?</strong> On Platform, the coding agent can edit the checkout without a
+GitHub token. The source connection supplies Git credentials for clone and push. The
+<a href="../../reference/runtime-plan/#git_delivery"><code>git_delivery</code> node</a> uses <code>GH_TOKEN</code> for GitHub API
+calls. It runs without a model. Keep GitHub credentials out of agent bindings. For local runs,
+see <a href="../../concepts/runtimes-and-connections/#renewable-local-github-delivery-credentials">the limits of credential isolation</a>.</p>
+<p>The <a href="https://api.github.com/apps/zeroshot-app">zeroshot GitHub App</a> has write access to contents,
+issues and pull requests. Actions, checks, commit statuses, metadata, repository administration
+and organization administration are read-only. The App can read CI results but cannot change them.</p>
+<p><strong>Who merges?</strong> With <code>software-change</code>, <code>--pr</code> opens or updates the PR, handles feedback and waits
+for CI. You merge it. With <code>--ship</code>, delivery also requests a merge once GitHub's rules for the
+current PR head allow it. Approval inside the graph cannot satisfy a required GitHub review.</p>
+<p><strong>Example.</strong> On <code>main</code>, require one approving review and a check named <code>security</code>. A failed
+<code>security</code> check blocks <code>--ship</code>. Like <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging">GitHub</a>,
+zeroshot accepts completed checks marked <code>success</code>, <code>skipped</code> or <code>neutral</code>. To require a scan,
+run <code>security</code> on every PR and have it fail if the scan fails or produces no result.</p>
+<p><strong>Trace a PR to a run.</strong> Use <a href="../observe-and-control/#inventory-and-current-status"><code>zeroshot list</code></a>
+on the target that ran the graph. While delivery waits for CI or approval, follow progress with
+<a href="../observe-and-control/#resume-event-and-log-streams"><code>zeroshot logs RUN_ID</code></a>. The receipt isn't
+available yet.</p>
+<p>Once the run finishes, check <code>zeroshot status RUN_ID</code> for <code>metadata.deliveryReceipt</code>. Match the
+repository, PR number and head SHA to <code>repository</code>, <code>pullRequestId</code> and <code>headRevision</code>. A
+confirmed <code>--ship</code> merge also records <code>mergeRevision</code>.</p>
 <h2 id="scope-and-limits">Scope and limits<a class="headerlink" href="#scope-and-limits" title="Permanent link">&para;</a></h2>
-<p>GitHub.com-only features include <code>--task-from</code> for GitHub URLs (<a href="../issue-trackers/">Jira and Linear
-issues</a> work with every forge), Platform repository browsing and App/OAuth setup,
-inbound commands, and hosted <a href="../stacks/">stacks</a>. For GHE or GitLab comments, supply the graph input
-directly.</p>
-<p>Before first publication, GitHub delivery reads merge-queue policy for the exact repository and
-configured target branch. A confirmed queue owns integration with newer target commits, so delivery
-publishes the reviewed candidate without a local target merge or a review round caused only by target
-motion. Missing, malformed or failed policy reads never confirm a queue. Without a queue, delivery
-fetches and integrates the exact current target and returns changed candidates through repair and review.
-Push delivery and other forges retain their existing behavior.</p>
-<p>Later GitHub gates refresh policy, required checks and reviews on the exact head. If the queue was
-removed, current base/head ancestry routes an outdated head through ordinary authorized reconciliation,
-even when nonstrict protection reports <code>CLEAN</code>. This also works after recovery without a saved queue
-assumption. Adding a queue after ordinary integration permits queue admission only after that integration
-has been reviewed. Deferred integration never advances <code>reviewBaseRevision</code>; <code>sourceRevision</code> remains
-the admitted source. Queue admission still uses the exact reviewed head and success requires an observed
-merged revision.</p>
+<p><code>reviewResponses</code> contains replies to actual external review threads. Copy each thread's exact
+<code>threadId</code> and supplied <code>version</code> (64 ASCII hexadecimal characters), with one reply per thread.
+Internal reviewer feedback alone requires <code>reviewResponses: []</code>; a Git commit SHA or an internal
+feedback field name cannot replace external thread metadata. Delivery still checks that the thread
+and version are current before posting a reply or resolving it.</p>
+<p>The built-in software worker's generated replies are validated before its response is accepted and
+reviewers start. Malformed replies receive a field-specific correction in the same provider session,
+using the existing limit of two corrections. Valid replies and empty arrays need no correction.
+Custom graphs using <code>builtin.agent.software-worker@1</code> receive the same checks; other workers keep
+their declared contracts. Saved-profile imports retain these checks through nested and repeated
+imports while keeping their independent worker contracts. This runtime check does not rewrite saved graphs or already accepted
+responses, which remain subject to delivery validation.</p>
+<p>Invalid delivery metadata identifies the field or array element and its rule in the admission error,
+or in run failure details and logs when generated during execution. <code>issueNumber</code> accepts a positive
+decimal within the unsigned 64-bit range without leading zeros, a supported issue URL, or an empty
+string in a full manifest. Descriptions must omit the reserved
+<code>&lt;!-- zeroshot-delivery:generated:v1:start --&gt;</code> and
+<code>&lt;!-- zeroshot-delivery:generated:v1:end --&gt;</code> markers; delivery owns that generated section.</p>
+<p><code>--task-from</code> accepts issue and PR URLs on the supported forges, plus Jira Cloud and Linear issue URLs. The graph's declared fields select the task text, review context and optional comparison. A read connection, Git checkout and publication node can use three different installations. <a href="../issue-trackers/">Resource inputs and credentials</a></p>
+<p>Advances on the target branch alone leave the reviewed candidate intact in PR and merge delivery.
+Delivery refreshes forge policy, required checks and review state for the published head. If the
+forge requires the branch to be current, or confirms a conflict, a changed candidate goes back
+through the graph's review before delivery completes. GitHub uses current policy to select direct
+merge or a confirmed queue for the exact repository and target branch. Queue admission is bound to
+the reviewed head. Merge delivery succeeds after the forge confirms the merged revision.</p>
+<p><code>reviewBaseRevision</code> records the confirmed comparison base or the captured target used in repair.
+<code>sourceRevision</code> records the admitted source. Required checks on a branch head cover that head.
+To require checks on the combined result before landing, configure the forge to enforce those
+checks on the merge candidate. PR delivery can also hand off to an external merge queue.</p>
 <p>When delivery recognizes a forge refusal of the run-branch push due to branch protection or missing
 push permission, it stops with a policy refusal naming the run branch and the forge's message, without another
 agent round. Local work is preserved: let delivery push its run branch, then
@@ -2639,7 +3476,7 @@ including generic pre-receive hook messages, first return to the repair loop. If
 push has the same branch, revision and reason in Git's ref-status line, delivery stops with a plain
 refusal, preserving the work. Changing server messages outside that status line do not reset the
 rule. A different revision or reason gets another repair attempt; a successful or exact-ref-confirmed
-push clears the rejection. This applies to GitHub, GitLab and plain Git delivery. Push failures
+push clears the rejection. This applies to GitHub, GitLab, Azure Repos and plain Git delivery. Push failures
 without a rejected ref-status line retain their existing handling.</p>
 <p>Resume starts with fresh rejection memory. Once the cause is removed,
 <a href="../observe-and-control/#restart-or-resume-a-failed-run">select the <code>deliver</code> checkpoint</a> with
@@ -2684,7 +3521,7 @@ admission. Changes discovered there are durably acknowledged before delivery con
 a merge, including partial settlement when a forge read fails. Failed acknowledgement preserves the
 previous receipts, including when removing the last conversation, so subsequent feedback and merge
 attempts must retry that checkpoint. Recovery reconciles receipts acknowledged before a runtime or controller failure before
-starting a successor. Compact receipt storage is bounded across repair rounds; reaching its limit stops
+continuing the run. Compact receipt storage is bounded across repair rounds; reaching its limit stops
 further automated replies and resolution with a maintainer intervention diagnostic.</p>
 <p>When a reviewed response is replayed after recovery, an unrecognized resolved revision requires
 reassessment through the same repair loop.</p>
@@ -2775,7 +3612,7 @@ with the equivalent <code>forge</code> object in a source file, as shown for Git
 authority, use the <code>SSL_CERT_FILE</code> setting described above.</p>
 <p>The token is <code>FORGEJO_TOKEN</code> from the delivery connection: the default <code>forgejo</code> connection or the
 connection the delivery node declares, as shown for GitLab above. A self-hosted instance has no
-native login, so local runs read no ambient token and start no CLI for it. The scopes are
+native login. To supply an environment token, set <code>FORGEJO_HOST</code> to the exact installation URL and <code>FORGEJO_TOKEN</code> to its token. See <a href="../issue-trackers/#read-credentials">read credentials</a>. The scopes are
 <code>read:user</code> and <code>write:repository</code>, and the token's user needs push access. <code>check_access</code> refuses a
 read-only token before agents start.</p>
 <p>Required checks come from the rule in effect for the target branch, read through the branch
@@ -2795,12 +3632,13 @@ merge time, so avoid retargeting during delivery. If a request's outcome is unce
 observes the PR for confirmation while its controller is active.</p>
 <p><code>mergeable: false</code> is rechecked three times, two seconds apart, before it counts as a conflict,
 because Forgejo also reports it while its own conflict check runs.</p>
-<p>Not supported: review comment intake and conversation resolution, automatic head updates when the
-branch rule blocks outdated branches, and merge queues. A pull request blocked only by such a rule
-waits.</p>
+<p>PR delivery confirms the review head and its required checks. In merge delivery, a confirmed
+outdated-branch refusal or a fast-forward-only merge requirement can trigger target integration
+and another review. Forgejo delivery lacks review comment intake, conversation resolution and
+merge queue support.</p>
 <h2 id="issue-nodes">Issue nodes<a class="headerlink" href="#issue-nodes" title="Permanent link">&para;</a></h2>
 <p><code>builtin.issue-delivery.write@1</code> is a trusted verifier that files issues and updates existing
-issues on the run's source forge. It uses no agent or model. Bind it with:</p>
+issues in authorized repositories, projects and teams. It uses no agent or model. Bind it with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"issue_delivery"</span><span class="p">,</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">"maxIssues"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
@@ -2808,52 +3646,76 @@ issues on the run's source forge. It uses no agent or model. Bind it with:</p>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">"connections"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"github"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"GH_TOKEN"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">}</span>
 </code></pre></div>
-<p><code>destinations</code> defaults to the source repository; an explicit empty list permits no destination.
-All destinations must be repository URLs on the source forge's provider and web base; a source
-without a remote is on GitHub.com.
+<p>For a source-independent write, select one named connection per node. For example, the following binding authorizes Jira writes in the <code>PAY</code> project. Set the named fields in the connection and keep the token out of the graph.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"issue_delivery"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"destinations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://acme.atlassian.net/projects/PAY"</span><span class="p">],</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">"connections"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nt">"roadmap"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="s2">"RESOURCE_PROVIDER"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="s2">"RESOURCE_BASE_URL"</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="s2">"JIRA_EMAIL"</span><span class="p">,</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="s2">"JIRA_API_TOKEN"</span><span class="p">,</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">      </span><span class="s2">"JIRA_CLOUD_ID"</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">    </span><span class="p">]</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>RESOURCE_PROVIDER</code> is <code>tracker.jira</code> here. Use <code>tracker.linear</code> with <code>LINEAR_API_KEY</code> and a <code>https://linear.app/WORKSPACE/team/TEAM</code> destination for Linear. A named forge connection uses its <code>source.*</code> provider and API token. Declare <code>RESOURCE_WEB_URL</code> on the same connection when accepting a verified alias. Nodes using named resource credentials require explicit destinations. One graph can bind separate nodes to different installations. <a href="../issue-trackers/#read-credentials">Connection fields</a></p>
+<p>With a source-bound forge connection, <code>destinations</code> defaults to the source repository. An explicit empty list grants zero destinations.
+For Azure Boards, the default destination is the source repository's <strong>project</strong>. To allow another
+project in the same organization, list its project URL, for example <code>https://dev.azure.com/acme/Roadmap</code>.
+A project destination permits writes to work items throughout that project, including items used by
+other repositories. Other forges use repository URLs on the source forge's provider and web base.
+A source without a remote is on GitHub.com.
 GitHub Enterprise, GitLab subgroups and HTTPS instances installed under a path prefix are supported.
 GitLab namespace and project names such as <code>issues</code> or <code>commit</code> are accepted; <code>/-/</code> separates
 project routes from repository paths.
+Azure Boards uses <code>azure-devops.AZURE_DEVOPS_TOKEN</code> with Work Items read/write access.
 Use <code>gitlab.GITLAB_TOKEN</code> or <code>forgejo.FORGEJO_TOKEN</code> for those forges. GitHub tokens need
 <strong>Issues: write</strong>, GitLab tokens need <strong>api</strong> scope (a project token reaches only its own project),
 and Forgejo tokens need <strong>write:issue</strong>, with access to each destination.</p>
 <p>Before the first issue write, the node checks the server version using the same supported versions
 listed above. Unsupported or unidentifiable servers refuse the list without writing. This read-only
 check is cancellable and cached for the running controller; a resumed controller checks again.
-GitHub Cloud does not need Enterprise metadata. Empty lists and local input refusals make no request.</p>
+Azure DevOps Services and GitHub Cloud do not require a server-version lookup. Empty lists and local input refusals make no request.</p>
 <p>The input has one field, <code>issues</code>, normally bound from upstream structured output or run input:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"issues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/acme/roadmap"</span><span class="p">,</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Checkout fails for large carts"</span><span class="p">,</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Steps to reproduce…"</span><span class="p">,</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"bug"</span><span class="p">],</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"First note"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Second note"</span><span class="p">]</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="p">},</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/acme/roadmap/issues/123#issuecomment-9"</span><span class="p">,</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">      </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"confirmed"</span><span class="p">],</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">      </span><span class="nt">"removeLabels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"needs-triage"</span><span class="p">],</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">      </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Fixed by this run."</span><span class="p">],</span>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">      </span><span class="nt">"close"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">  </span><span class="p">]</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"issues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/acme/roadmap"</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Checkout fails for large carts"</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Steps to reproduce…"</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">      </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"bug"</span><span class="p">],</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">      </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"First note"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Second note"</span><span class="p">]</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/acme/roadmap/issues/123#issuecomment-9"</span><span class="p">,</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">      </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"confirmed"</span><span class="p">],</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">      </span><span class="nt">"removeLabels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"needs-triage"</span><span class="p">],</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">      </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Fixed by this run."</span><span class="p">],</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">      </span><span class="nt">"close"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="p">}</span>
 </code></pre></div>
-<p>A repository URL requires <code>title</code>, and accepts <code>body</code>, <code>labels</code> and <code>comments</code>. An issue URL
-accepts only <code>labels</code>, <code>removeLabels</code>, <code>comments</code> and <code>close</code>. Existing titles and bodies cannot
-be edited. Optional <code>null</code> values mean absent. Unknown fields and a label in both label lists
+<p>A container URL requires <code>title</code> and accepts <code>body</code>, <code>labels</code> and <code>comments</code>. An issue URL accepts <code>title</code>, <code>body</code>, <code>labels</code>, <code>removeLabels</code>, <code>comments</code> and <code>close</code>. Supply only the fields you want to change. Optional <code>null</code> values mean absent. Unknown fields and a label in both label lists
 are refused. GitHub and Forgejo issue paths are <code>/owner/repo/issues/NUMBER</code>; GitLab uses
-<code>/group/subgroup/project/-/issues/IID</code>. Query strings and fragments are dropped. Pull request
-and merge request URL forms are refused. Self-hosted source base URLs may include an installation
-prefix, including GitHub Enterprise; destinations include that same prefix.
-<strong>On GitHub and Forgejo, an issue URL whose number
-belongs to a pull request acts on that pull request.</strong></p>
+<code>/group/subgroup/project/-/issues/IID</code>. Query strings and fragments are dropped. A named forge
+connection with an explicit repository destination also accepts native pull request or merge request
+URLs for entries containing only <code>comments</code>. Each comment uses the standalone publisher's identity
+and recovery checks. Self-hosted destinations include the installation prefix.
+On GitHub and Forgejo, the node checks the issue number and resource type before modifying
+an existing issue. An issue URL that identifies a pull request fails that entry.</p>
 <p>The node checks the entire list before the first write. Every local refusal identifies its entry
 and writes nothing. <code>maxIssues</code> defaults to 10 and permits 1–1,000 entries per execution. Each of
 <code>labels</code>, <code>removeLabels</code> and <code>comments</code> permits 100 items per entry. There is no separate text-size
 limit: the existing 1 MiB node-input ceiling and the forge's own limits apply. An empty list succeeds.</p>
+<p>Azure Boards creates the project's default requirement type (for example, User Story in Agile).
+Use <code>https://dev.azure.com/ORG/PROJECT/_workitems/edit/NUMBER</code> for updates. Labels map to
+<code>System.Tags</code>. Closing selects a state in the work item type's <code>Completed</code> category. The node
+checks the work item's project and revision before changing it.</p>
+<p>Jira can select a project issue type through <code>JIRA_ISSUE_TYPE</code>. Pass required create and transition fields as JSON objects keyed by Jira field IDs via <code>JIRA_CREATE_FIELDS</code> and <code>JIRA_TRANSITION_FIELDS</code>. Use <code>JIRA_DONE_TRANSITION</code> or <code>LINEAR_DONE_STATE</code> to select a specific completed outcome when the destination offers several. Linear labels belong to its workspace or team.</p>
 <p>New issues are created with their labels, then comments are posted in order. Existing issues add
 labels, remove labels, post comments in order, then close last. An entry stops at its first failure.
 Removing a label the issue does not carry and closing an already closed issue succeed. Labels
@@ -2861,22 +3723,27 @@ are tried without creating label definitions or checking permissions beforehand.
 unknown labels as part of its issue API operation. Forgejo needs label IDs, so the node reads and
 caches each repository's label catalogue per execution; an unknown added label fails that entry
 before filing. In a live GitHub test, creating an issue with an unknown label under a token with
-repository write access also created that label. GitHub may silently drop labels the token cannot
-set; that is accepted. The node never calls a label-definition mutation endpoint itself.</p>
+repository write access also created that label. The node reads back GitHub labels after a requested change. If GitHub silently
+drops one, the entry fails and reports its name. A continuation can repair the labels on the
+recorded issue. The node never calls a label-definition mutation endpoint itself.</p>
 <p>Not-found, gone, locked and validation refusals fail that entry and allow later entries to run.
 Long forge reasons may be abbreviated in diagnostics; this does not stop later entries.
 Every failed entry and its forge reason are recorded separately in the run log. The final error
 carries a bounded summary and points to those logs, which also list issue URLs written, including
 partial entries. Authentication rejection, rate limits, server errors and network failures stop the list.
-Continuing the run sends what remains. There is no automatic mutation retry.</p>
-<p>Confirmed issue creations and comments are recorded outside workspace rollback, per run lineage
-and logical node, across loops, mapped items and continuations. Creation identity is destination,
-title and body. Comment identity is issue, text and occurrence among identical comments in its entry.
-Repeating a created issue with extra comments sends only the new comments. Label changes and close
-are sent again. If execution stops after a write but before its record is durable, the next execution
-sends that write again: one duplicate per interruption is possible. There is no attempted state,
-hidden text marker or forge search. All issue-node writes in a run are serial; GitHub content creation
-is paced. GitLab quick-action lines in descriptions and comments are escaped so text stays literal.</p>
+A definitive refusal leaves the write available on continuation. The node reserves each issue creation
+and comment in durable lineage storage before submitting it. If execution loses the response, Jira
+Cloud checks the operation property, creator and content in the bound project or issue. Linear checks
+the caller-assigned UUID, creator, content and destination. A later continuation can recover a Jira
+issue after it appears in project search. On other forges an ambiguous issue creation or managed issue
+comment stops with <code>delivery_unconfirmed</code>. Verify the issue or comment at the reported destination.
+Continuing that attempted write preserves the reservation and does not send a duplicate.</p>
+<p>Issue creation identity includes the logical node, destination, title and body. Comment identity
+includes the node, issue, text and occurrence among identical comments in the entry. Repeating a
+created issue with extra comments sends only the new comments. Edit, label and close operations run
+again. A confirmed URL survives workspace rollback, loops, mapped items and continuations. Issue
+nodes serialize writes in a run and pace GitHub content creation. GitLab quick-action lines in
+descriptions and comments are escaped so the text stays literal.</p>
 <p>Output is exactly <code>{"issues":[{"url":"https://github.com/acme/roadmap/issues/123"}]}</code>: one issue
 web URL per input entry, in order. It contains no comment URLs. The schemas are exposed as
 <code>native_v2_issue_delivery::issue_input_schema</code> and <code>issue_result_schema</code>; declare no verifier
@@ -2909,7 +3776,7 @@ refuse before work starts.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    Last updated <time datetime="2026-12-05">5 December 2026</time>
+    Last updated <time datetime="2026-12-29">29 December 2026</time>
   </span>
 
     
@@ -2945,7 +3812,7 @@ refuse before work starts.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../issue-trackers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Work from a Jira or Linear issue">
+          <a href="../issue-trackers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Work from an issue">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2955,7 +3822,7 @@ refuse before work starts.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Work from a Jira or Linear issue
+                Work from an issue
               </div>
             </div>
           </a>
@@ -3085,7 +3952,7 @@ refuse before work starts.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": false, "default": "current", "provider": "mike"}}</script>
     
     
   
